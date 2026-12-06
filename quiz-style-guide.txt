@@ -1,0 +1,209 @@
+BIOL 1610 PRACTICE QUIZ: STYLE GUIDE AND REBUILD INSTRUCTIONS
+==============================================================
+Written 2026-11-18 for the Unit 3 exam (Ch 11, 13-17, Biology: How Life Works).
+Use this file to build the same kind of quiz for the next test.
+
+
+HOW TO USE THIS FILE FOR THE NEXT TEST
+--------------------------------------
+1. Put the new study guide (PDF) somewhere easy to find, e.g. Downloads.
+2. Start Claude Code and say something like:
+
+   "Read C:\Users\lclon\Documents\BIOL1610\quiz-style-guide.txt and
+    C:\Users\lclon\Documents\BIOL1610\unit3-quiz.html. Then read my new
+    study guide at <path to PDF> and build a Unit 4 quiz in the same
+    style. Exam is <date/time>."
+
+3. The fastest route is to copy unit3-quiz.html and replace the content
+   (see "WHAT TO CHANGE" below). The layout, scoring, filters, diagrams
+   engine and styling can all be reused as-is.
+
+
+WHAT THE QUIZ IS
+----------------
+A single self-contained HTML page (no installs, works offline except
+Google Fonts) that:
+  - Shows one multiple-choice question at a time (4 choices, shuffled
+    every load so the answer isn't always in the same spot).
+  - Gives instant right/wrong feedback plus a 1-3 sentence explanation.
+  - Shows a process diagram AFTER answering (never before, so it doesn't
+    give the answer away).
+  - Has chapter filter chips plus a "What if..." filter.
+  - Tracks score per chapter in a sidebar with green/red bars.
+  - Has "Retry missed" (re-asks only wrong answers, reshuffled),
+    "Shuffle order", and "Start over" (click twice to confirm).
+  - Ends with a results screen that names chapters under 75%.
+  - Has a formula sheet in the sidebar.
+  - Has a "Process diagrams" section at the bottom where every diagram
+    has a "Break a part" menu that shows what fails downstream.
+  - Saves progress in the browser (localStorage), per device.
+  - Keyboard: A-D or 1-4 to answer, arrow keys / Enter to move.
+  - Works in light and dark mode and on phones.
+
+
+HOW TO WRITE THE QUESTIONS
+--------------------------
+Source: the instructor's study guide KEY. Use it for topics and question
+style, but WRITE NEW QUESTIONS (new numbers, new organisms, new
+scenarios) so it tests reasoning, not memory of the key.
+
+The professor likes "WHAT HAPPENS IF ___ IS BLOCKED/BROKEN" questions.
+Weight the quiz toward these. Patterns that work:
+  - An enzyme is missing or inhibited (helicase, primase, ligase...)
+  - A checkpoint fails or a regulatory protein can't bind
+  - A DNA site is mutated (promoter, operator, start/stop codon)
+  - A step is skipped (no crossing over, meiosis II skipped, mitosis
+    instead of meiosis, cytokinesis blocked)
+  - A drug acts on a structure (spindle, histone enzymes)
+  - Something is ADDED artificially (extra cAMP)
+Explanations for these should follow: what the part normally does ->
+what depends on it -> what fails downstream. Where useful, contrast with
+what would happen if a NEIGHBORING part failed.
+
+Also include calculation questions (they're where points slip):
+product/sum rule, Punnett squares, dihybrid/trihybrid probabilities,
+recombination frequency, X-linked crosses, pedigree carrier odds (2/3),
+mutation/error rates, heritability. Check every calculation by hand.
+
+Rules for each question:
+  - Exactly 4 choices, one clearly correct.
+  - Wrong choices should be the mistakes students actually make
+    (e.g. confusing meiosis I/II, leading/lagging, 1/4 vs 1/2 for sons).
+  - Never use "All of the above" / "None of the above" (choices shuffle).
+  - Explanation says WHY the right answer is right and, briefly, why
+    the tempting wrong one is wrong.
+  - Plain language, short sentences.
+
+Target size last time: 80 core questions + 25 "what if" = 105 total,
+spread across chapters roughly by how much of the study guide each
+chapter takes up.
+
+
+QUESTION DATA FORMAT (inside the <script> in the HTML)
+------------------------------------------------------
+const CH = {11:"DNA replication & cell division", 13:"...", ...};
+
+const Q = [
+  {id:"11a", ch:11, t:"Short topic label",
+   q:`Question text (HTML allowed: <code>, <sup>, <b>)`,
+   c:[`correct choice`,`wrong`,`wrong`,`wrong`],
+   a:0,                      // index of the correct choice in c
+   e:`Explanation shown after answering.`},
+  {id:"w11a", ch:11, w:1, t:"Helicase fails", ...}   // w:1 = "What if" question
+];
+
+Write the correct answer first (a:0); the page shuffles display order.
+IDs must be unique. Use backticks for text so apostrophes are safe.
+
+Diagram hookup (shown after answering):
+const DIAG = {
+  "11k": () => fig(dFork({broken:"ligase"}), FORK_TXT.ligase),
+  "14h": () => fig(dPunnett([...top],[...left],[[cells]],[[row,col] highlights],"top label","left label"), "caption"),
+  ...
+};
+
+
+DIAGRAMS
+--------
+All diagrams are hand-drawn inline SVG built by small JS functions, colored
+with the page's theme tokens so they work in light and dark mode. Each
+diagram takes an options object:
+  {focus: <part>}   -> highlights a part in violet (for "which enzyme
+                       does X" questions)
+  {broken: <part>}  -> red X over the part, red label, downstream steps
+                       faded (for "what if" questions)
+
+Existing diagram functions (reuse these if the topics come back):
+  dFork       replication fork + all 7 enzymes
+  dCycle      cell cycle ring + G1/G2/M checkpoints + G0
+  dMitosis    5 stages; can break spindle/separase/cohesin/cytokinesis
+  dMeiosis    one homolog pair through MI and MII; modes normal,
+              nocross, ndj1, ndj2 (nondisjunction)
+  dLac        lac operon; inputs lactose/glucose + mutations; computes
+              HIGH/LOW/OFF and explains why (lacText)
+  dCodons     template -> mRNA -> amino acids, with a mutated row;
+              uses the real codon table
+  dChromatin  heterochromatin vs euchromatin, acetylation/methylation
+  dRNAi       dsRNA -> Dicer -> siRNA -> complex -> mRNA cut
+  dMeselson   3 models x 2 generations of density bands
+  dGxE        line graphs: crossing (G x E) vs parallel (no G x E)
+  dPunnett    any Punnett square with highlighted answer cells
+
+For new topics (e.g. transcription/translation, evolution, ecology),
+write new functions in the same pattern: draw the real mechanism, label
+the arrows, and give every part a name so it can be focused or broken.
+Every "Break a part" option needs a one-sentence consequence caption.
+
+
+VISUAL STYLE
+------------
+Palette borrowed from an H&E-stained microscope slide:
+  accent  = hematoxylin violet  (#4A3A93 light / #A698F2 dark)
+  highlight = eosin pink        (#C23D73 light / #F07FAA dark)
+  correct = green, incorrect = red-orange (semantic only)
+  neutrals have a slight violet tint (bg #F5F4F9 light / #14121C dark)
+Fonts (Google Fonts): Bricolage Grotesque (headings), IBM Plex Sans
+(body), IBM Plex Mono (DNA sequences, genotypes, keyboard hints).
+Layout: question card on the left, sticky score + formula sheet on the
+right, stacks to one column on phones. Diagram reference section below.
+Maternal chromosomes = pink, paternal = violet (used in meiosis).
+
+
+WHAT TO CHANGE FOR A NEW TEST
+-----------------------------
+In a copy of unit3-quiz.html:
+  1. <title> and the <h1>/eyebrow text (unit number, chapters).
+  2. The exam date/time pill in the header.
+  3. CH (chapter names) and Q (questions).
+  4. DIAG (question -> diagram) and REFS (reference section list).
+  5. The formula sheet <ul class="formulas"> for the new unit.
+  6. KEY constant (e.g. "biol1610-u4-quiz-v1") so saved progress from
+     the old quiz doesn't carry over.
+Everything else (scoring, filters, retry, results, styling) stays.
+
+
+PUBLISHING AND SHARING
+----------------------
+  - Claude publishes the page as a private claude.ai artifact (a link).
+    To share: open the link -> Share -> add people or turn on link
+    sharing. Nobody else can open it until you do.
+  - Local copy: the published page has no <html>/<head>/<body> wrapper.
+    For the standalone file in this folder, Claude adds
+    <!doctype html><html><head><meta charset> ... </head><body> ...
+    </body></html> around it. Double-click the .html to open it in a
+    browser; or open this folder in VS Code (File > Open Folder), trust
+    it, and right-click the file > Show Preview.
+  - VS Code error "Forbidden. File does not reside within a trusted
+    folder" = the folder isn't open/trusted in VS Code. Open the folder
+    as a workspace and trust it.
+
+
+LESSONS FROM UNIT 3
+-------------------
+  - The study guide KEY had mistakes (pedigree #4 genotype, Rr/rr and
+    Tt/tt typos in the snapdragon problem, monohybrid/dihybrid examples,
+    "homologs pair in metaphase I" should be prophase I, lacB/lacP
+    instead of lacZ/lacY). Check the key's answers before copying its
+    logic, and flag errors to the student.
+  - Questions that go a bit beyond the guide should be called out so
+    the student knows which ones might not be tested.
+  - Exam times changed several times; keep the header pill easy to edit.
+
+
+FILES
+-----
+  C:\Users\lclon\Documents\BIOL1610\unit3-quiz.html        the Unit 3 quiz (template)
+  C:\Users\lclon\Documents\BIOL1610\quiz-style-guide.txt   this file
+  Online version: https://claude.ai/artifact/B5edwJeig76k48iDAt876U
+  Unit 3 study guide key: C:\Users\lclon\Downloads\BIOL1610-Unit 3 Exam-CH 11, 13-17-Study Guide_KEY.pdf
+  C:\Users\lclon\Documents\BIOL1610\unit4-quiz.html        the Unit 4 quiz (Ch 20-22), built on this template
+  C:\Users\lclon\Documents\BIOL1610\unit4-quiz-basic.html  first, simpler Unit 4 quiz (kept on request)
+  Unit 4 study guide key: C:\Users\lclon\Downloads\BIOL1610-Unit_4_Exam-CH_20-22-Study_Guide_KEY.pdf
+  Git: https://github.com/logclong/bio_quiz.git
+
+  Unit 4 additions you can reuse: diagram functions dNS (natural selection
+  steps), dSel (selection modes), dHWE (observed vs expected bars, any
+  genotype counts), dBar (reproductive barriers), dTree (ladder phylogeny
+  with node focus, highlighted groups and trait marks), dDecay (half-life
+  curve); plus a sidebar "Fresh practice problems" generator (new
+  Hardy-Weinberg and carbon-14 numbers every click, unscored).

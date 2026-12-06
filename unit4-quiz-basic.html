@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BIOL1610 Unit 4 Quiz — Ch 20-22</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg:#f6f5f2; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#dedcd6;
+          --accent:#2f5d8a; --ok:#2e7d4f; --okbg:#e7f4ec; --bad:#b3362c; --badbg:#fbeae8; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width:760px; margin:0 auto; padding:28px 18px 60px; }
+  h1 { font-size:1.5rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px; margin-bottom:16px; }
+  fieldset { border:0; padding:0; margin:0 0 16px; }
+  legend { font-weight:600; margin-bottom:8px; }
+  label.chk { display:flex; gap:8px; align-items:center; padding:4px 0; cursor:pointer; }
+  button { font:inherit; cursor:pointer; border-radius:8px; border:1px solid var(--accent); background:var(--accent); color:#fff; padding:9px 18px; }
+  button.ghost { background:transparent; color:var(--accent); }
+  button:disabled { opacity:.45; cursor:default; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .meta { display:flex; justify-content:space-between; color:var(--muted); font-size:.9rem; margin-bottom:10px; }
+  .bar { height:6px; background:var(--line); border-radius:3px; overflow:hidden; margin-bottom:18px; }
+  .bar > div { height:100%; background:var(--accent); transition:width .2s; }
+  .q { font-size:1.08rem; font-weight:600; margin:0 0 16px; white-space:pre-line; }
+  .opt { display:block; width:100%; text-align:left; background:#fff; color:var(--ink); border:1px solid var(--line); margin-bottom:8px; padding:11px 14px; }
+  .opt:hover:not(:disabled) { border-color:var(--accent); }
+  .opt.correct { background:var(--okbg); border-color:var(--ok); }
+  .opt.wrong { background:var(--badbg); border-color:var(--bad); }
+  .opt:disabled { opacity:1; cursor:default; }
+  .fb { margin-top:14px; padding:12px 14px; border-radius:8px; white-space:pre-line; }
+  .fb.ok { background:var(--okbg); border-left:4px solid var(--ok); }
+  .fb.bad { background:var(--badbg); border-left:4px solid var(--bad); }
+  input[type=text], input[type=number], select { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; }
+  input.num { width:120px; }
+  .tag { font-size:.78rem; background:#ecebe6; color:var(--muted); border-radius:20px; padding:2px 9px; }
+  .score { font-size:2.2rem; font-weight:700; }
+  .miss { border-top:1px solid var(--line); padding:12px 0; }
+  .miss .a { color:var(--ok); }
+  .hint { color:var(--muted); font-size:.9rem; }
+  kbd { border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; font-size:.85em; background:#fff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>BIOL1610 Unit 4 Quiz</h1>
+  <p class="sub">Ch 20 Evolution · Ch 21 Speciation · Ch 22 Phylogeny, fossils &amp; history of life — built from the study-guide key</p>
+
+  <section id="setup" class="card">
+    <fieldset>
+      <legend>Chapters</legend>
+      <label class="chk"><input type="checkbox" name="ch" value="20" checked> Ch 20 — Evolution, Hardy-Weinberg, selection</label>
+      <label class="chk"><input type="checkbox" name="ch" value="21" checked> Ch 21 — Species &amp; speciation</label>
+      <label class="chk"><input type="checkbox" name="ch" value="22" checked> Ch 22 — Phylogeny, fossils, history of life</label>
+      <label class="chk"><input type="checkbox" id="calc" checked> Include generated math problems (Hardy-Weinberg &amp; carbon-14)</label>
+    </fieldset>
+    <fieldset>
+      <legend>Length</legend>
+      <select id="len">
+        <option value="15">15 questions</option>
+        <option value="30" selected>30 questions</option>
+        <option value="50">50 questions</option>
+        <option value="999">Everything</option>
+      </select>
+    </fieldset>
+    <div class="row">
+      <button id="start">Start quiz</button>
+      <button id="hweOnly" class="ghost">Hardy-Weinberg drill only</button>
+    </div>
+    <p class="hint">Keys: <kbd>1</kbd>–<kbd>4</kbd> pick an answer, <kbd>Enter</kbd> next question.</p>
+  </section>
+
+  <section id="quiz" class="card" hidden>
+    <div class="meta"><span id="pos"></span><span id="tag" class="tag"></span><span id="run"></span></div>
+    <div class="bar"><div id="prog"></div></div>
+    <div id="qbox"></div>
+    <div class="row" style="margin-top:16px">
+      <button id="next" disabled>Next</button>
+      <button id="quit" class="ghost">End quiz</button>
+    </div>
+  </section>
+
+  <section id="done" class="card" hidden>
+    <div class="score" id="final"></div>
+    <p id="finalSub" class="hint"></p>
+    <div class="row" style="margin:14px 0">
+      <button id="retryMissed">Retry the ones I missed</button>
+      <button id="again" class="ghost">New quiz</button>
+    </div>
+    <div id="missed"></div>
+  </section>
+</main>
+
+<script>
+// ---------- Question bank (from the study-guide key) ----------
+// a = correct answer, w = wrong answers, x = explanation
+const BANK = [
+// ===== Chapter 20 =====
+{c:20,q:"Darwin's two observations were (1) heritable variation exists and (2) species overproduce, so not all offspring survive. What did he infer from them?",
+ a:"Individuals with heritable traits that help them survive and reproduce leave more offspring, so favorable traits accumulate over generations",
+ w:["Organisms change their traits during their lifetime and pass those changes on","New species appear spontaneously when the environment changes","Populations stay constant because birth and death rates always balance"],
+ x:"Inference 1: individuals with favorable inherited traits leave more offspring. Inference 2: this unequal reproduction accumulates favorable traits in the population over generations."},
+{c:20,q:"What is an adaptation?",
+ a:"An inherited characteristic that improves survival and reproduction in a specific environment",
+ w:["Any change an organism makes during its life to cope with its environment","A random mutation with no effect on fitness","A trait that is identical across all species in an ecosystem"],
+ x:"Examples from the key: Galápagos finch beaks matched to food, and the orchid mantis that resembles the flower it rests on."},
+{c:20,q:"Which is an example of ARTIFICIAL selection?",
+ a:"Breeding dogs for a particular coat or size",
+ w:["Finch beak size changing after a drought","Bacteria evolving antibiotic resistance","Peppered moths darkening in polluted forests"],
+ x:"In artificial selection humans decide which individuals reproduce (dog breeds, crop varieties). In natural selection the environment does."},
+{c:20,q:"How would LAMARCK explain long necks in giraffes?",
+ a:"Giraffes stretched their necks reaching for leaves, and the longer necks they gained were passed to their offspring",
+ w:["Giraffes that already had longer necks survived and reproduced more","Random drift fixed a long-neck allele in a small population","Gene flow from another species introduced long-neck alleles"],
+ x:"Lamarck: use and disuse + inheritance of acquired characteristics. Darwin: heritable variation already existed, and long-necked giraffes had higher fitness."},
+{c:20,q:"What is the definition of evolution (microevolution)?",
+ a:"A change in allele frequencies in a population from one generation to the next",
+ w:["A change in an individual's traits during its lifetime","The formation of a new species","Any change in the size of a population"],
+ x:"Microevolution = change in allele frequencies over generations."},
+{c:20,q:"Which evolves: individuals or populations?",
+ a:"Populations evolve; individuals do not",
+ w:["Individuals evolve; populations do not","Both evolve equally","Neither: only species evolve"],
+ x:"Natural selection acts on individuals, but the evolutionary change (allele frequencies) shows up in the population."},
+{c:20,q:"Of the four mechanisms of evolution, which is the ONLY one that consistently causes adaptive evolution (increases fitness)?",
+ a:"Natural selection", w:["Genetic drift","Gene flow","Mutation"],
+ x:"The other three are random or non-adaptive with respect to fitness."},
+{c:20,q:"Which mechanism usually REDUCES genetic differences between populations?",
+ a:"Gene flow (migration)", w:["Genetic drift","Natural selection","Mutation"],
+ x:"Gene flow shares alleles between populations and makes them more similar. High gene flow = similar; low gene flow = they diverge."},
+{c:20,q:"Which mechanism is directly tied to population size, with stronger effects in small populations?",
+ a:"Genetic drift", w:["Gene flow","Natural selection","Mutation"],
+ x:"Random chance changes allele frequencies more in small populations."},
+{c:20,q:"What is the ULTIMATE source of new alleles?",
+ a:"Mutation", w:["Crossing over","Independent assortment","Fertilization"],
+ x:"Crossing over, independent assortment and fertilization only reshuffle alleles that already exist."},
+{c:20,q:"Which of these is NOT one of the three ways sexual reproduction shuffles existing alleles?",
+ a:"Mutation", w:["Crossing over","Independent assortment of chromosomes","Fertilization"],
+ x:"Mutation creates new alleles; the other three shuffle existing ones."},
+{c:20,q:"What does it mean for an allele to be FIXED?",
+ a:"It is the only allele left at that locus in the population",
+ w:["It can no longer mutate","It is dominant over all other alleles","It is found at a frequency of 50%"],
+ x:"Every individual is homozygous for it (e.g., all AA). More fixed alleles = lower genetic diversity."},
+{c:20,q:"What is a gene pool?",
+ a:"All copies of every allele at every locus in all members of a population",
+ w:["All the genes in one individual's genome","The alleles shared by two species","Only the dominant alleles in a population"],
+ x:"For one gene with two alleles, p + q = 1 describes the gene pool."},
+{c:20,q:"Which is NOT an assumption of Hardy-Weinberg equilibrium?",
+ a:"Strong natural selection", w:["No mutations","Random mating","Very large population (no genetic drift)"],
+ x:"The five HWE conditions: no mutation, random mating, no natural selection, very large population (no drift), no gene flow."},
+{c:20,q:"What does the Hardy-Weinberg principle let us do?",
+ a:"Use observed allele frequencies to predict the genotype frequencies we'd expect if the population were NOT evolving",
+ w:["Predict which allele will become dominant in the future","Measure the mutation rate of a gene","Calculate how long ago two species split"],
+ x:"Then compare expected genotype frequencies (p², 2pq, q²) to observed ones. A mismatch is evidence that the population is evolving."},
+{c:20,q:"500 cats: 180 TT, 240 Tt, 80 tt. What is the frequency of the T allele?",
+ a:"0.6", w:["0.36","0.48","0.84"],
+ x:"f(T) = (2×180 + 240) / 1000 = 600/1000 = 0.6. Then q = 0.4, and p², 2pq, q² = 0.36, 0.48, 0.16 match the observed values, so the population IS in HWE."},
+{c:20,q:"Mice: 40 DD (dark), 20 Dd (dark), 40 dd (light). What is the frequency of D?",
+ a:"0.5", w:["0.8","0.6","0.4"],
+ x:"f(D) = (2×40 + 20) / 200 = 100/200 = 0.5. Trap: 80% of mice are dark, but that does NOT mean the dark allele is more common."},
+{c:20,q:"In the same mice (40% of them DD), what's the probability that a random DD male mates with a DD female by chance alone?",
+ a:"0.16", w:["0.40","0.80","0.25"],
+ x:"0.4 × 0.4 = 0.16 (16%)."},
+{c:20,q:"Zebrafish: striped S is dominant to spotted s, and f(S) = 0.6. At HWE, what fraction of the fish are carriers (Ss)?",
+ a:"0.48", w:["0.16","0.36","0.24"],
+ x:"q = 0.4. Carriers = 2pq = 2(0.6)(0.4) = 0.48. Spotted fish = q² = 0.16."},
+{c:20,q:"Sickle cell village: observed ss = 0.05, but HWE predicts 0.114. Observed Ss = 0.575, but HWE predicts 0.447. What's the best explanation?",
+ a:"Selection against ss individuals (anemia) and in favor of Ss carriers (malaria protection)",
+ w:["The population is in HWE; the differences are just rounding","Gene flow is bringing in ss individuals","Genetic drift is fixing the s allele"],
+ x:"Far fewer recessive homozygotes and more heterozygotes than expected → heterozygote advantage."},
+{c:20,q:"Snails: BB = dark, Bb = faint, bb = no bands. Birds easily spot faint-banded shells. You observe far FEWER Bb than HWE predicts. What's happening?",
+ a:"Selection against heterozygotes, favoring both extremes (disruptive selection)",
+ w:["Heterozygote advantage","Directional selection toward faint bands","The population is in HWE"],
+ x:"Observed 500/100/200 vs. expected about 378/344/78. Birds eat the faint (Bb) snails, so both homozygotes are favored."},
+{c:20,q:"What is often the result of sexual selection?",
+ a:"Sexual dimorphism: differences in secondary sex traits between males and females",
+ w:["Identical appearance of males and females","Loss of all genetic variation","Formation of hybrid zones"],
+ x:"Example: bright, showy feathers on many male birds."},
+{c:20,q:"Female long-tailed widowbirds prefer males with the longest tails. This is an example of:",
+ a:"Intersexual selection (mate choice)", w:["Intrasexual selection","Stabilizing selection","Frequency-dependent selection"],
+ x:"INTER = between the sexes (one sex chooses). INTRA = within one sex (competition)."},
+{c:20,q:"Male elephant seals fight for control of a beach, and the winners mate with most of the females. This is:",
+ a:"Intrasexual selection", w:["Intersexual selection","Artificial selection","The founder effect"],
+ x:"Members of the same sex compete directly for mates."},
+{c:20,q:"A few individuals leave a large population and start a new one on an island. Its gene pool doesn't match the original. This is:",
+ a:"The founder effect", w:["The bottleneck effect","Gene flow","Directional selection"],
+ x:"Founder = a small group splits off. Bottleneck = a disaster shrinks the population in place."},
+{c:20,q:"A hurricane kills 95% of a lizard population, and the survivors' allele frequencies differ from the original's. This is:",
+ a:"The bottleneck effect", w:["The founder effect","Gene flow","Sexual selection"],
+ x:"A sudden reduction in population size, so the survivors aren't representative of the original population."},
+{c:20,q:"Soapberry bugs that switched to small goldenrain-tree fruits evolved shorter beaks within about 50 years. What type of selection is this?",
+ a:"Directional selection", w:["Stabilizing selection","Disruptive selection","Frequency-dependent selection"],
+ x:"One extreme (short beaks) was favored, so the population average shifted. Individual bugs did not change; the population evolved."},
+{c:20,q:"Human birth weight: very small and very large babies have lower survival. This is:",
+ a:"Stabilizing selection", w:["Directional selection","Disruptive selection","Sexual selection"],
+ x:"Stabilizing selection favors intermediates and removes extremes. Per the key, sickle cell in malaria regions is also stabilizing (heterozygote advantage)."},
+{c:20,q:"Which type of selection favors individuals at BOTH ends of the distribution and can lead to new species?",
+ a:"Disruptive (diversifying) selection", w:["Stabilizing selection","Directional selection","Artificial selection"],
+ x:"This is the middle graph in the study-guide figure: two peaks form."},
+{c:20,q:"Do antibiotics CAUSE bacteria to become resistant?",
+ a:"No: resistance already varies in the population, and the antibiotic selects for the resistant individuals",
+ w:["Yes: the antibiotic triggers mutations that make bacteria resistant","Yes: bacteria learn to resist during treatment","No: resistance comes only from gene flow between hospitals"],
+ x:"Stopping antibiotics early leaves the most resistant survivors to reproduce, so the next generation has a higher frequency of resistance."},
+{c:20,q:"Viceroy butterflies mimic toxic monarchs. When viceroys are common, birds learn to eat them; when they're rare, birds avoid them. This is:",
+ a:"Frequency-dependent selection", w:["Stabilizing selection","Directional selection","Heterozygote advantage"],
+ x:"The fitness of a phenotype depends on how common it is, so viceroy frequency oscillates. This maintains variation."},
+{c:20,q:"Why are sickle cell heterozygotes (Ss) more resistant to malaria?",
+ a:"Infected red blood cells sickle and are removed by the spleen, taking the parasites with them",
+ w:["The s allele produces antibodies against the parasite","Ss red blood cells have no hemoglobin for the parasite to eat","Mosquitoes can't bite people who carry the s allele"],
+ x:"This lowers the parasite load: heterozygote advantage (overdominance)."},
+{c:20,q:"If malaria became common in the USA, what would happen to the sickle cell allele frequency there?",
+ a:"It would increase", w:["It would decrease","It would stay exactly the same","It would immediately become fixed"],
+ x:"The s allele becomes advantageous in heterozygotes when malaria is present."},
+{c:20,q:"What is natural selection?",
+ a:"Individuals with certain inherited traits survive and reproduce at higher rates than others because of those traits",
+ w:["Organisms choose which traits to develop","Random changes in allele frequency due to chance","Movement of alleles between populations"],
+ x:"Key words: inherited traits, higher survival AND reproduction, because of those traits."},
+{c:20,q:"Two populations exchange many migrants every generation. Their allele frequencies will become:",
+ a:"More similar", w:["More different","Fixed for opposite alleles","Unpredictable, because gene flow has no effect"],
+ x:"High gene flow = genetically similar. Low or no gene flow = they diverge, possibly leading to speciation."},
+
+// ===== Chapter 21 =====
+{c:21,q:"What must be prevented for two populations to diverge into separate species?",
+ a:"Gene flow between them (through reproductive isolation)", w:["Mutation","Natural selection","Genetic drift"],
+ x:"If they keep interbreeding, shared alleles keep them genetically similar."},
+{c:21,q:"Define speciation.",
+ a:"An evolutionary process in which one species splits into two or more species",
+ w:["Any change in allele frequencies","The extinction of a species","Two species merging into one"],
+ x:"Speciation is the bridge between microevolution and macroevolution."},
+{c:21,q:"According to the BIOLOGICAL species concept, a species is:",
+ a:"A group whose members can interbreed in nature and produce viable, fertile offspring, but cannot do so with other such groups",
+ w:["A group of organisms that look alike","A group that shares a single common ancestor and all its descendants","Organisms living in the same habitat"],
+ x:"The key ideas are reproductive isolation and viable, FERTILE offspring."},
+{c:21,q:"The biological species concept does NOT work well for:",
+ a:"Fossils and asexual organisms such as prokaryotes",
+ w:["Birds and mammals","Plants that reproduce sexually","Any organism that lives in water"],
+ x:"You can't test whether fossils could interbreed, and asexual organisms don't interbreed at all."},
+{c:21,q:"Which species concept would you use for an extinct species known only from fossils?",
+ a:"Morphological species concept", w:["Biological species concept","Ecological species concept","Phylogenetic species concept"],
+ x:"There is no genetic or behavioral information, only body form (morphology)."},
+{c:21,q:"Prezygotic barriers act ______; postzygotic barriers act ______.",
+ a:"before fertilization (blocking mating or fertilization); after a hybrid zygote forms (hybrids are not viable or fertile)",
+ w:["after fertilization; before fertilization","only in plants; only in animals","between populations of the same species; between different species"],
+ x:"Pre = mating or fertilization is blocked. Post = a hybrid forms, but it fails to become a viable, fertile adult."},
+{c:21,q:"One frog species lives in water and a closely related species lives in trees in the same area. They rarely meet. This is:",
+ a:"Habitat isolation", w:["Temporal isolation","Behavioral isolation","Mechanical isolation"],
+ x:"Habitat isolation is prezygotic: same area, different habitats."},
+{c:21,q:"Two closely related plant species flower at different times of year. This is:",
+ a:"Temporal isolation", w:["Habitat isolation","Gametic isolation","Hybrid breakdown"],
+ x:"Temporal isolation is prezygotic: they breed at different times of day, season or year."},
+{c:21,q:"Two closely related bird species don't recognize each other's songs, so they don't mate. This is:",
+ a:"Behavioral isolation", w:["Mechanical isolation","Temporal isolation","Reduced hybrid viability"],
+ x:"Behavioral isolation is prezygotic: courtship rituals and mate recognition."},
+{c:21,q:"Mating is attempted, but the reproductive structures of the two species don't fit together. This is:",
+ a:"Mechanical isolation", w:["Gametic isolation","Behavioral isolation","Reduced hybrid fertility"],
+ x:"Mechanical isolation is prezygotic: morphological differences prevent mating."},
+{c:21,q:"Sea urchin sperm can't bind to the egg receptors of another species. This is:",
+ a:"Gametic isolation", w:["Mechanical isolation","Reduced hybrid viability","Habitat isolation"],
+ x:"Gametic isolation is prezygotic: the gametes are incompatible (plant stigmas that only accept their own species' pollen work the same way)."},
+{c:21,q:"A horse and a donkey produce a mule, which is healthy but sterile. This is:",
+ a:"Reduced hybrid fertility", w:["Reduced hybrid viability","Hybrid breakdown","Gametic isolation"],
+ x:"Reduced hybrid fertility is postzygotic: the hybrid is vigorous but sterile."},
+{c:21,q:"Hybrids between Ensatina salamander species often don't finish development or are frail. This is:",
+ a:"Reduced hybrid viability", w:["Reduced hybrid fertility","Hybrid breakdown","Behavioral isolation"],
+ x:"Reduced hybrid viability is postzygotic: the hybrid's development or survival is impaired."},
+{c:21,q:"First-generation rice hybrids are fertile, but THEIR offspring are feeble or sterile. This is:",
+ a:"Hybrid breakdown", w:["Reduced hybrid fertility","Reduced hybrid viability","Temporal isolation"],
+ x:"Hybrid breakdown is postzygotic: the problems show up in the 2nd hybrid generation."},
+{c:21,q:"Which of these is a PREZYGOTIC barrier?",
+ a:"Mechanical isolation", w:["Reduced hybrid viability","Reduced hybrid fertility","Hybrid breakdown"],
+ x:"Prezygotic: habitat, temporal, behavioral, mechanical, gametic. Postzygotic: reduced hybrid viability, reduced hybrid fertility, hybrid breakdown."},
+{c:21,q:"A geographic barrier such as the Grand Canyon or the Isthmus of Panama splits a population. This causes:",
+ a:"Allopatric speciation (by vicariance)", w:["Sympatric speciation","Peripatric speciation","Co-speciation"],
+ x:"Allo = 'other homeland'. A physical barrier stops gene flow."},
+{c:21,q:"A few fruit flies are blown to a newer Hawaiian island and found a population that becomes a new species. This is:",
+ a:"Peripatric speciation", w:["Sympatric speciation","Allopatric speciation by vicariance","Hybrid zone formation"],
+ x:"Peripatric speciation is a type of allopatric speciation: a small group colonizes the edge of the range, and the founder effect plus drift speed up divergence."},
+{c:21,q:"Which is NOT one of the ways sympatric speciation can happen?",
+ a:"A mountain range forming between populations", w:["Polyploidy","Habitat differentiation","Sexual selection"],
+ x:"A geographic barrier is allopatric. Sympatric speciation happens in the same area."},
+{c:21,q:"Apple maggot flies that switched from hawthorn trees to apple trees now mate on apples and develop faster. This is an example of:",
+ a:"Sympatric speciation through habitat differentiation (plus temporal isolation)",
+ w:["Allopatric speciation by vicariance","Peripatric speciation","Hybrid breakdown"],
+ x:"Same geographic area. Flies mate on their host plant (habitat isolation), and apples ripen earlier (temporal isolation)."},
+{c:21,q:"Lake Victoria cichlid females choose mates by male breeding color, which keeps two species apart in the same lake. This shows:",
+ a:"Sympatric speciation driven by sexual selection", w:["Allopatric speciation","Co-speciation","Reduced hybrid viability"],
+ x:"Mate choice is the main reproductive barrier, with no geographic separation."},
+{c:21,q:"Desert pupfish: Spring A was cut off from the lake 20,000 years ago, Spring B 5,000 years ago. Which population is more genetically different from the lake fish?",
+ a:"Spring A, because it has been isolated 4× longer, giving mutations, drift and selection more time to act",
+ w:["Spring B, because younger populations change faster","Both are equally different","Neither, because pupfish can't evolve in springs"],
+ x:"Once gene flow stops, differences accumulate steadily over time."},
+{c:21,q:"Rising seas flooded deep channels first and shallow channels last. Which island lizards are MOST similar to the mainland lizards?",
+ a:"Those on islands separated by the shallowest channels",
+ w:["Those on islands separated by the deepest channels","Those on the largest islands","All islands are equally similar"],
+ x:"Shallow channels flooded last, so those lizards exchanged genes with the mainland longest and have had the least time to diverge."},
+{c:21,q:"The phylogenies of pocket gophers and their chewing lice have nearly the same branching pattern. This suggests:",
+ a:"Co-speciation: each time a gopher lineage split, its lice split too",
+ w:["Convergent evolution","The lice and gophers are the same species","Hybrid zones formed between gophers"],
+ x:"The lice can't move between gopher species, so they were isolated along with their hosts. Fig trees and fig wasps are another example."},
+{c:21,q:"What is a hybrid zone?",
+ a:"A region where members of different species meet and mate, producing at least some offspring of mixed ancestry",
+ w:["A lab where scientists create hybrids","An area where one species replaces another","The overlap where two species compete but never mate"],
+ x:"Over time, hybrid zones can lead to reinforcement, fusion or stability."},
+{c:21,q:"Hybrids are much less fit than either parent species, and over time the barriers between the species get stronger. Which hybrid zone outcome is this?",
+ a:"Reinforcement", w:["Fusion","Stability","Hybrid breakdown"],
+ x:"Reinforcement: barriers strengthen. Fusion: the species merge. Stability: hybrids keep being produced."},
+{c:21,q:"Fire-bellied and yellow-bellied toad hybrids have low fitness, yet their narrow hybrid zone persists. Why?",
+ a:"Individuals from outside keep moving into the zone",
+ w:["The hybrids are actually more fit than the parent species","There are no reproductive barriers between them","Mutation constantly creates new hybrids"],
+ x:"Low hybrid fitness should lead to reinforcement, but constant migration into the zone maintains it."},
+{c:21,q:"In a chickadee hybrid zone, the Carolina allele frequency at one site is 0.75. What is the black-capped allele frequency there?",
+ a:"0.25", w:["0.75","0.5","0.5625"],
+ x:"p + q = 1, so 1 − 0.75 = 0.25. Far north in the black-capped range, the black-capped allele should be close to 1."},
+{c:21,q:"What are hybrids?",
+ a:"Offspring of individuals from two different species (or two true-breeding varieties)",
+ w:["Offspring with two identical alleles","Organisms produced by asexual reproduction","Individuals from a newly founded population"],
+ x:"If hybrids aren't viable or fertile, postzygotic barriers are at work."},
+
+// ===== Chapter 22 =====
+{c:22,q:"What does a branch point (node) on a phylogenetic tree represent?",
+ a:"The most recent common ancestor of the lineages that diverge from it",
+ w:["A species that is alive today","An extinction event","A mutation that occurred in every species on the tree"],
+ x:"Nodes closer to the root are older."},
+{c:22,q:"What are sister taxa?",
+ a:"Groups that share an immediate common ancestor not shared by any other group",
+ w:["Any two species in the same habitat","Species that look similar","Species with the same number of chromosomes"],
+ x:"Sister taxa are each other's closest relatives."},
+{c:22,q:"Tree: A branches first (node 1), then B (node 2), then C and D split (node 3). Which taxon is B more closely related to?",
+ a:"C", w:["A","B is equally related to A and C","Can't tell from a tree"],
+ x:"B and C share node 2, a more recent common ancestor than node 1 (which B shares with A)."},
+{c:22,q:"Same tree (A first, then B, then C+D). Is taxon A more closely related to B or to C?",
+ a:"Equally related to both", w:["B, because it is closer on the page","C","Neither; A is not related to them"],
+ x:"A shares the same most recent common ancestor (node 1) with both B and C. Distance along the tips means nothing."},
+{c:22,q:"If you swap the positions of sister taxa C and D on a tree, do the evolutionary relationships change?",
+ a:"No: rotating branches around a node doesn't change relationships",
+ w:["Yes: D now becomes the most ancient taxon","Yes: C and D are no longer sisters","Only if the tree is drawn horizontally"],
+ x:"Relationships come from the branching pattern (nodes), not from the left-to-right order of the tips."},
+{c:22,q:"A group that includes the most recent common ancestor and ALL of its descendants is:",
+ a:"Monophyletic (a clade)", w:["Paraphyletic","Polyphyletic","Analogous"],
+ x:"Clades are the goal when building trees."},
+{c:22,q:"A group that includes the most recent common ancestor but NOT all of its descendants is:",
+ a:"Paraphyletic", w:["Monophyletic","Polyphyletic","Homologous"],
+ x:"Example: 'reptiles' without birds."},
+{c:22,q:"A group that does NOT include the most recent common ancestor of its members is:",
+ a:"Polyphyletic", w:["Paraphyletic","Monophyletic","A clade"],
+ x:"Polyphyletic and paraphyletic groups are problematic when building trees that reflect evolutionary history."},
+{c:22,q:"Traditional 'reptiles' are paraphyletic. Which group must be added to make them monophyletic?",
+ a:"Birds", w:["Mammals","Amphibians","Fishes"],
+ x:"Birds descend from the reptile common ancestor, so they belong in Reptilia."},
+{c:22,q:"For mammals, why is HAIR a shared derived character but a BACKBONE a shared ancestral character?",
+ a:"Hair arose in the mammal lineage; the backbone existed before mammals branched off from other vertebrates",
+ w:["Hair is homologous and the backbone is analogous","Backbones evolved more recently than hair","Hair is found in all vertebrates"],
+ x:"Shared derived = an evolutionary novelty unique to that clade. Shared ancestral = inherited from older ancestors."},
+{c:22,q:"For the clade of amphibians + land vertebrates, JAWS are a shared ______ character, and FINGERS AND TOES are a shared ______ character.",
+ a:"ancestral; derived", w:["derived; ancestral","derived; derived","ancestral; ancestral"],
+ x:"Sharks and fish also have jaws (ancestral). Only tetrapods have fingers and toes (derived)."},
+{c:22,q:"In the vertebrate tree (lampreys, sharks, ray-finned fish, lungfish, amphibians, land vertebrates), choanae are the shared derived trait of which group?",
+ a:"Choanata: lungfish, amphibians and land vertebrates",
+ w:["Tetrapoda: amphibians and land vertebrates only","Gnathostomata: everything except lampreys","Vertebrata: all six groups"],
+ x:"Tetrapoda's shared derived trait is fingers and toes. Amphibians and land vertebrates are sister taxa."},
+{c:22,q:"The principle of maximum parsimony says the best tree is the one that:",
+ a:"Requires the fewest evolutionary changes (or the fewest base changes for DNA)",
+ w:["Has the most branches","Places the most complex species at the top","Uses only fossil evidence"],
+ x:"This is Occam's razor: start with the simplest explanation consistent with the data."},
+{c:22,q:"Bird wings and insect wings are:",
+ a:"Analogous, produced by convergent evolution", w:["Homologous, from a common ancestor","Vestigial","Shared derived characters of a clade"],
+ x:"They have a similar function but evolved from different structures (vertebrate forelimbs vs. extensions of the exoskeleton)."},
+{c:22,q:"Human arms, cat legs, whale flippers and bat wings share the same bone layout. They are:",
+ a:"Homologous structures", w:["Analogous structures","Vestigial structures","Exaptations"],
+ x:"They are similar because of common ancestry (the first tetrapod)."},
+{c:22,q:"The Australian sugar glider (a marsupial) looks very much like the North American flying squirrel (a placental mammal). This is an example of:",
+ a:"Convergent evolution", w:["Homology","Co-speciation","Adaptive radiation from one ancestor"],
+ x:"Unrelated lineages adapted to similar environments in similar ways. The sugar glider is more closely related to kangaroos."},
+{c:22,q:"According to the key, which of these pairs is HOMOLOGOUS?",
+ a:"Cactus spines and pine needles (both modified leaves)", w:["Shark and dolphin body shape","Turtle eggshells and castor seed coats","Bird wings and butterfly wings"],
+ x:"The other three are analogous: similar environments, not common ancestry."},
+{c:22,q:"A vestigial structure is:",
+ a:"A remnant of a feature that served a function in an ancestor but has little or no use now",
+ w:["A new structure that has not yet evolved a function","A structure shared because of convergent evolution","Any structure found only in fossils"],
+ x:"It is homologous to the functional structure in the ancestor. Examples: human tailbone, whale pelvic bones, snake hind-limb bones."},
+{c:22,q:"How does a molecular clock estimate time?",
+ a:"Some genome regions accumulate mutations at a roughly constant rate, so the number of differences estimates the time since divergence",
+ w:["By measuring radioactive decay in DNA","By counting rock layers","By comparing body sizes of fossils"],
+ x:"More nucleotide differences = more time since the common ancestor."},
+{c:22,q:"Which type of rock is the richest source of fossils?",
+ a:"Sedimentary", w:["Igneous","Metamorphic","Volcanic"],
+ x:"Organisms get buried quickly in layers of sediment."},
+{c:22,q:"A rock layer has thousands of clam and snail fossils but almost no jellyfish or worms. What's the best conclusion?",
+ a:"The fossil record is biased toward hard-bodied organisms; jellyfish and worms may have been common",
+ w:["Jellyfish and worms had not evolved yet","Jellyfish and worms were rare at that time","Clams ate all the jellyfish"],
+ x:"Soft tissue decays before it fossilizes. The record also favors abundant, widespread organisms in places where sediment collected."},
+{c:22,q:"A skeleton has 1/8 of its original carbon-14. The half-life is 5,730 years. How old is it?",
+ a:"About 17,190 years", w:["About 11,460 years","About 22,920 years","About 5,730 years"],
+ x:"1 → 1/2 → 1/4 → 1/8 is 3 half-lives, and 3 × 5,730 = 17,190."},
+{c:22,q:"Charcoal from an ancient campfire has about 12% of its original carbon-14. Roughly how old is it?",
+ a:"About 17,000–17,500 years", w:["About 5,700 years","About 11,500 years","About 23,000 years"],
+ x:"100 → 50 → 25 → 12.5%, so it's just past 3 half-lives (the key uses 3 × 5,730 = 17,190; the exact value is about 17,500)."},
+{c:22,q:"In carbon-14 dating, what actually changes after an organism dies?",
+ a:"Carbon-14 decays to nitrogen-14 while carbon-12 stays constant, so the C-14/C-12 ratio falls",
+ w:["Carbon-12 decays into carbon-14","The organism keeps absorbing carbon-14","Both isotopes decay at the same rate"],
+ x:"The key says this is useful for ages up to about 75,000 years."},
+{c:22,q:"How can a fossil freshwater reptile be found in both Brazil and West Africa?",
+ a:"South America and Africa were joined (Gondwana) when the reptile lived",
+ w:["The reptile swam across the Atlantic","Convergent evolution produced the same species twice","Humans carried it between continents"],
+ x:"This is evidence from continental drift."},
+{c:22,q:"What caused the uplift of the Himalayas?",
+ a:"India colliding with Eurasia", w:["The asteroid impact 65 mya","Volcanic eruptions in Siberia","Glaciers retreating after the ice age"],
+ x:"About 65 million years ago, India sat just south of the equator and had not yet collided."},
+{c:22,q:"Which mass extinction coincided most closely with the formation of Pangaea?",
+ a:"The Permian extinction", w:["The Cretaceous extinction","The Ordovician extinction","The Holocene extinction"],
+ x:"The Permian, about 250 mya, was also the largest extinction."},
+{c:22,q:"What caused the end-Permian mass extinction (about 250 mya)?",
+ a:"Massive volcanism in Siberia → CO₂ warming, ocean acidification and low ocean oxygen",
+ w:["An asteroid impact in the Yucatán","An ice age caused by a passing star","Overhunting by early mammals"],
+ x:"About 90–96% of marine species were lost. Acidification hurt shell builders, and anaerobic bacteria released H₂S."},
+{c:22,q:"What caused the Cretaceous mass extinction (about 65 mya) that wiped out the non-avian dinosaurs?",
+ a:"A large asteroid or comet impact whose debris blocked sunlight", w:["Siberian volcanic eruptions","The formation of Pangaea","Competition from mammals"],
+ x:"The impact debris cloud disrupted the global climate for months."},
+{c:22,q:"Which condition does NOT typically lead to an adaptive radiation?",
+ a:"Every ecological niche already being full of established competitors",
+ w:["Vacant niches after a mass extinction","Colonizing an isolated island","A key evolutionary innovation (such as flight)"],
+ x:"Adaptive radiations need opportunity: empty niches, new places, or new abilities."},
+{c:22,q:"On each Caribbean island, Anolis lizards evolved similar twig, trunk, canopy and grass 'ecomorphs', but each island's lizards are most closely related to each other. This shows:",
+ a:"A separate adaptive radiation on each island, with similar ecomorphs produced by convergent evolution",
+ w:["One ecomorph migrated between all the islands","The ecomorphs are homologous across islands","Co-speciation of lizards and plants"],
+ x:"Each island has one common ancestor that diversified into niches. The look-alikes on different islands are analogous."},
+{c:22,q:"Feathers first evolved for thermoregulation and were later used for flight. This is a(n):",
+ a:"Exaptation", w:["Vestigial trait","Analogous trait","Adaptive radiation"],
+ x:"Does this mean organisms anticipate future needs? NO. Natural selection can't predict the future; it only acts on a trait's current usefulness."},
+{c:22,q:"Why is the 'march of progress' image (ape → modern human in a line) wrong?",
+ a:"Evolution is branching, not linear; humans did not evolve from chimpanzees, which are our closest living relatives",
+ w:["Humans actually evolved before chimpanzees","Evolution always moves toward more complex forms","The image has the species in the wrong order"],
+ x:"There is no direction or 'more evolved'. Each archaic human had its own branch on the tree."},
+{c:22,q:"HIV dentist tree: patients A, B, C, E and G have virus sequences nested inside the dentist's clade; D and F group with local (LP) samples. Who most likely got HIV from the dentist?",
+ a:"A, B, C, E and G", w:["D and F","All of the patients","None; the tree can't tell us"],
+ x:"A sample's closest relatives on the tree point to its likely source. Outbreak tracing works the same way."},
+{c:22,q:"Which taxonomic level includes MORE species: family or order?",
+ a:"Order", w:["Family","They always contain the same number","It depends on the kingdom"],
+ x:"Domain › Kingdom › Phylum › Class › Order › Family › Genus › Species ('Dear King Phillip Came Over For Good Soup'). An order contains several families."},
+{c:22,q:"For the leopard (Panthera pardus), what is its order?",
+ a:"Carnivora", w:["Felidae","Mammalia","Chordata"],
+ x:"Eukarya › Animalia › Chordata › Mammalia › Carnivora › Felidae › Panthera › Panthera pardus."},
+{c:22,q:"What is biogeography?",
+ a:"The study of the geographic distribution of species",
+ w:["The study of rock layers","The study of fossil ages","The study of DNA sequences"],
+ x:"Combined with continental drift, it predicts where groups evolved and where their fossils will be found."},
+];
+
+// ---------- Generated math problems ----------
+const rnd = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+const f2 = n => (Math.round(n*100)/100).toFixed(2);
+
+function genHWE(){
+  const N = [100,200,400,500,800,1000][rnd(0,5)];
+  const p = rnd(3,8)/10, q = 1-p;
+  const inHWE = Math.random() < 0.5;
+  let AA = Math.round(p*p*N), Aa = Math.round(2*p*q*N), aa = N-AA-Aa;
+  let story = "";
+  if(!inHWE){
+    // shift ~35% of heterozygotes to homozygotes (or the reverse) while keeping allele counts
+    const k = Math.round(Aa*0.35/2);
+    if(Math.random()<0.5){ AA+=k; aa+=k; Aa-=2*k; story="heterozygote deficit"; }
+    else { const k2=Math.min(k, AA, aa); AA-=k2; aa-=k2; Aa+=2*k2; story="heterozygote excess"; }
+  }
+  const P = (2*AA+Aa)/(2*N), Q = 1-P;
+  const eAA=P*P*N, eAa=2*P*Q*N, eaa=Q*Q*N;
+  const sp = ["A population of beetles","A population of wildflowers","A population of field mice","A population of frogs","A population of snails"][rnd(0,4)];
+  const head = `${sp} (N = ${N}): ${AA} AA, ${Aa} Aa, ${aa} aa.`;
+  const kind = rnd(0,2);
+  if(kind===0){
+    return {c:20,gen:true,q:head+"\nWhat is the frequency of the A allele (p)? (2 decimals)",num:P,tol:0.011,
+      x:`p = (2×${AA} + ${Aa}) / (2×${N}) = ${2*AA+Aa}/${2*N} = ${f2(P)}`};
+  } else if(kind===1){
+    return {c:20,gen:true,q:head+"\nIf this population were in HWE, how many Aa individuals would you EXPECT? (whole number)",num:eAa,tol:Math.max(2,eAa*0.02),
+      x:`p = ${f2(P)}, q = ${f2(Q)}. Expected Aa = 2pq × N = 2(${f2(P)})(${f2(Q)}) × ${N} ≈ ${Math.round(eAa)}`};
+  } else {
+    const ans = inHWE ? "Yes, observed ≈ expected" : (story==="heterozygote deficit" ? "No, too few heterozygotes (e.g., selection against Aa, or non-random mating)" : "No, too many heterozygotes (e.g., heterozygote advantage)");
+    const opts = ["Yes, observed ≈ expected","No, too few heterozygotes (e.g., selection against Aa, or non-random mating)","No, too many heterozygotes (e.g., heterozygote advantage)"];
+    return {c:20,gen:true,q:head+"\nIs this population in Hardy-Weinberg equilibrium?",
+      a:ans,w:opts.filter(o=>o!==ans),
+      x:`p = ${f2(P)}, q = ${f2(Q)}.\nExpected: AA ≈ ${Math.round(eAA)}, Aa ≈ ${Math.round(eAa)}, aa ≈ ${Math.round(eaa)}\nObserved: AA = ${AA}, Aa = ${Aa}, aa = ${aa}`};
+  }
+}
+function genC14(){
+  const n = rnd(1,5);
+  const fr = ["1/2","1/4","1/8","1/16","1/32"][n-1], pct=[50,25,12.5,6.25,3.125][n-1];
+  const useP = Math.random()<0.5;
+  return {c:22,gen:true,q:`A sample has ${useP? pct+"%" : fr} of its original carbon-14 (half-life 5,730 years). How old is it, in years?`,
+    num:n*5730,tol:30,x:`${useP?pct+"%":fr} = ${n} half-life${n>1?"s":""} → ${n} × 5,730 = ${(n*5730).toLocaleString()} years`};
+}
+
+// ---------- Engine ----------
+const $ = id => document.getElementById(id);
+const shuffle = arr => { for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]];} return arr; };
+let deck=[], i=0, right=0, missed=[], answered=false;
+
+function build(chapters, len, calc, hweOnly){
+  let d;
+  if(hweOnly){ d = Array.from({length:15}, genHWE); }
+  else {
+    d = shuffle(BANK.filter(b=>chapters.includes(b.c)));
+    if(calc){
+      const nGen = Math.max(2, Math.round(Math.min(len,d.length)*0.15));
+      const gens=[];
+      for(let k=0;k<nGen;k++){
+        const pick = [];
+        if(chapters.includes(20)) pick.push(genHWE);
+        if(chapters.includes(22)) pick.push(genC14);
+        if(pick.length) gens.push(pick[rnd(0,pick.length-1)]());
+      }
+      d = d.slice(0, Math.max(0, Math.min(len, d.length+gens.length) - gens.length)).concat(gens);
+      d = shuffle(d);
+    } else d = d.slice(0,len);
+  }
+  return d;
+}
+function start(d){
+  deck=d; i=0; right=0; missed=[];
+  if(!deck.length){ alert("Pick at least one chapter."); return; }
+  $("setup").hidden=true; $("done").hidden=true; $("quiz").hidden=false;
+  show();
+}
+function show(){
+  answered=false; $("next").disabled=true;
+  const q=deck[i];
+  $("pos").textContent=`Question ${i+1} of ${deck.length}`;
+  $("tag").textContent=`Ch ${q.c}${q.gen?" · math":""}`;
+  $("run").textContent=`${right} correct`;
+  $("prog").style.width=(i/deck.length*100)+"%";
+  const box=$("qbox"); box.innerHTML="";
+  const h=document.createElement("p"); h.className="q"; h.textContent=q.q; box.appendChild(h);
+  if(q.num!==undefined){
+    const row=document.createElement("div"); row.className="row";
+    const inp=document.createElement("input"); inp.type="number"; inp.step="any"; inp.className="num"; inp.id="numIn";
+    const b=document.createElement("button"); b.textContent="Check";
+    const go=()=>{ if(answered||inp.value==="") return; grade(Math.abs(parseFloat(inp.value)-q.num)<=q.tol, String(q.tol<1?f2(q.num):Math.round(q.num))); inp.disabled=true; b.disabled=true; };
+    b.onclick=go; inp.onkeydown=e=>{ if(e.key==="Enter"){ e.stopPropagation(); if(!answered) go(); else nextQ(); } };
+    row.append(inp,b); box.appendChild(row); setTimeout(()=>inp.focus(),0);
+  } else {
+    const opts=shuffle([q.a,...q.w]);
+    opts.forEach((o,k)=>{
+      const b=document.createElement("button"); b.className="opt"; b.textContent=`${k+1}. ${o}`; b.dataset.v=o;
+      b.onclick=()=>{ if(answered) return;
+        const ok=o===q.a;
+        box.querySelectorAll(".opt").forEach(x=>{ x.disabled=true; if(x.dataset.v===q.a) x.classList.add("correct"); });
+        if(!ok) b.classList.add("wrong");
+        grade(ok, q.a);
+      };
+      box.appendChild(b);
+    });
+  }
+}
+function grade(ok, ans){
+  answered=true; const q=deck[i];
+  if(ok) right++; else missed.push(q);
+  const fb=document.createElement("div"); fb.className="fb "+(ok?"ok":"bad");
+  fb.textContent=(ok?"✓ Correct. ":"✗ Answer: "+ans+"\n")+(q.x||"");
+  $("qbox").appendChild(fb);
+  $("run").textContent=`${right} correct`;
+  $("next").disabled=false; $("next").textContent = i===deck.length-1 ? "See results" : "Next";
+  $("next").focus();
+}
+function nextQ(){ if(!answered) return; i++; if(i>=deck.length) finish(); else show(); }
+function finish(){
+  $("quiz").hidden=true; $("done").hidden=false;
+  const total=right+missed.length;
+  const pct= total? Math.round(right/total*100):0;
+  $("final").textContent=`${right} / ${total}  (${pct}%)`;
+  $("finalSub").textContent= !total ? "No questions answered." : missed.length ? `${missed.length} missed. Review them below, or retry just those.` : "Perfect run.";
+  $("retryMissed").hidden=!missed.length;
+  const m=$("missed"); m.innerHTML="";
+  missed.forEach(q=>{
+    const d=document.createElement("div"); d.className="miss";
+    const t=document.createElement("div"); t.style.fontWeight="600"; t.style.whiteSpace="pre-line"; t.textContent=q.q;
+    const a=document.createElement("div"); a.className="a"; a.textContent="→ "+(q.a ?? (q.tol<1?f2(q.num):Math.round(q.num)));
+    const x=document.createElement("div"); x.className="hint"; x.style.whiteSpace="pre-line"; x.textContent=q.x||"";
+    d.append(t,a,x); m.appendChild(d);
+  });
+}
+$("start").onclick=()=>{
+  const ch=[...document.querySelectorAll('input[name=ch]:checked')].map(c=>+c.value);
+  start(build(ch, +$("len").value, $("calc").checked, false));
+};
+$("hweOnly").onclick=()=>start(build([20],15,true,true));
+$("next").onclick=nextQ;
+$("quit").onclick=()=>{ finish(); };
+$("again").onclick=()=>{ $("done").hidden=true; $("setup").hidden=false; };
+$("retryMissed").onclick=()=>start(shuffle(missed.map(q=> q.gen && q.num!==undefined ? (q.c===22?genC14():genHWE()) : q)));
+document.addEventListener("keydown",e=>{
+  if($("quiz").hidden) return;
+  if(e.target.tagName==="INPUT" || (e.key==="Enter" && e.target.tagName==="BUTTON")) return;
+  if(e.key==="Enter" && answered){ e.preventDefault(); nextQ(); }
+  const k=parseInt(e.key,10);
+  if(k>=1&&k<=4&&!answered){ const b=$("qbox").querySelectorAll(".opt")[k-1]; if(b) b.click(); }
+});
+</script>
+</body>
+</html>

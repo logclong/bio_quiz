@@ -1,0 +1,1240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BIOL 1610 Unit 3 Quiz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: study-desk split. Question card on the left, running scoreboard + formula sheet on the right; stacks on phones.
+   Palette borrows from an H&E-stained slide: hematoxylin violet as the accent, eosin pink as the highlight. */
+:root{
+  --bg:#F5F4F9; --surface:#FFFFFF; --sunk:#ECEAF3; --line:#DAD6E6;
+  --fg:#1B1828; --muted:#625C78;
+  --accent:#4A3A93; --accent-ink:#FFFFFF; --accent-soft:#E6E1F7;
+  --eosin:#C23D73; --eosin-soft:#FBE4EE;
+  --good:#1D7F49; --good-soft:#DFF3E7; --bad:#B8402B; --bad-soft:#FBE5E0;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#14121C; --surface:#1D1A28; --sunk:#252134; --line:#363049;
+  --fg:#ECE9F6; --muted:#A39DBB;
+  --accent:#A698F2; --accent-ink:#15121F; --accent-soft:#2D2747;
+  --eosin:#F07FAA; --eosin-soft:#3A2030;
+  --good:#5BCB8A; --good-soft:#173527; --bad:#F2846E; --bad-soft:#3D1F1A;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#14121C; --surface:#1D1A28; --sunk:#252134; --line:#363049;
+  --fg:#ECE9F6; --muted:#A39DBB;
+  --accent:#A698F2; --accent-ink:#15121F; --accent-soft:#2D2747;
+  --eosin:#F07FAA; --eosin-soft:#3A2030;
+  --good:#5BCB8A; --good-soft:#173527; --bad:#F2846E; --bad-soft:#3D1F1A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 48px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+code,.mono{font-family:var(--f-mono);font-size:.92em;background:var(--sunk);padding:1px 5px;border-radius:4px;white-space:nowrap}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Header */
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.4vw,40px);line-height:1.05;margin:4px 0 0;text-wrap:balance;letter-spacing:-.01em}
+.exam{display:flex;align-items:center;gap:10px;background:var(--eosin-soft);color:var(--fg);border-radius:999px;padding:7px 14px 7px 10px;font-size:14px}
+.exam b{color:var(--eosin);font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--eosin);flex:none}
+
+/* Filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:14px;display:inline-flex;gap:6px;align-items:baseline}
+.chip small{color:var(--muted);font-size:12px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip[aria-pressed="true"] small{color:var(--accent-ink);opacity:.8}
+
+/* Grid */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
+@media (max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Card */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:18px;min-width:0}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.tag .ch{background:var(--accent-soft);color:var(--accent);font-weight:600;border-radius:6px;padding:2px 8px;font-variant-numeric:tabular-nums}
+.tag .wf{background:var(--eosin-soft);color:var(--eosin);font-weight:600;border-radius:6px;padding:2px 8px}
+.chip[data-f="whatif"][aria-pressed="false"]{border-color:var(--eosin);color:var(--eosin)}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:4px;background:var(--sunk);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.review-pill{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--eosin-soft);border-radius:8px;padding:8px 12px;font-size:14px}
+.review-pill button{background:none;border:0;color:var(--eosin);font-weight:600;padding:2px 4px;text-decoration:underline}
+.prompt{font-size:clamp(17px,2.1vw,19px);line-height:1.55;margin:0;max-width:68ch}
+.prompt p{margin:0 0 .6em}
+.prompt p:last-child{margin:0}
+.choices{display:flex;flex-direction:column;gap:10px}
+.choice{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:12px 14px;transition:border-color .15s, background .15s}
+.choice:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.choice:disabled{cursor:default}
+.key{flex:none;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;background:var(--sunk);font-family:var(--f-mono);font-size:13px;font-weight:500}
+.txt{min-width:0;padding-top:1px}
+.choice.correct{border-color:var(--good);background:var(--good-soft)}
+.choice.correct .key{background:var(--good);color:var(--surface)}
+.choice.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.choice.wrong .key{background:var(--bad);color:var(--surface)}
+.choice.dim{opacity:.55}
+.feedback{border-radius:var(--r);padding:14px 16px;font-size:15px;border-left:4px solid}
+.feedback.ok{background:var(--good-soft);border-color:var(--good)}
+.feedback.no{background:var(--bad-soft);border-color:var(--bad)}
+.feedback strong{display:block;margin-bottom:3px}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 16px;font-weight:500}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.hint{font-size:12.5px;color:var(--muted)}
+.hint kbd{font-family:var(--f-mono);font-size:11.5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--surface)}
+
+/* Results */
+.res-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.big{font-family:var(--f-display);font-weight:700;font-size:56px;line-height:1;font-variant-numeric:tabular-nums}
+.res-list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.res-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.res-list .pct{font-variant-numeric:tabular-nums;font-weight:600}
+.res-list .bar{grid-column:1 / -1}
+.res-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Sidebar */
+.side{display:flex;flex-direction:column;gap:16px;position:sticky;top:16px;min-width:0}
+@media (max-width:880px){.side{position:static}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.panel h2{font-family:var(--f-display);font-size:17px;font-weight:600;margin:0}
+.score-line{display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+.score-line .n{font-family:var(--f-display);font-size:30px;font-weight:700}
+.score-line .of{color:var(--muted);font-size:14px}
+.chrows{display:flex;flex-direction:column;gap:10px}
+.chrow{display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+.chrow .lab{display:flex;justify-content:space-between;gap:8px}
+.chrow .lab span:last-child{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stack{display:flex;height:6px;border-radius:4px;overflow:hidden;background:var(--sunk)}
+.stack .g{background:var(--good)} .stack .b{background:var(--bad)}
+.side-actions{display:flex;gap:8px;flex-wrap:wrap}
+.side-actions .btn{flex:1 1 auto;font-size:14px;padding:8px 10px}
+.formulas{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13.5px}
+.formulas li b{display:block;font-weight:600}
+.formulas li span{color:var(--muted)}
+details summary{cursor:pointer;font-family:var(--f-display);font-weight:600;font-size:17px}
+details[open] summary{margin-bottom:10px}
+/* Header extras */
+.topr{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.jump{color:var(--accent);font-weight:600;font-size:14px;text-decoration:none}
+.jump:hover{text-decoration:underline}
+
+/* Figures */
+.fig{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.figbox{overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+.fig figcaption{font-size:14px;color:var(--muted);max-width:75ch}
+.dg{display:block;width:100%;height:auto;margin:0 auto;color:var(--fg)}
+.dg text{font-family:var(--f-body);font-size:12px;fill:currentColor}
+.dg .sm{font-size:10.5px}
+.dg .b{font-weight:600}
+.dg .mono{font-family:var(--f-mono);font-size:12.5px}
+.dg .mut{fill:var(--muted)}
+.dg .acc{fill:var(--accent)}
+.dg .eo{fill:var(--eosin)}
+.dg .bad{fill:var(--bad);font-weight:600}
+.dg .good{fill:var(--good);font-weight:600}
+.dg .f-fg{fill:currentColor} .dg .f-acc{fill:var(--accent)} .dg .f-eo{fill:var(--eosin)}
+.dg .ln{stroke:currentColor;stroke-width:2;fill:none}
+.dg .thin{stroke:var(--muted);stroke-width:1;fill:none}
+.dg .rung{stroke:var(--muted);stroke-width:1}
+.dg .guide{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+.dg .dna{stroke:var(--accent);stroke-width:3.5;fill:none;stroke-linecap:round}
+.dg .lowtx{stroke-width:2;stroke-dasharray:5 4}
+.dg .rna{stroke:var(--eosin);stroke-width:5;fill:none;stroke-linecap:round}
+.dg .rna2{stroke:var(--eosin);stroke-width:3;fill:none;stroke-linecap:round}
+.dg .enz{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.dg .enz.on{fill:var(--accent)}
+.dg .enz.off{fill:var(--bad-soft);stroke:var(--bad);stroke-dasharray:3 2}
+.dg .rep{fill:var(--eosin-soft);stroke:var(--eosin);stroke-width:1.5}
+.dg .faint{opacity:.5}
+.dg .xmark{stroke:var(--bad);stroke-width:3;stroke-linecap:round;fill:none}
+.dg .cell{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+.dg .cellhl{stroke:var(--accent);stroke-width:3}
+.dg .nuc{fill:none;stroke:var(--muted);stroke-dasharray:4 3}
+.dg .plate{stroke:var(--muted);stroke-dasharray:3 3}
+.dg .spin{stroke:var(--muted);stroke-width:1}
+.dg .chr{stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.dg .chr.thin2{stroke-width:3.5}
+.dg .mats{stroke:var(--eosin)} .dg .pats{stroke:var(--accent)}
+.dg .mat{fill:var(--eosin)} .dg .pat{fill:var(--accent)}
+.dg .ring{fill:none;stroke-width:30}
+.dg .ph1{stroke:var(--line)} .dg .ph2{stroke:var(--accent-soft)} .dg .ph3{stroke:var(--eosin-soft)}
+.dg .phfocus{fill:none;stroke:var(--accent);stroke-width:4}
+.dg .cp{stroke:var(--fg);stroke-width:3} .dg .cphl{stroke:var(--accent);stroke-width:4} .dg .cpbad{stroke:var(--bad);stroke-width:4}
+.dg .box{fill:var(--sunk);stroke:var(--line)}
+.dg .boxhl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.dg .boxbad{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.5}
+.dg .nucl{fill:var(--sunk);stroke:var(--muted);stroke-width:1.2}
+.dg .tube{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+.dg .band{stroke:var(--fg);stroke-linecap:round}
+.dg .serA{stroke:var(--accent);stroke-width:2.5;fill:none}
+.dg .serB{stroke:var(--eosin);stroke-width:2.5;stroke-dasharray:6 4;fill:none}
+
+/* Reference diagrams */
+.refs{display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
+.refs > h2{font-family:var(--f-display);font-weight:700;font-size:clamp(22px,3vw,28px);margin:8px 0 0}
+.lede{margin:0;color:var(--muted);max-width:70ch}
+.ref-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.ref{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.4vw,22px);display:flex;flex-direction:column;gap:12px;min-width:0}
+.ref-head{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.ref h3{margin:0;font-family:var(--f-display);font-weight:600;font-size:18px}
+.ctls{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center}
+.ctl{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+.ctl select{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;max-width:100%}
+.ctl input{accent-color:var(--accent);width:16px;height:16px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">BIOL 1610 · Biology: How Life Works · Ch 11, 13–17</div>
+      <h1>Unit 3 Practice Quiz</h1>
+    </div>
+    <div class="topr">
+      <a class="jump" href="#diagrams">Process diagrams ↓</a>
+      <div class="exam"><span class="dot"></span><span><b>Exam</b> Thu, Nov 19 · 7:00 (may move earlier)</span></div>
+    </div>
+  </header>
+
+  <nav class="filters" id="filters" aria-label="Filter by chapter"></nav>
+
+  <main class="grid">
+    <section class="card" id="card" aria-live="polite"></section>
+
+    <aside class="side">
+      <div class="panel">
+        <h2>Your score</h2>
+        <div class="score-line"><span class="n" id="scoreN">0</span><span class="of" id="scoreOf">correct of 0 answered</span></div>
+        <div class="chrows" id="chrows"></div>
+        <div class="side-actions">
+          <button class="btn" id="btnMissed">Retry missed</button>
+          <button class="btn" id="btnShuffle">Shuffle order</button>
+          <button class="btn" id="btnReset">Start over</button>
+        </div>
+      </div>
+      <div class="panel">
+        <details open>
+          <summary>Formula sheet</summary>
+          <ul class="formulas">
+            <li><b>Product rule (AND)</b><span>Multiply: P(aa and bb) = ¼ × ¼</span></li>
+            <li><b>Sum rule (OR)</b><span>Add outcomes that can't both happen: 1/8 + 1/8</span></li>
+            <li><b>Gamete combinations</b><span>2<sup>n</sup>, n = homologous pairs (or heterozygous genes)</span></li>
+            <li><b>Recombination frequency</b><span>recombinants ÷ total × 100. 50% = unlinked</span></li>
+            <li><b>Expected new mutations</b><span>mutation rate × number of gametes</span></li>
+            <li><b>Heritability</b><span>genetic variation ÷ total phenotypic variation (0 to 1)</span></li>
+            <li><b>Genotypes from n alleles</b><span>n homozygous + n(n−1)/2 heterozygous</span></li>
+            <li><b>DNA through meiosis</b><span>G1 = 1x → after S = 2x → after MI = 1x → after MII = ½x</span></li>
+          </ul>
+        </details>
+      </div>
+    </aside>
+  </main>
+
+  <section class="refs" id="diagrams" aria-labelledby="refsH">
+    <h2 id="refsH">Process diagrams</h2>
+    <p class="lede">Each diagram starts with the normal process. Use its menu to break one part and see what fails after it. That's the reasoning the "what if" questions test.</p>
+    <div class="ref-grid" id="refs"></div>
+  </section>
+</div>
+
+<script>
+const CH = {11:"DNA replication & cell division",13:"Mutations & variation",14:"Meiosis & Mendel",15:"Sex linkage & linked genes",16:"Complex traits",17:"Gene regulation"};
+
+const Q = [
+/* ---------- Chapter 11 ---------- */
+{id:"11a",ch:11,t:"Counting chromosomes",q:`A cell has 2n = 8. How many chromosomes and how many chromatids does it have in G2?`,
+ c:[`8 chromosomes, 16 chromatids`,`16 chromosomes, 16 chromatids`,`8 chromosomes, 8 chromatids`,`4 chromosomes, 8 chromatids`],a:0,
+ e:`DNA was copied in S phase, so each of the 8 chromosomes now has 2 sister chromatids (16). Chromosome number does not change until the chromatids separate.`},
+{id:"11b",ch:11,t:"Counting chromosomes",q:`The same 2n = 8 cell is now in anaphase of mitosis. How many chromosomes are in the whole cell?`,
+ c:[`16`,`8`,`4`,`32`],a:0,
+ e:`In anaphase the sister chromatids separate and each becomes its own chromosome, so the cell briefly holds 16 chromosomes (8 heading to each pole).`},
+{id:"11c",ch:11,t:"Phases of mitosis",q:`The nuclear envelope breaks apart and kinetochore microtubules attach to the chromosomes. Which phase is this?`,
+ c:[`Prometaphase`,`Prophase`,`Metaphase`,`Telophase`],a:0,
+ e:`Prometaphase: nuclear envelope fragments and kinetochores attach to spindle microtubules. In prophase chromatin condenses and the spindle starts forming; in metaphase chromosomes line up.`},
+{id:"11d",ch:11,t:"Checkpoints",q:`A drug blocks separase, the enzyme that cuts the cohesin holding sister chromatids together. Where do treated cells get stuck?`,
+ c:[`Metaphase: chromosomes line up but can't separate`,`G1: the cell never commits to dividing`,`S phase: DNA can't be copied`,`Telophase: nuclear envelopes can't re-form`],a:0,
+ e:`Separase is activated at the M checkpoint once all kinetochores are attached. Without it, cohesin stays intact and the cell can't enter anaphase.`},
+{id:"11e",ch:11,t:"Checkpoints",q:`A cell finishes S phase, but some of its DNA is damaged. Which checkpoint keeps it from starting mitosis?`,
+ c:[`G2 checkpoint`,`G1 checkpoint`,`M checkpoint`,`G0 checkpoint`],a:0,
+ e:`The G2 checkpoint sits between S and M. Passing it promotes mitosis; failing it (damaged or unfinished DNA) holds the cell in G2.`},
+{id:"11f",ch:11,t:"G0",q:`Mature nerve cells almost never divide. Which part of the cell cycle are they in?`,
+ c:[`G0, a non-dividing state outside the cycle`,`G1, waiting for a go-ahead signal`,`G2, waiting to enter mitosis`,`Permanently arrested in metaphase`],a:0,
+ e:`G0 is a non-dividing state. Some cells (like liver cells) can leave it again; nerve and muscle cells usually stay there for life.`},
+{id:"11g",ch:11,t:"Cancer drugs",q:`Colchicine prevents microtubules from assembling. Why does it stop cell division?`,
+ c:[`No spindle forms, so kinetochores can't attach and the M checkpoint holds the cell before anaphase`,`It blocks DNA polymerase, so S phase never finishes`,`It prevents the cleavage furrow, so cytokinesis fails after anaphase`,`It breaks down cohesin early, so chromatids separate too soon`],a:0,
+ e:`Like Taxol, colchicine targets the mitotic spindle (Taxol freezes microtubules; colchicine prevents them forming). Either way chromosomes can't be pulled apart, and rapidly dividing cells are hit hardest.`},
+{id:"11h",ch:11,t:"Oncogenes",q:`A mutation makes a growth-factor receptor signal "divide" even when no growth factor is present. What kind of gene was mutated?`,
+ c:[`A proto-oncogene, which became an oncogene (too much gas)`,`A tumor-suppressor gene (no brakes)`,`A gene for DNA ligase`,`A gene active only in G0`],a:0,
+ e:`Proto-oncogenes normally promote division. A gain-of-function mutation turns one into an oncogene that pushes the cycle too hard. Tumor-suppressor mutations are loss-of-function: the brake disappears.`},
+{id:"11i",ch:11,t:"Tumor suppressors",q:`A gene's protein normally halts the cell cycle when DNA is damaged. Both copies are lost in a skin cell. What is the most likely result?`,
+ c:[`The cell keeps dividing with damaged DNA, raising cancer risk`,`The cell enters G0 permanently`,`The cell divides more slowly than normal`,`The mutation is passed to the person's children`],a:0,
+ e:`This is a tumor-suppressor gene. Losing it removes a brake, so damaged cells keep dividing. It's a somatic mutation, so it isn't inherited by children.`},
+{id:"11j",ch:11,t:"E. coli experiment",q:`Mutant E. coli that can't make thymidine keep getting bigger but don't divide until thymidine is added. What does this show?`,
+ c:[`DNA replication must be finished before the cell divides`,`Cell size alone triggers division`,`Thymidine is needed to build the cell membrane`,`Bacteria divide by mitosis`],a:0,
+ e:`Without thymidine (a DNA building block) the cells can't replicate their chromosome, so they grow but never split. Completed replication is the signal to divide.`},
+{id:"11k",ch:11,t:"Replication enzymes",q:`A mutant E. coli strain builds up lots of short, unjoined DNA pieces on its lagging strands. Which enzyme is probably defective?`,
+ c:[`DNA ligase`,`Helicase`,`Primase`,`Topoisomerase`],a:0,
+ e:`Ligase seals the sugar-phosphate backbone between Okazaki fragments. Without it the fragments stay separate.`},
+{id:"11l",ch:11,t:"Replication enzymes",q:`Which enzyme removes RNA primers and fills the gaps with DNA?`,
+ c:[`DNA polymerase I`,`DNA polymerase III`,`Primase`,`Single-strand binding protein`],a:0,
+ e:`DNA polymerase I swaps the RNA primer for DNA. DNA polymerase III does most of the new-strand synthesis; primase lays down the primers to begin with.`},
+{id:"11m",ch:11,t:"Replication enzymes",q:`Just after helicase opens the double helix, what keeps the two separated strands from pairing back up?`,
+ c:[`Single-strand binding proteins`,`Topoisomerase`,`DNA ligase`,`Histones`],a:0,
+ e:`Single-strand binding proteins coat the exposed strands. Topoisomerase works ahead of the fork, relieving the twisting strain from unwinding.`},
+{id:"11n",ch:11,t:"Leading & lagging strands",q:`Why is the lagging strand made in short Okazaki fragments?`,
+ c:[`DNA polymerase can only add nucleotides to a 3′ end, and this template runs the "wrong" way relative to the fork`,`Primase can only make short primers`,`The lagging strand is copied by RNA polymerase`,`Helicase opens that strand in short bursts`],a:0,
+ e:`New DNA is made only 5′ → 3′. The strands are antiparallel, so one new strand grows toward the fork continuously (leading) and the other must be made in pieces moving away from it (lagging).`},
+{id:"11o",ch:11,t:"Base pairing",q:`A template strand reads <code>3′-ATGCCA-5′</code>. What is the new strand?`,
+ c:[`<code>5′-TACGGT-3′</code>`,`<code>3′-TACGGT-5′</code>`,`<code>5′-ATGCCA-3′</code>`,`<code>5′-UACGGU-3′</code>`],a:0,
+ e:`A pairs with T and G with C, and the new strand is antiparallel, so it runs 5′ to 3′ opposite a 3′ to 5′ template. U appears only in RNA.`},
+{id:"11p",ch:11,t:"Meselson–Stahl",q:`E. coli grown in heavy <sup>15</sup>N are moved to light <sup>14</sup>N. After <b>one</b> round of replication, all the DNA forms a single band of intermediate density. Which model does this rule out?`,
+ c:[`Conservative`,`Semiconservative`,`Dispersive`,`It rules out none of them`],a:0,
+ e:`Conservative replication would give one heavy and one light band. A single intermediate band fits both semiconservative and dispersive; the second round is needed to tell those two apart.`},
+{id:"11q",ch:11,t:"Meselson–Stahl",q:`Same experiment, after <b>two</b> rounds in <sup>14</sup>N. What does semiconservative replication predict?`,
+ c:[`Two bands: intermediate and light, in equal amounts`,`One heavy band and one light band`,`One band between intermediate and light`,`One intermediate band only`],a:0,
+ e:`Each original heavy strand is now paired with a light strand (hybrid), and the new molecules are light-light. Dispersive would give a single band drifting toward light.`},
+{id:"11r",ch:11,t:"Chromatin",q:`A region of chromatin stays tightly packed during interphase and is rarely transcribed. What is it called?`,
+ c:[`Heterochromatin`,`Euchromatin`,`A centromere`,`A nucleoid`],a:0,
+ e:`Heterochromatin is condensed and mostly silent. Euchromatin is looser and available for transcription.`},
+
+/* ---------- Chapter 13 ---------- */
+{id:"13a",ch:13,t:"Reading the code",q:`A DNA template strand reads <code>3′-TAC GGA TTC ACT-5′</code>. What protein does it make?`,
+ c:[`Met – Pro – Lys (then stop)`,`Met – Pro – Phe – Thr`,`Tyr – Gly – Phe – Thr`,`Met – Gly – Lys (then stop)`],a:0,
+ e:`mRNA is complementary to the template: <code>5′-AUG CCU AAG UGA-3′</code>. AUG = Met, CCU = Pro, AAG = Lys, UGA = stop.`},
+{id:"13b",ch:13,t:"Mutation types",q:`In that same template, which change to the third codon (<code>TTC</code>) causes a <b>nonsense</b> mutation?`,
+ c:[`TTC → ATC`,`TTC → TTT`,`TTC → GTC`,`TTC → TCC`],a:0,
+ e:`ATC gives mRNA UAG, a stop codon (nonsense). TTT gives AAA = Lys (silent). GTC gives CAG = Gln and TCC gives AGG = Arg (both missense).`},
+{id:"13c",ch:13,t:"Frameshifts",q:`Which mutation near the start of a gene is <b>least</b> likely to change the reading frame?`,
+ c:[`Deleting 3 nucleotides in a row`,`Deleting 1 nucleotide`,`Inserting 2 nucleotides`,`Inserting 1 nucleotide`],a:0,
+ e:`Codons are read in threes. Removing exactly 3 nucleotides drops one amino acid but keeps every later codon in frame. Any change that isn't a multiple of 3 shifts the frame.`},
+{id:"13d",ch:13,t:"Silent mutations",q:`Changes at which codon position are most often silent?`,
+ c:[`The third position`,`The first position`,`The second position`,`All positions equally`],a:0,
+ e:`The code is redundant. Many amino acids have codons that differ only in the third base (CUU, CUC, CUA and CUG are all Leu).`},
+{id:"13e",ch:13,t:"Random mutation",q:`Twenty separate bacterial cultures that have never seen an antibiotic are each plated on it. The number of resistant colonies varies a lot: 0, 2, 0, 31, 1, 0, 9... What does this show?`,
+ c:[`Resistance mutations arose by chance before exposure; the antibiotic only selected them`,`The antibiotic caused the resistance mutations`,`Each culture had the same mutation rate, so the variation is measurement error`,`Bacteria mutate when they need to`],a:0,
+ e:`If the drug caused the mutations, every plate would show about the same number. Big uneven jumps mean mutations happened randomly, at different times, before the drug was added.`},
+{id:"13f",ch:13,t:"Error rates",q:`Polymerase A copies 300,000 nucleotides and makes 6 errors. Polymerase B copies 30,000,000 nucleotides and makes 3 errors. Which is more accurate, and by how much?`,
+ c:[`B, about 200× more accurate`,`A, about 200× more accurate`,`B, about 20× more accurate`,`They are equally accurate`],a:0,
+ e:`A: 6 ÷ 300,000 = 1 in 50,000. B: 3 ÷ 30,000,000 = 1 in 10,000,000. 10,000,000 ÷ 50,000 = 200. A smaller fraction means fewer errors.`},
+{id:"13g",ch:13,t:"Mutation rates",q:`A gene has a mutation rate of 2 × 10<sup>−6</sup> per gamete. A population makes 5 × 10<sup>6</sup> gametes. How many new mutations in this gene do you expect?`,
+ c:[`10`,`1`,`2.5`,`100`],a:0,
+ e:`Expected = rate × gametes = (2 × 5) × 10<sup>−6+6</sup> = 10 × 10<sup>0</sup> = 10. When multiplying powers of 10, add the exponents.`},
+{id:"13h",ch:13,t:"Germline vs somatic",q:`A mutation in one lung cell leads to a tumor. Can it be passed to the person's children?`,
+ c:[`No. It's a somatic mutation, not in eggs or sperm`,`Yes. All mutations are inherited`,`Yes, but only to sons`,`Only if it happened before age 18`],a:0,
+ e:`Only germline mutations (in cells that make eggs or sperm) are inherited and matter for evolution. Somatic mutations affect only that individual.`},
+{id:"13i",ch:13,t:"Counting genotypes",q:`A gene has 4 alleles in a population. How many different genotypes are possible?`,
+ c:[`10`,`8`,`16`,`6`],a:0,
+ e:`Homozygous: 4 (one per allele). Heterozygous: n(n − 1) ÷ 2 = 4 × 3 ÷ 2 = 6. Total = 10. One diploid individual still carries at most 2.`},
+{id:"13j",ch:13,t:"Harmful or neutral?",q:`Among 300 dogs with a disease, 210 carry allele T. Among 300 healthy dogs, 69 carry T. What can you conclude?`,
+ c:[`T is associated with the disease (70% vs 23%), so it's likely harmful`,`T is neutral, since healthy dogs also carry it`,`T protects against the disease`,`You can't tell without the total number of dogs`],a:0,
+ e:`210 ÷ 300 = 70% and 69 ÷ 300 = 23%. A big gap means association. A neutral allele would show about equal percentages in both groups.`},
+
+/* ---------- Chapter 14 ---------- */
+{id:"14a",ch:14,t:"Meiosis I vs II",q:`What separates during anaphase I?`,
+ c:[`Homologous chromosomes`,`Sister chromatids`,`Nonsister chromatids`,`Centrioles only`],a:0,
+ e:`Meiosis I separates homologs and halves the chromosome number. Sister chromatids separate in meiosis II, just like in mitosis.`},
+{id:"14b",ch:14,t:"Meiosis counts",q:`In a human cell at the end of meiosis I, how many chromosomes and chromatids are in each daughter cell?`,
+ c:[`23 chromosomes, 46 chromatids`,`46 chromosomes, 92 chromatids`,`23 chromosomes, 23 chromatids`,`46 chromosomes, 46 chromatids`],a:0,
+ e:`The cells are already haploid (23) after meiosis I, but each chromosome still has two sister chromatids. Those split in meiosis II.`},
+{id:"14c",ch:14,t:"DNA content",q:`A cell has 6 pg of DNA in G1. How much DNA is in each cell right after meiosis I?`,
+ c:[`6 pg`,`12 pg`,`3 pg`,`1.5 pg`],a:0,
+ e:`G1 = 6 pg, after S phase = 12 pg, after meiosis I = 6 pg each, after meiosis II = 3 pg each.`},
+{id:"14d",ch:14,t:"Crossing over",q:`When and between what does crossing over happen?`,
+ c:[`Prophase I, between nonsister chromatids of homologs`,`Prophase I, between sister chromatids`,`Metaphase II, between homologs`,`Prophase of mitosis, between nonsister chromatids`],a:0,
+ e:`Sister chromatids are identical, so swapping between them would change nothing. Crossing over between nonsister chromatids mixes maternal and paternal alleles. It doesn't happen in mitosis.`},
+{id:"14e",ch:14,t:"Meiosis vs mitosis",q:`Which event happens in both mitosis and meiosis II?`,
+ c:[`Sister chromatids separate`,`Homologous chromosomes pair up`,`Crossing over`,`The chromosome number is halved`],a:0,
+ e:`Meiosis II works like mitosis: sister chromatids are pulled to opposite poles. Pairing, crossing over and halving the chromosome number happen only in meiosis I.`},
+{id:"14f",ch:14,t:"Independent assortment",q:`An organism has 2n = 12. Counting only independent assortment, how many different chromosome combinations can its gametes have?`,
+ c:[`64`,`12`,`4,096`,`144`],a:0,
+ e:`n = 6 homologous pairs, and each pair can face either pole: 2<sup>6</sup> = 64. For humans that's 2<sup>23</sup> ≈ 8.4 million.`},
+{id:"14g",ch:14,t:"Mendel & meiosis",q:`Mendel's law of segregation matches which physical event in meiosis?`,
+ c:[`Homologs carrying the two alleles separating in anaphase I`,`Random orientation of different homolog pairs at metaphase I`,`Crossing over in prophase I`,`DNA replication in S phase`],a:0,
+ e:`Segregation: the two alleles of one gene go to different gametes. Independent assortment matches the random orientation of different pairs at metaphase I.`},
+{id:"14h",ch:14,t:"Testcross",q:`A purple-flowered pea plant is crossed with a white-flowered plant (pp). The offspring are 52 purple and 48 white. What is the purple parent's genotype?`,
+ c:[`Pp`,`PP`,`pp`,`Can't tell from this cross`],a:0,
+ e:`A roughly 1:1 ratio from a cross with pp means the purple parent made P and p gametes equally, so it is Pp. A PP parent would give all purple offspring.`},
+{id:"14i",ch:14,t:"Dihybrid cross",q:`AaBb × AaBb (complete dominance at both genes). What fraction of offspring show both dominant traits?`,
+ c:[`9/16`,`3/16`,`1/16`,`3/4`],a:0,
+ e:`P(A_) = 3/4 and P(B_) = 3/4, so 3/4 × 3/4 = 9/16. That's the "9" in 9:3:3:1.`},
+{id:"14j",ch:14,t:"Product rule",q:`AaBbCC × AabbCc. What is the probability of an <code>AabbCC</code> offspring?`,
+ c:[`1/8`,`1/4`,`1/16`,`1/32`],a:0,
+ e:`Treat each gene as its own Punnett square. Aa × Aa → Aa = 1/2. Bb × bb → bb = 1/2. CC × Cc → CC = 1/2. Then 1/2 × 1/2 × 1/2 = 1/8.`},
+{id:"14k",ch:14,t:"Product rule",q:`AaBbCc × AaBbCc. What is the probability of an <code>aabbcc</code> offspring?`,
+ c:[`1/64`,`1/16`,`1/27`,`1/8`],a:0,
+ e:`Each gene gives aa with probability 1/4, so 1/4 × 1/4 × 1/4 = 1/64.`},
+{id:"14l",ch:14,t:"Gamete types",q:`How many genetically different gametes can an <code>AaBbCcDD</code> individual make by independent assortment?`,
+ c:[`8`,`16`,`4`,`6`],a:0,
+ e:`Only heterozygous genes add options: A/a, B/b, C/c give 2 × 2 × 2 = 8. DD contributes only D.`},
+{id:"14m",ch:14,t:"Incomplete dominance",q:`In snapdragons, red (RR) × white (rr) gives pink (Rr). What do you get from pink × white?`,
+ c:[`1/2 pink, 1/2 white`,`All pink`,`1 red : 2 pink : 1 white`,`3 pink : 1 white`],a:0,
+ e:`Rr × rr → 1/2 Rr (pink) and 1/2 rr (white). With incomplete dominance each genotype has its own phenotype.`},
+{id:"14n",ch:14,t:"Incomplete dominance",q:`Andalusian chickens: BB = black, WW = white, BW = blue-gray. Which cross gives 100% blue-gray chicks?`,
+ c:[`Black × white`,`Blue-gray × blue-gray`,`Blue-gray × white`,`Blue-gray × black`],a:0,
+ e:`Only crossing opposite homozygotes (BB × WW) makes every chick BW. Blue-gray × blue-gray gives 1 black : 2 blue-gray : 1 white.`},
+{id:"14o",ch:14,t:"Blood types",q:`A mother has type O blood and the father has type AB. Which blood types can their children have?`,
+ c:[`A or B, each with probability 1/2`,`A, B, AB or O, 1/4 each`,`AB only`,`O or AB, each with probability 1/2`],a:0,
+ e:`ii × I<sup>A</sup>I<sup>B</sup>: every child gets i from mom and either I<sup>A</sup> or I<sup>B</sup> from dad, so I<sup>A</sup>i (type A) or I<sup>B</sup>i (type B).`},
+{id:"14p",ch:14,t:"Pedigrees",q:`Two unaffected parents have a child with a recessive disorder. Their other child is unaffected. What is the probability that this unaffected child is a carrier?`,
+ c:[`2/3`,`1/2`,`1/4`,`3/4`],a:0,
+ e:`Both parents must be Aa. Their children are 1 AA : 2 Aa : 1 aa. We know this child isn't aa, so only 3 outcomes remain, and 2 of those are Aa.`},
+{id:"14q",ch:14,t:"Pedigrees",q:`In a pedigree for a recessive trait, an affected father (aa) has an unaffected son. What is the son's genotype?`,
+ c:[`Aa`,`AA`,`AA or Aa`,`aa`],a:0,
+ e:`Every child of an aa parent receives an a allele. The son is unaffected, so his other allele must be A: Aa.`},
+{id:"14r",ch:14,t:"Blending vs particulate",q:`Purple × white peas give all purple F1, then white flowers reappear in the F2 (3:1). What idea did this disprove?`,
+ c:[`Blending inheritance`,`Particulate inheritance`,`The law of segregation`,`Independent assortment`],a:0,
+ e:`Blending predicts a permanent mix (pale purple) and lost variation. White coming back unchanged shows alleles stay separate "particles" that can be hidden and then reappear.`},
+{id:"14s",ch:14,t:"Polygenic traits",q:`Skin color darkens with each dominant allele (A, B, C). Which genotype is darkest?`,
+ c:[`AABbCc`,`AaBbCc`,`aaBBCc`,`AAbbcc`],a:0,
+ e:`Count dominant alleles: AABbCc = 4, AaBbCc = 3, aaBBCc = 3, AAbbcc = 2.`},
+
+/* ---------- Chapter 15 ---------- */
+{id:"15a",ch:15,t:"Recombination frequency",q:`A testcross of AaBb × aabb gives 410 AB, 390 ab, 95 Ab and 105 aB offspring. What is the recombination frequency?`,
+ c:[`20%`,`10%`,`50%`,`80%`],a:0,
+ e:`The parental types are the most common (AB, ab). Recombinants = 95 + 105 = 200. 200 ÷ 1,000 × 100 = 20%. That's well under 50%, so the genes are linked.`},
+{id:"15b",ch:15,t:"Linkage maps",q:`Recombination frequencies: A–B = 8%, B–C = 3%, A–C = 11%. What is the gene order?`,
+ c:[`A – B – C`,`A – C – B`,`B – A – C`,`C – A – B`],a:0,
+ e:`A and C are farthest apart (11%), and 8 + 3 = 11, so B sits between them.`},
+{id:"15c",ch:15,t:"Linkage",q:`Two genes recombine 50% of the time. What does that tell you?`,
+ c:[`They assort independently: on different chromosomes or far apart on one`,`They are tightly linked`,`They are on the X chromosome`,`They never cross over`],a:0,
+ e:`50% is the maximum and matches independent assortment. The smaller the RF, the closer two linked genes are.`},
+{id:"15d",ch:15,t:"Linked vs unlinked",q:`Which process recombines alleles of genes on <b>different</b> chromosomes?`,
+ c:[`Independent assortment at metaphase I`,`Crossing over in prophase I`,`DNA replication`,`Nondisjunction`],a:0,
+ e:`Unlinked genes recombine by independent assortment. Linked genes on the same chromosome can only be separated by crossing over.`},
+{id:"15e",ch:15,t:"X-linked crosses",q:`A carrier mother (X<sup>B</sup>X<sup>b</sup>) and a color-blind father (X<sup>b</sup>Y) have a daughter. What is the chance she is color-blind?`,
+ c:[`1/2`,`1/4`,`0`,`1`],a:0,
+ e:`Every daughter gets X<sup>b</sup> from dad. From mom she gets X<sup>B</sup> or X<sup>b</sup> (1/2 each), so 1/2 are X<sup>b</sup>X<sup>b</sup>.`},
+{id:"15f",ch:15,t:"X-linked crosses",q:`Hemophilia is X-linked recessive. A carrier woman has children with an unaffected man. What is the chance that a son has hemophilia?`,
+ c:[`1/2`,`1/4`,`0`,`1`],a:0,
+ e:`Sons get Y from dad and one X from mom: X<sup>H</sup>Y or X<sup>h</sup>Y, 1/2 each. Across all children it's 1/4; among daughters it's 0 (they can only be carriers).`},
+{id:"15g",ch:15,t:"X-linked crosses",q:`Can an affected father pass an X-linked recessive allele to his son?`,
+ c:[`No. Fathers give sons their Y, not their X`,`Yes, always`,`Yes, half the time`,`Only if the mother is a carrier`],a:0,
+ e:`A father gives his X to every daughter and his Y to every son. A son's X always comes from his mother.`},
+{id:"15h",ch:15,t:"Morgan's flies",q:`A white-eyed female fruit fly (X<sup>w</sup>X<sup>w</sup>) mates with a red-eyed male (X<sup>+</sup>Y). What do the offspring look like?`,
+ c:[`All daughters red-eyed, all sons white-eyed`,`All offspring red-eyed`,`Half of each sex white-eyed`,`All daughters white-eyed, all sons red-eyed`],a:0,
+ e:`Daughters get X<sup>+</sup> from dad (red, carriers). Sons get their only X from mom (X<sup>w</sup>), so they're white. Results that differ by sex point to an X-linked gene.`},
+{id:"15i",ch:15,t:"Nondisjunction",q:`Homologous chromosomes fail to separate in meiosis I. What are the four gametes?`,
+ c:[`Two with an extra chromosome (n+1), two missing one (n−1)`,`Two normal, one n+1, one n−1`,`All four normal`,`One n+1 and three normal`],a:0,
+ e:`An error in meiosis I affects both daughter cells, so all four gametes are abnormal. An error in only one cell during meiosis II gives two normal gametes, one n+1 and one n−1.`},
+{id:"15j",ch:15,t:"Aneuploidy",q:`Which describes Turner syndrome (XO)?`,
+ c:[`Monosomy: one copy of the X instead of two`,`Trisomy: three copies of chromosome 21`,`Trisomy: XXY`,`A normal female karyotype`],a:0,
+ e:`Monosomy = one copy of a chromosome; trisomy = three copies. Down syndrome is trisomy 21. XXY is a trisomy that develops as male because of SRY.`},
+{id:"15k",ch:15,t:"Sex determination",q:`Why does a person with XXY chromosomes develop testes?`,
+ c:[`The Y chromosome carries SRY, which triggers testis development`,`Two X chromosomes always make a male`,`The extra X is inactivated`,`Sex is set by the number of autosomes`],a:0,
+ e:`SRY (sex-determining region of Y) is the switch for testis development in mammals, regardless of how many X chromosomes are present.`},
+{id:"15l",ch:15,t:"Probability",q:`What is the probability that a couple's four children are all girls?`,
+ c:[`1/16`,`1/8`,`1/4`,`4/16`],a:0,
+ e:`Each birth is independent with P(girl) = 1/2. Product rule: (1/2)<sup>4</sup> = 1/16.`},
+
+/* ---------- Chapter 16 ---------- */
+{id:"16a",ch:16,t:"Heritability",q:`For a trait in a plant population, genetic differences account for 40 units of variation and environmental differences for 60 units. What is the heritability?`,
+ c:[`0.4`,`0.6`,`0.67`,`40`],a:0,
+ e:`Heritability = genetic variation ÷ total variation = 40 ÷ (40 + 60) = 0.4.`},
+{id:"16b",ch:16,t:"Heritability",q:`The heritability of human height is about 0.8. Which statement is correct?`,
+ c:[`About 80% of the variation in height in that population is due to genetic differences`,`80% of each person's height comes from their genes`,`Height can't be changed by the environment`,`80% of children will match their parents' height`],a:0,
+ e:`Heritability describes variation in a population, never one individual. A high value doesn't mean the environment has no effect.`},
+{id:"16c",ch:16,t:"Heritability",q:`The same sunflower population is moved into a greenhouse where every plant gets identical conditions. What happens to heritability?`,
+ c:[`It rises toward 1, because environmental variation drops`,`It drops toward 0`,`It stays exactly the same`,`It becomes negative`],a:0,
+ e:`Heritability is a ratio. Shrinking the environmental part of the variation makes the genetic part a bigger share of the total.`},
+{id:"16d",ch:16,t:"Parent–offspring slope",q:`The slope of offspring vs. mid-parent value is 0.85 for beak length and 0.15 for egg-laying date. Which trait would respond faster to selection?`,
+ c:[`Beak length, because it has higher heritability`,`Egg-laying date, because it varies more`,`Both equally`,`Neither, since slopes don't measure heritability`],a:0,
+ e:`The slope estimates heritability. Near 1 means offspring resemble parents strongly; near 0 means the trait is shaped mostly by the environment.`},
+{id:"16e",ch:16,t:"Genes vs environment",q:`Genetically identical clones planted in three different gardens grow to different heights. What causes the difference?`,
+ c:[`The environment`,`Genetic differences`,`New mutations in each garden`,`A G × E interaction, necessarily`],a:0,
+ e:`Same genotype + different heights = environmental effect (phenotypic plasticity). Different strains in one controlled environment would point to genetics.`},
+{id:"16f",ch:16,t:"G × E interaction",q:`Two wheat varieties are grown at three temperatures (yield, low → high). Which data set shows a genotype-by-environment interaction?`,
+ c:[`Variety 1: 3, 5, 7 · Variety 2: 6, 6, 6`,`Variety 1: 5, 7, 9 · Variety 2: 4, 6, 8`,`Variety 1: 4, 4, 4 · Variety 2: 2, 2, 2`,`Variety 1: 2, 4, 6 · Variety 2: 2, 4, 6`],a:0,
+ e:`G × E means the genotypes respond differently, so their lines aren't parallel. Here Variety 1 rises while Variety 2 stays flat, and the lines cross. The other sets have parallel (or identical) lines.`},
+{id:"16g",ch:16,t:"Phenotypic plasticity",q:`One hydrangea genotype makes blue flowers in acidic soil and pink flowers in basic soil. What is this an example of?`,
+ c:[`Phenotypic plasticity`,`A G × E interaction between two genotypes`,`Incomplete dominance`,`A somatic mutation`],a:0,
+ e:`Plasticity is one genotype producing different phenotypes in different environments. G × E requires comparing two or more genotypes.`},
+{id:"16h",ch:16,t:"Complex traits",q:`Why does a complex trait like height form a smooth bell curve in a population?`,
+ c:[`Many genes with small effects, plus environmental variation, blur the classes together`,`One gene with two alleles controls it`,`Height is not inherited`,`Incomplete dominance at a single gene`],a:0,
+ e:`A single-gene trait falls into a few discrete categories. Each added gene makes more classes, and environmental variation fills the gaps between them.`},
+{id:"16i",ch:16,t:"G × E in practice",q:`A seed company calls Variety X "the best wheat for every farm." Why is that claim weak?`,
+ c:[`With G × E, the best genotype depends on the environment, so a farmer needs yield data from conditions like their own`,`Wheat yield has zero heritability`,`Every wheat variety yields the same everywhere`,`Seed companies can't measure yield`],a:0,
+ e:`When genotype lines cross, the "winner" changes across environments. Performance can't be predicted without knowing the soil, rainfall and temperature.`},
+
+/* ---------- Chapter 17 ---------- */
+{id:"17a",ch:17,t:"lac operon",q:`Someone drinks a glass of milk (lactose) and hasn't eaten any glucose. What happens to the lac operon in their gut E. coli?`,
+ c:[`High transcription: the repressor is off and cAMP–CRP is on`,`Off: the repressor stays bound to the operator`,`Low transcription: cAMP is low`,`Off: lactose acts as a corepressor`],a:0,
+ e:`Allolactose binds the repressor so it releases the operator. With glucose low, cAMP is high and cAMP–CRP helps RNA polymerase bind. Both conditions give maximum transcription.`},
+{id:"17b",ch:17,t:"lac operon",q:`Lactose <b>and</b> glucose are both present. What does the lac operon do?`,
+ c:[`Low transcription, because high glucose keeps cAMP low and CRP inactive`,`High transcription, because the repressor is off`,`No transcription, because the repressor stays on`,`High transcription, because CRP works without cAMP`],a:0,
+ e:`The repressor is off (lactose present), but without cAMP–CRP the promoter is weak. Cells use glucose first.`},
+{id:"17c",ch:17,t:"lac mutants",q:`The lac operator is mutated so the repressor can't bind it. What happens to transcription?`,
+ c:[`Always on, with or without lactose`,`Never on, even with lactose`,`On only when lactose is present`,`On only when glucose is present`],a:0,
+ e:`The repressor has nowhere to bind, so it can't turn the operon off. Deleting lacI (no repressor made) gives the same result.`},
+{id:"17d",ch:17,t:"lac mutants",q:`A mutant repressor can still bind the operator but can no longer bind allolactose. What happens?`,
+ c:[`Never on, even when lactose is present`,`Always on`,`Normal regulation`,`On only when glucose is absent`],a:0,
+ e:`Allolactose normally pulls the repressor off the operator. If the repressor can't sense it, it stays bound and the operon is stuck off.`},
+{id:"17e",ch:17,t:"lac mutants",q:`The lac promoter is mutated so RNA polymerase can't bind. What happens with lactose present and glucose absent?`,
+ c:[`No transcription`,`Maximum transcription`,`Normal regulation`,`Transcription only if the repressor is deleted`],a:0,
+ e:`RNA polymerase must bind the promoter to transcribe. No other signal can make up for a broken promoter.`},
+{id:"17f",ch:17,t:"Operon parts",q:`Which part of the lac system is a gene that codes for the repressor protein?`,
+ c:[`lacI`,`The operator`,`The promoter`,`lacZ`],a:0,
+ e:`lacI is the regulatory gene that makes the repressor. The operator is the DNA site the repressor binds; the promoter is where RNA polymerase binds; lacZ, lacY and lacA code for enzymes that use lactose.`},
+{id:"17g",ch:17,t:"Repressible operons",q:`In the trp operon, high tryptophan binds the repressor so it can bind the operator. What is tryptophan acting as?`,
+ c:[`A corepressor`,`An inducer`,`An activator`,`A promoter`],a:0,
+ e:`A corepressor is a small molecule that activates a repressor to switch an operon off. In the lac operon, allolactose is an inducer that inactivates the repressor.`},
+{id:"17h",ch:17,t:"Chromatin",q:`What do histone acetylation and DNA methylation usually do to transcription?`,
+ c:[`Acetylation loosens chromatin and increases it; methylation tightens it and silences genes`,`Both increase transcription`,`Both silence genes`,`Acetylation silences genes; methylation increases transcription`],a:0,
+ e:`Acetyl groups loosen histone grip on DNA, so it's open for transcription. Methylated DNA is packed tighter and silenced.`},
+{id:"17i",ch:17,t:"Cell differentiation",q:`Your muscle cells and liver cells look and work very differently. Why?`,
+ c:[`Same DNA, but each cell type expresses different genes`,`They have different DNA`,`Muscle cells lost the liver genes`,`Liver cells have more chromosomes`],a:0,
+ e:`Almost all your somatic cells carry the same genome. Differences come from regulating which genes are expressed.`},
+{id:"17j",ch:17,t:"X-inactivation",q:`The first cloned calico cat had a different coat pattern from the cat she was cloned from. Why?`,
+ c:[`X-inactivation is random in each early cell, so the patches form differently`,`Cloning introduced new mutations`,`The clone had different coat-color genes`,`Coat color is set by the environment only`],a:0,
+ e:`Females inactivate one X per cell at random (a Barr body). Same DNA, but which X is silenced varies, so the orange/black patches differ.`},
+{id:"17k",ch:17,t:"RNA interference",q:`Researchers inject roundworms with double-stranded RNA that matches part of one gene's mRNA. At what level is the gene silenced?`,
+ c:[`mRNA: siRNAs guide destruction or blocking of the matching mRNA`,`DNA: the gene is deleted`,`Transcription: RNA polymerase can't bind`,`Protein: the finished protein is degraded`],a:0,
+ e:`The dsRNA is cut into ~21–22 nucleotide siRNAs that pair with matching mRNA. The DNA and transcription are untouched; silencing happens after transcription.`},
+{id:"17l",ch:17,t:"Regulation steps",q:`Which process lets one eukaryotic gene produce several different proteins?`,
+ c:[`Alternative RNA splicing`,`DNA methylation`,`Histone acetylation`,`Operon control`],a:0,
+ e:`Different combinations of exons can be kept in the mature mRNA, giving different proteins. Operons are a bacterial system.`},
+
+/* ---------- What-if questions (a step is blocked or broken) ---------- */
+{id:"w11a",ch:11,w:1,t:"Helicase fails",q:`Helicase stops working at the start of S phase. What happens?`,
+ c:[`The strands can't be separated, so no new DNA is made and the cell can't pass the G2 checkpoint`,`Only the lagging strand fails to be copied`,`Replication continues, but Okazaki fragments aren't joined`,`The cell skips S phase and divides with half its DNA`],a:0,
+ e:`Helicase opens the double helix at the fork. With no single-stranded template, DNA polymerase has nothing to copy, and the G2 checkpoint keeps unreplicated cells out of mitosis.`},
+{id:"w11b",ch:11,w:1,t:"Primase blocked",q:`A drug blocks primase. Which new strands are affected?`,
+ c:[`Both leading and lagging, because every new strand needs an RNA primer to start`,`Only the lagging strand`,`Only the leading strand`,`Neither, because DNA polymerase III can start a strand on its own`],a:0,
+ e:`DNA polymerase can only add to an existing 3′ OH. The leading strand needs one primer and the lagging strand needs one per Okazaki fragment. Without primase, neither can start.`},
+{id:"w11c",ch:11,w:1,t:"Topoisomerase blocked",q:`Topoisomerase is inhibited (some chemotherapy drugs do this). What goes wrong during replication?`,
+ c:[`Twisting strain builds up ahead of the fork until replication stalls`,`The separated strands immediately pair back up`,`Okazaki fragments are never joined`,`RNA primers are left in the DNA`],a:0,
+ e:`Topoisomerase relieves the supercoiling caused by unwinding. The other choices describe losing single-strand binding proteins, ligase and DNA polymerase I.`},
+{id:"w11d",ch:11,w:1,t:"DNA polymerase I fails",q:`DNA polymerase I is defective, but every other replication enzyme works. What is left in the new DNA?`,
+ c:[`RNA primer segments, so the lagging strand stays in unjoined pieces`,`Gaps where the leading strand never started`,`Extra supercoils ahead of the fork`,`Nothing, because DNA polymerase III also removes primers`],a:0,
+ e:`DNA polymerase I replaces primer RNA with DNA. Ligase can only seal DNA to DNA, so Okazaki fragments with RNA still attached can't be joined.`},
+{id:"w11e",ch:11,w:1,t:"Cytokinesis blocked",q:`A cell completes mitosis, but cytokinesis is blocked. What results?`,
+ c:[`One cell with two nuclei, each holding a full set of chromosomes`,`Two cells, each with half the chromosomes`,`Two normal daughter cells`,`One nucleus with half the DNA`],a:0,
+ e:`Mitosis divides the nucleus; cytokinesis divides the cytoplasm. If only the second step fails, both nuclei end up in the same cell.`},
+{id:"w11f",ch:11,w:1,t:"Cohesin fails early",q:`Cohesin breaks down right after S phase instead of at anaphase. What is the most likely result?`,
+ c:[`Sister chromatids drift apart early and are sorted randomly, so daughter cells get the wrong number of chromosomes`,`The cell divides normally`,`DNA replication repeats`,`The cell enters G0`],a:0,
+ e:`Cohesin keeps sister chromatids paired until every kinetochore is attached. That pairing is what guarantees each daughter cell gets exactly one copy of each chromosome.`},
+{id:"w11g",ch:11,w:1,t:"G1 checkpoint lost",q:`A cell loses its G1 checkpoint and ignores stop signals. What happens?`,
+ c:[`It keeps entering S phase and dividing, even with damaged DNA or no growth signal`,`It stops dividing permanently`,`It can no longer replicate its DNA`,`It goes straight from G1 to mitosis without copying its DNA`],a:0,
+ e:`The G1 checkpoint is the main go/no-go decision for dividing. Losing it lets cells divide without control, which is a hallmark of cancer.`},
+{id:"w11h",ch:11,w:1,t:"One mutated copy",q:`A cell gets a mutation in only ONE of its two copies of a gene. In which case is that single mutation enough to push the cell to divide?`,
+ c:[`A proto-oncogene that becomes an overactive oncogene`,`A tumor-suppressor gene that stops working`,`Both cases equally`,`Neither, because both copies must always be mutated`],a:0,
+ e:`An overactive oncogene is a stuck gas pedal, so one copy is enough. With a tumor suppressor, the remaining good copy still makes a working brake, so usually both copies must be lost.`},
+{id:"w13a",ch:13,w:1,t:"Start codon mutated",q:`A point mutation changes a gene's start codon from AUG to AUA. What is the most likely result?`,
+ c:[`Translation can't begin at the normal spot, so little or no normal protein is made`,`Met becomes Ile, but the protein still works`,`The protein is longer than normal`,`No effect, because the change is in the third position`],a:0,
+ e:`AUG is the start signal (and codes Met). AUA codes Ile but isn't a start signal. Third-position changes are often silent, but not when they destroy the start codon.`},
+{id:"w13b",ch:13,w:1,t:"Stop codon mutated",q:`A mutation changes a gene's stop codon from UGA to UGG. What happens to the protein?`,
+ c:[`Translation continues past the normal end, making a longer protein`,`The protein is shorter`,`No change, because UGG is also a stop codon`,`Translation can't start`],a:0,
+ e:`UGG codes for Trp, so the ribosome keeps adding amino acids until it reaches another stop codon further along the mRNA.`},
+{id:"w13c",ch:13,w:1,t:"Proofreading lost",q:`DNA polymerase's proofreading is disabled in a cell line. What changes?`,
+ c:[`The mutation rate rises sharply, as in flu viruses whose polymerase can't proofread`,`Replication stops completely`,`Only the lagging strand is copied`,`Mutations start appearing only in genes the cell needs`],a:0,
+ e:`Proofreading fixes most copying errors as they happen. Without it errors pile up much faster. Mutations are still random with respect to need.`},
+{id:"w13d",ch:13,w:1,t:"Where a frameshift hits",q:`A one-nucleotide insertion lands in the second-to-last codon of a gene instead of the second codon. Why is it usually less harmful there?`,
+ c:[`Only codons after the insertion are misread, and very few are left`,`Insertions near the end of a gene aren't transcribed`,`The ribosome corrects insertions near the end`,`It isn't a frameshift, because it's near the end`],a:0,
+ e:`It is still a frameshift. Everything downstream is read in the wrong frame, so the damage depends on how much of the gene comes after it.`},
+{id:"w14a",ch:14,w:1,t:"No crossing over",q:`A mutation prevents crossing over in meiosis, but everything else works. What happens?`,
+ c:[`Gametes are still haploid, but fewer new allele combinations form and linked genes are always inherited together`,`Gametes end up diploid`,`Meiosis stops at prophase I`,`Independent assortment stops too`],a:0,
+ e:`Crossing over is one of three sources of variation. Independent assortment and random fertilization still work. (In real cells crossovers also help homologs separate correctly, so separation errors can rise too.)`},
+{id:"w14b",ch:14,w:1,t:"Mitosis instead of meiosis",q:`A plant makes its gametes by mitosis instead of meiosis. What happens at fertilization?`,
+ c:[`The zygote has twice the normal chromosome number (4n)`,`The zygote is normal (2n)`,`The zygote is haploid (n)`,`Fertilization can't happen`],a:0,
+ e:`Mitosis keeps the chromosome number at 2n, so two 2n gametes make a 4n zygote. Halving the number in meiosis is what keeps it constant across generations.`},
+{id:"w14c",ch:14,w:1,t:"No independent assortment",q:`Suppose all of a person's maternal chromosomes always went to the same pole in meiosis I. Ignoring crossing over, how many chromosome combinations could their gametes have?`,
+ c:[`2: all maternal or all paternal`,`23`,`About 8.4 million`,`46`],a:0,
+ e:`Normally each of the 23 pairs lines up independently, giving 2<sup>23</sup> ≈ 8.4 million combinations. If every pair is locked in the same orientation, only 2 are possible.`},
+{id:"w14d",ch:14,w:1,t:"Meiosis II skipped",q:`Homologs separate normally in meiosis I, but meiosis II never happens. What are the resulting cells like?`,
+ c:[`n chromosomes, each still with two sister chromatids (twice a normal gamete's DNA)`,`2n chromosomes`,`n chromosomes with single chromatids, just like normal gametes`,`No chromosomes at all`],a:0,
+ e:`Meiosis I already halved the chromosome number; meiosis II only splits sister chromatids. In DNA terms the cells stay at 1x instead of dropping to ½x.`},
+{id:"w15a",ch:15,w:1,t:"SRY deleted",q:`An XY embryo's Y chromosome is missing the SRY gene. How does it develop?`,
+ c:[`Testes don't form, so it develops female characteristics`,`As a typical male`,`It can't survive`,`As male, because having a Y is enough`],a:0,
+ e:`SRY is the switch that starts testis development. Without it the default pathway runs, even though a Y chromosome is present.`},
+{id:"w15b",ch:15,w:1,t:"X nondisjunction",q:`In a mother, the X chromosomes fail to separate during meiosis. An egg with NO X is fertilized by an X-bearing sperm. What is the child's karyotype?`,
+ c:[`45, XO: Turner syndrome (monosomy)`,`47, XXX`,`47, XXY`,`46, XX`],a:0,
+ e:`The egg contributes no sex chromosome and the sperm contributes one X, so the child has a single X (monosomy X).`},
+{id:"w15c",ch:15,w:1,t:"X nondisjunction",q:`From the same mother, an egg that received BOTH X chromosomes is fertilized by a Y-bearing sperm. What is the result?`,
+ c:[`47, XXY, which develops as male because of SRY`,`47, XXY, which develops as female because there are two X's`,`46, XY`,`45, YO`],a:0,
+ e:`XX from the egg plus Y from the sperm gives XXY (Klinefelter syndrome), a trisomy. SRY on the Y triggers testis development.`},
+{id:"w16a",ch:16,w:1,t:"No genetic variation",q:`Every plant in a field is a genetically identical clone, but the soil varies across the field. What is the heritability of plant height in this field?`,
+ c:[`0, because all the variation is environmental`,`1`,`0.5`,`It can't be estimated without a parent–offspring graph`],a:0,
+ e:`Heritability = genetic variation ÷ total variation. With identical genotypes the genetic variation is 0, so heritability is 0 even though height is still controlled by genes.`},
+{id:"w17a",ch:17,w:1,t:"CRP site deleted",q:`The CRP (CAP) binding site next to the lac promoter is deleted. Lactose is present and glucose is absent. What happens to transcription?`,
+ c:[`Low, because cAMP–CRP can't help RNA polymerase bind`,`High, because the repressor is off`,`Zero, because the repressor stays bound`,`Higher than normal`],a:0,
+ e:`The repressor is off, but the lac promoter is weak without its activator. The result looks the same as when glucose is present.`},
+{id:"w17b",ch:17,w:1,t:"Extra cAMP",q:`Researchers add extra cAMP to E. coli growing with both glucose and lactose. What happens to lac transcription?`,
+ c:[`It rises, because cAMP activates CRP even with glucose present`,`It stays low`,`It drops to zero`,`Nothing changes, because cAMP only acts on the repressor`],a:0,
+ e:`Glucose holds the lac operon down mainly by keeping cAMP low. Supplying cAMP directly bypasses that signal, and the repressor is already off because lactose is present.`},
+{id:"w17c",ch:17,w:1,t:"Acetyl removal blocked",q:`A drug blocks the enzymes that remove acetyl groups from histones. What happens to many genes?`,
+ c:[`Histones stay acetylated, chromatin stays loose and transcription increases`,`Chromatin condenses and genes are silenced`,`The DNA becomes methylated`,`The DNA sequence changes`],a:0,
+ e:`Acetylation loosens chromatin. Blocking its removal keeps genes accessible to the transcription machinery. Drugs like this are used in some cancer treatments.`},
+{id:"w17d",ch:17,w:1,t:"Methylation blocked",q:`A cell can no longer add methyl groups to DNA. What can happen to genes that were silenced by methylation?`,
+ c:[`Some turn back on, because the methyl marks aren't copied onto new DNA as the cell divides`,`They are deleted from the genome`,`They become even more strongly silenced`,`Nothing, because methylation doesn't affect expression`],a:0,
+ e:`Methyl marks are normally copied onto new strands after replication. Without that enzyme, new DNA is unmethylated, chromatin loosens and silenced genes can be expressed again.`},
+{id:"w17e",ch:17,w:1,t:"RNAi enzyme missing",q:`In the roundworm RNAi experiment, the worms lack the enzyme (Dicer) that cuts double-stranded RNA into siRNAs. What happens?`,
+ c:[`No siRNAs form, so the target mRNA isn't silenced and the protein is still made`,`The gene's DNA is deleted`,`Every mRNA in the cell is destroyed`,`Transcription of the gene stops`],a:0,
+ e:`siRNAs are what guide the silencing complex to the matching mRNA. Without the cutting step there is no guide, so translation continues normally.`}
+];
+
+/* ---------- Diagrams (inline SVG, colored by the page's theme tokens) ---------- */
+let dgN = 0;
+const T = (x,y,t,c="",a="middle") => `<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${t}</text>`;
+const X = (x,y,s=9) => `<path class="xmark" d="M${x-s},${y-s}L${x+s},${y+s}M${x+s},${y-s}L${x-s},${y+s}"/>`;
+const fig = (svg, cap) => `<figure class="fig"><div class="figbox">${svg}</div><figcaption>${cap}</figcaption></figure>`;
+function svgWrap(w,h,label,body){
+  const u = ++dgN;
+  return `<svg class="dg" viewBox="0 0 ${w} ${h}" style="max-width:${w}px;min-width:${Math.min(w,520)}px" role="img" aria-label="${label}"><defs>`+
+    `<marker id="ah${u}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="f-fg"/></marker>`+
+    `<marker id="aa${u}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="f-acc"/></marker>`+
+    `</defs>${body(`url(#ah${u})`,`url(#aa${u})`)}</svg>`;
+}
+
+/* Replication fork */
+const FORK_PARTS = {
+  topo:{x:150,y:130,label:"Topoisomerase",lx:150,ly:100},
+  helicase:{x:262,y:130,label:"Helicase",lx:236,ly:178},
+  ssb:{x:326,y:188,label:"SSBs",lx:326,ly:210},
+  primase:{x:362,y:176,label:"Primase",lx:362,ly:228},
+  pol3:{x:440,y:176,label:"DNA pol III",lx:440,ly:210},
+  pol1:{x:477,y:176,label:"DNA pol I",lx:494,ly:228},
+  ligase:{x:557,y:176,label:"Ligase",lx:557,ly:210}
+};
+const FORK_TXT = {
+  "":"Normal: helicase unwinds the helix, topoisomerase relieves the twisting ahead of it, SSBs hold the strands apart, primase lays RNA primers, DNA pol III extends each primer's 3′ end, DNA pol I swaps primers for DNA, and ligase seals the nicks.",
+  helicase:"Helicase broken: the strands never separate, so there is no template. Nothing after it can happen and replication stops.",
+  topo:"Topoisomerase broken: supercoils build up ahead of the fork until it stalls.",
+  ssb:"SSBs missing: the separated strands pair back up (or fold on themselves), so polymerase loses its template.",
+  primase:"Primase broken: no primers means no 3′ end to extend, so neither the leading nor the lagging strand can start.",
+  pol3:"DNA pol III broken: primers are laid down but never extended, so almost no new DNA is made.",
+  pol1:"DNA pol I broken: RNA primers stay in the new DNA. Ligase can't join RNA to DNA, so lagging-strand fragments stay separate.",
+  ligase:"Ligase broken: fragments are made and primers replaced, but the nicks stay open, so the lagging strand stays in pieces."
+};
+function dFork(o={}){
+  return svgWrap(680,262,"Replication fork and its enzymes"+(o.broken?", with "+FORK_PARTS[o.broken].label+" not working":""),(ah,aa)=>{
+    const st = k => o.broken===k ? "off" : o.focus===k ? "on" : "";
+    const lc = k => o.broken===k ? "bad" : o.focus===k ? "acc b" : "";
+    let b = `<line class="ln" x1="215" y1="46" x2="120" y2="46" marker-end="${ah}"/>`+T(168,36,"fork moves this way","sm mut");
+    b += `<line class="ln" x1="40" y1="122" x2="250" y2="122"/><line class="ln" x1="40" y1="138" x2="250" y2="138"/>`;
+    for (let x=48; x<246; x+=12) b += `<line class="rung" x1="${x}" y1="123" x2="${x}" y2="137"/>`;
+    b += `<polyline class="ln" points="250,122 300,72 640,72"/><polyline class="ln" points="250,138 300,188 640,188"/>`;
+    b += T(34,126,"5′","sm","end")+T(34,142,"3′","sm","end")+T(646,76,"3′","sm","start")+T(646,192,"5′","sm","start");
+    // leading strand
+    b += `<line class="rna" x1="604" y1="84" x2="624" y2="84"/><line class="dna" x1="600" y1="84" x2="340" y2="84" marker-end="${aa}"/>`;
+    b += T(468,106,"Leading strand: one primer, made continuously toward the fork","sm");
+    // lagging strand
+    b += `<line class="rna" x1="380" y1="176" x2="396" y2="176"/><line class="dna" x1="399" y1="176" x2="426" y2="176" marker-end="${aa}"/>`;
+    b += `<line class="rna" x1="468" y1="176" x2="486" y2="176"/><line class="dna" x1="489" y1="176" x2="550" y2="176"/>`;
+    b += `<line class="dna" x1="564" y1="176" x2="626" y2="176"/>`;
+    b += T(498,156,"Lagging strand: Okazaki fragments, made away from the fork","sm");
+    // enzymes
+    b += `<ellipse class="enz ${st("topo")}" cx="150" cy="130" rx="14" ry="20"/>`;
+    b += `<circle class="enz ${st("helicase")}" cx="262" cy="130" r="13"/>`;
+    b += `<circle class="enz ${st("ssb")}" cx="318" cy="188" r="5"/><circle class="enz ${st("ssb")}" cx="334" cy="188" r="5"/>`;
+    b += `<circle class="enz ${st("primase")}" cx="362" cy="176" r="10"/>`;
+    b += `<circle class="enz ${st("pol3")}" cx="440" cy="176" r="10"/><circle class="enz ${st("pol3")}" cx="326" cy="84" r="10"/>`;
+    b += `<circle class="enz ${st("pol1")}" cx="477" cy="176" r="10"/>`;
+    b += `<circle class="enz ${st("ligase")}" cx="557" cy="176" r="9"/>`;
+    Object.entries(FORK_PARTS).forEach(([k,p]) => { b += T(p.lx,p.ly,p.label,lc(k)); });
+    b += T(326,62,"DNA pol III",lc("pol3"));
+    if (o.broken){ const p = FORK_PARTS[o.broken]; b += X(p.x,p.y); if (o.broken==="pol3") b += X(326,84); }
+    b += `<line class="rna" x1="40" y1="250" x2="58" y2="250"/>`+T(64,254,"RNA primer","sm","start");
+    b += `<line class="dna" x1="150" y1="250" x2="168" y2="250"/>`+T(174,254,"new DNA","sm","start");
+    b += `<line class="ln" x1="250" y1="250" x2="268" y2="250"/>`+T(274,254,"parent (template) DNA","sm","start");
+    return b;
+  });
+}
+
+/* Cell cycle */
+const CYCLE_TXT = {
+  "":"Normal: the G1 checkpoint decides whether to divide, the G2 checkpoint checks that DNA is completely and correctly copied, and the M checkpoint waits until every kinetochore is attached before separase cuts cohesin and anaphase starts.",
+  g1:"G1 checkpoint lost: the cell divides without a go-ahead signal or with damaged DNA. Uncontrolled division is a hallmark of cancer.",
+  g2:"G2 checkpoint lost: the cell enters mitosis with damaged or unfinished DNA.",
+  m:"M checkpoint lost: anaphase starts before every chromosome is attached, so daughter cells can get the wrong number of chromosomes."
+};
+function dCycle(o={}){
+  return svgWrap(720,290,"Cell cycle with G1, G2 and M checkpoints",()=>{
+    const cx=210, cy=145, r=95;
+    const pt = (rr,f) => { const a=f*2*Math.PI-Math.PI/2; return [cx+rr*Math.cos(a), cy+rr*Math.sin(a)]; };
+    const arc = (rr,f0,f1) => { const [x0,y0]=pt(rr,f0), [x1,y1]=pt(rr,f1); return `M${x0.toFixed(1)},${y0.toFixed(1)} A${rr},${rr} 0 ${f1-f0>.5?1:0} 1 ${x1.toFixed(1)},${y1.toFixed(1)}`; };
+    let b = "";
+    [["G1",0,.42,"ph1",.21],["S",.42,.72,"ph2",.57],["G2",.72,.9,"ph1",.81],["M",.9,1,"ph3",.935]].forEach(([n,f0,f1,c,fm]) => {
+      b += `<path d="${arc(r,f0+.004,f1-.004)}" class="ring ${c}"/>`;
+      if (o.focus===n) b += `<path d="${arc(r+19,f0+.004,f1-.004)}" class="phfocus"/>`;
+      const [tx,ty]=pt(r,fm); b += T(tx.toFixed(1),(ty+4).toFixed(1),n,o.focus===n?"acc b":"b");
+    });
+    b += T(cx,cy-8,"Interphase = G1 + S + G2","sm")+T(cx,cy+8,"S: DNA is copied","sm mut")+T(cx,cy+24,"M: mitosis + cytokinesis","sm mut");
+    [["g1",.40,"G1 checkpoint","start"],["g2",.9,"G2 checkpoint","end"],["m",.975,"M checkpoint","end"]].forEach(([k,f,lab,an]) => {
+      const [x0,y0]=pt(r-20,f), [x1,y1]=pt(r+20,f), [lx,ly]=pt(r+34,f);
+      b += `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" class="${o.broken===k?"cpbad":o.focus===k?"cphl":"cp"}"/>`;
+      b += T(lx.toFixed(1),(ly+4).toFixed(1),lab,o.broken===k?"bad":o.focus===k?"acc b":"b",an);
+      if (o.broken===k){ const [xx,yy]=pt(r,f); b += X(xx.toFixed(1)*1,yy.toFixed(1)*1,8); }
+    });
+    const [gx,gy]=pt(r+16,.16);
+    b += `<line class="ln" x1="${gx.toFixed(1)}" y1="${gy.toFixed(1)}" x2="352" y2="62" marker-end="url(#ah${dgN})"/>`;
+    b += `<rect class="${o.focus==="g0"?"boxhl":"box"}" x="356" y="38" width="196" height="42" rx="8"/>`+T(454,55,"G0: left the cycle",o.focus==="g0"?"acc b":"b")+T(454,71,"nerve and muscle cells stay here","sm mut");
+    [["g1","G1: go-ahead signal? DNA undamaged?","fails → cell waits in G1 or enters G0"],["g2","G2: DNA fully and correctly copied?","fails → cell waits in G2"],["m","M: every kinetochore attached?","passes → separase cuts cohesin → anaphase"]].forEach(([k,a,c],i) => {
+      const y=128+i*48; b += T(400,y,a,(o.broken===k?"bad":o.focus===k?"acc b":"b")+" sm","start")+T(400,y+15,c,"sm mut","start");
+    });
+    return b;
+  });
+}
+
+/* Mitosis */
+const MIT_NAMES = ["Prophase","Prometaphase","Metaphase","Anaphase","Telophase"];
+const MIT_SUB = [["Chromatin condenses;","spindle starts forming"],["Envelope breaks up;","kinetochores attach"],["Chromosomes line up","at the plate"],["Sister chromatids","pulled to poles"],["Nuclei re-form;","cytokinesis splits cell"]];
+const MIT_TXT = {
+  "":"Normal: mitosis separates sister chromatids so each daughter cell gets one copy of every chromosome, then cytokinesis splits the cytoplasm.",
+  spindle:"No spindle (colchicine prevents it; Taxol freezes it): chromosomes can't attach or line up, and the M checkpoint holds the cell before anaphase.",
+  separase:"Separase blocked: cohesin is never cut. Chromosomes line up but sister chromatids can't separate, so the cell is stuck in metaphase.",
+  cohesin:"Cohesin lost early: sister chromatids drift apart before they attach and are sorted randomly, so daughter cells get the wrong chromosome numbers.",
+  cyto:"Cytokinesis blocked: the nucleus divides but the cytoplasm doesn't, leaving one cell with two nuclei."
+};
+function dMitosis(o={}){
+  return svgWrap(660,200,"Stages of mitosis",(ah)=>{
+    const cy=76; let b="";
+    const xX = (x,y,c) => `<path class="chr ${c}" d="M${x-5},${y-11}L${x+5},${y+11}M${x+5},${y-11}L${x-5},${y+11}"/>`;
+    const V = (x,y,d,c) => `<path class="chr thin2 ${c}" d="M${x-6},${y-6*d}L${x},${y+6*d}L${x+6},${y-6*d}"/>`;
+    const fade = o.broken==="spindle" ? 2 : o.broken==="separase" ? 3 : 99;
+    for (let i=0; i<5; i++){
+      const cx=66+132*i, foc=o.focus===i; let g="";
+      const cellC = "cell"+(foc?" cellhl":"");
+      const poles = `<circle class="f-fg" cx="${cx}" cy="${cy-40}" r="3"/><circle class="f-fg" cx="${cx}" cy="${cy+40}" r="3"/>`;
+      const sp = (x,y,which) => (which!=="bot"?`<line class="spin" x1="${cx}" y1="${cy-40}" x2="${x}" y2="${y}"/>`:"")+(which!=="top"?`<line class="spin" x1="${cx}" y1="${cy+40}" x2="${x}" y2="${y}"/>`:"");
+      if (i<4) g += `<circle class="${cellC}" cx="${cx}" cy="${cy}" r="48"/>`;
+      if (i===0) g += `<circle class="nuc" cx="${cx}" cy="${cy}" r="28"/>`+xX(cx-10,cy,"mats")+xX(cx+11,cy+4,"pats")+`<circle class="f-fg" cx="${cx-14}" cy="${cy-38}" r="3"/><circle class="f-fg" cx="${cx+14}" cy="${cy-38}" r="3"/>`;
+      if (i===1) g += poles+(o.broken==="spindle"?"":sp(cx-12,cy-6)+sp(cx+10,cy+8))+xX(cx-12,cy-6,"mats")+xX(cx+10,cy+8,"pats");
+      if (i===2) g += poles+`<line class="plate" x1="${cx-36}" y1="${cy}" x2="${cx+36}" y2="${cy}"/>`+sp(cx-13,cy)+sp(cx+13,cy)+xX(cx-13,cy,"mats")+xX(cx+13,cy,"pats");
+      if (i===3) g += poles+sp(cx-12,cy-24,"top")+sp(cx+12,cy-24,"top")+sp(cx-12,cy+24,"bot")+sp(cx+12,cy+24,"bot")+V(cx-12,cy-24,-1,"mats")+V(cx+12,cy-24,-1,"pats")+V(cx-12,cy+24,1,"mats")+V(cx+12,cy+24,1,"pats");
+      if (i===4){
+        const nucs = y => `<circle class="nuc" cx="${cx}" cy="${y}" r="13"/><path class="chr thin2 mats" d="M${cx-5},${y-5}q4,5 0,10"/><path class="chr thin2 pats" d="M${cx+5},${y-5}q-4,5 0,10"/>`;
+        if (o.broken==="cyto") g += `<circle class="${cellC}" cx="${cx}" cy="${cy}" r="48"/>`+nucs(cy-22)+nucs(cy+22);
+        else g += `<ellipse class="${cellC}" cx="${cx}" cy="${cy-23}" rx="34" ry="24"/><ellipse class="${cellC}" cx="${cx}" cy="${cy+23}" rx="34" ry="24"/>`+nucs(cy-23)+nucs(cy+23);
+      }
+      b += `<g${i>=fade?' opacity="0.3"':""}>${g}</g>`;
+      const sub = (i===4 && o.broken==="cyto") ? ["Nuclei re-form;","no cytokinesis"] : MIT_SUB[i];
+      b += T(cx,150,MIT_NAMES[i],foc?"acc b":"b")+T(cx,166,sub[0],"sm mut")+T(cx,180,sub[1],(i===4&&o.broken==="cyto")?"sm bad":"sm mut");
+      if (i<4) b += `<line class="ln" x1="${cx+54}" y1="${cy}" x2="${cx+78}" y2="${cy}" marker-end="${ah}"/>`;
+    }
+    if (o.broken==="spindle") b += X(264,cy)+T(264,16,"no spindle","sm bad");
+    if (o.broken==="separase") b += X(396,cy)+T(396,16,"cohesin not cut","sm bad");
+    if (o.broken==="cohesin") b += X(396,cy)+T(396,16,"sisters already apart","sm bad");
+    if (o.broken==="cyto") b += X(594,cy,8);
+    return b;
+  });
+}
+
+/* Meiosis */
+const MEI_TXT = {
+  normal:"Normal: meiosis I separates homologs (2n → n) and meiosis II separates sister chromatids. Two-colored chromatids come from crossing over in prophase I.",
+  nocross:"No crossing over: gametes are still n, but every chromatid is all maternal or all paternal, so fewer new allele combinations form.",
+  ndj1:"Nondisjunction in meiosis I: both homologs go to the same cell, so all four gametes are abnormal (two n+1, two n−1).",
+  ndj2:"Nondisjunction in meiosis II: one cell's sister chromatids don't separate, giving two normal gametes, one n+1 and one n−1."
+};
+function dMeiosis(o={}){
+  const mode=o.mode||"normal", nc=mode==="nocross";
+  const M1=["mat","mat"], M2=nc?["mat","mat"]:["mat","pat"], P1=nc?["pat","pat"]:["pat","mat"], P2=["pat","pat"];
+  const mi = mode==="ndj1" ? [[[M1,M2],[P1,P2]],[]] : [[[M1,M2]],[[P1,P2]]];
+  const gam = mode==="ndj1" ? [[[M1],[P1]],[[M2],[P2]],[],[]] : mode==="ndj2" ? [[[M1],[M2]],[],[[P1]],[[P2]]] : [[[M1]],[[M2]],[[P1]],[[P2]]];
+  const glab = mode==="ndj1" ? ["n+1","n+1","n−1","n−1"] : mode==="ndj2" ? ["n+1","n−1","n","n"] : ["n","n","n","n"];
+  return svgWrap(560,262,"Meiosis with one homologous pair. "+MEI_TXT[mode],(ah)=>{
+    const cd = (x,y,[t,u]) => `<rect class="${t}" x="${x}" y="${y}" width="6" height="15" rx="2"/><rect class="${u}" x="${x}" y="${y+15}" width="6" height="15" rx="2"/>`;
+    const put = (cx,cy,items) => {
+      const ws = items.map(it => it.length*8-2);
+      const tot = ws.reduce((a,c)=>a+c,0)+6*Math.max(0,items.length-1);
+      let x = cx-tot/2, s = "";
+      items.forEach((it,k) => { it.forEach((chd,j) => { s += cd(x+j*8,cy-15,chd); }); if (it.length===2) s += `<circle class="f-fg" cx="${x+7}" cy="${cy}" r="2"/>`; x += ws[k]+6; });
+      return s;
+    };
+    const ar = (x1,y1,x2,y2) => `<line class="ln" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" marker-end="${ah}"/>`;
+    let b = T(172,16,"Meiosis I","b")+T(351,16,"Meiosis II","b");
+    b += `<circle class="cell" cx="80" cy="118" r="52"/>`+put(80,118,[[M1,M2],[P1,P2]]);
+    b += `<circle class="cell" cx="250" cy="64" r="36"/>`+put(250,64,mi[0])+`<circle class="cell" cx="250" cy="174" r="36"/>`+put(250,174,mi[1]);
+    [28,88,150,210].forEach((y,i) => { b += `<circle class="cell" cx="440" cy="${y}" r="22"/>`+put(440,y,gam[i])+T(470,y+4,glab[i],glab[i]==="n"?"sm mut":"sm bad","start"); });
+    b += ar(134,104,210,72)+ar(134,132,210,166)+ar(288,56,414,32)+ar(288,72,414,86)+ar(288,166,414,150)+ar(288,182,414,206);
+    if (mode==="ndj1") b += X(172,88,8)+X(172,149,8);
+    if (mode==="ndj2") b += X(351,44,8)+X(351,79,8);
+    b += T(80,192,"Start: 2n, after S phase","sm mut")+T(80,206,nc?"no crossing over":"crossing over in prophase I",nc?"sm bad":"sm mut");
+    b += T(250,232,"After meiosis I","sm mut")+T(250,246,mode==="ndj1"?"homologs did not separate":"n, homologs separated",mode==="ndj1"?"sm bad":"sm mut");
+    b += T(440,252,mode==="ndj2"?"top cell: sisters didn't separate":"Gametes",mode==="ndj2"?"sm bad":"sm mut");
+    b += `<rect class="mat" x="20" y="240" width="6" height="12" rx="2"/>`+T(30,250,"maternal","sm","start")+`<rect class="pat" x="20" y="226" width="6" height="12" rx="2"/>`+T(30,236,"paternal","sm","start");
+    return b;
+  });
+}
+
+/* lac operon */
+const LAC_MUTS = [["","None"],["operator","Operator can't bind repressor"],["lacI","lacI deleted (no repressor)"],["super","Repressor can't bind allolactose"],["promoter","Promoter broken"],["crp","CRP site deleted"],["camp","Extra cAMP added"]];
+function lacState(st){
+  const lac=!!st.lac, glu=!!st.glu, mut=st.mut||"";
+  const lacI=mut!=="lacI", opOK=mut!=="operator", promOK=mut!=="promoter", crpOK=mut!=="crp", sup=mut==="super", camp=mut==="camp";
+  const repOff = lac && !sup, bound = lacI && opOK && !repOff, act = crpOK && (!glu || camp);
+  const level = (!promOK || bound) ? "OFF" : act ? "HIGH" : "LOW";
+  return {lac,glu,mut,lacI,opOK,promOK,crpOK,sup,camp,repOff,bound,act,level};
+}
+function lacText(st){
+  const s = lacState(st);
+  if (!s.promOK) return "Promoter broken: RNA polymerase can't bind, so the operon is OFF no matter what else is happening.";
+  const rep = !s.lacI ? "No repressor is made (lacI deleted)." : (s.sup && s.lac) ? "The mutant repressor can't bind allolactose, so it stays on the operator." : !s.opOK ? "The repressor can't bind the mutated operator." : s.lac ? "Allolactose binds the repressor and pulls it off the operator." : "With no lactose, the repressor sits on the operator.";
+  const act = !s.crpOK ? "CRP has no binding site, so it can't help RNA polymerase." : s.camp ? "Extra cAMP activates CRP even though glucose is present." : s.glu ? "Glucose keeps cAMP low, so CRP stays inactive." : "Low glucose raises cAMP, which activates CRP.";
+  const res = s.level==="OFF" ? "Result: OFF, because the repressor blocks RNA polymerase." : s.level==="HIGH" ? "Result: HIGH, because the repressor is off and cAMP–CRP boosts RNA polymerase." : "Result: LOW, because the repressor is off but there's no cAMP–CRP boost.";
+  return `${rep} ${act} ${res}`;
+}
+function dLac(st){
+  const s = lacState(st);
+  return svgWrap(680,236,`lac operon, transcription ${s.level}`,(ah,aa)=>{
+    let b = T(20,22,`Lactose ${s.lac?"present":"absent"} · Glucose ${s.glu?"present":"absent"}${s.camp?" · extra cAMP added":""}`,"sm mut","start");
+    b += T(660,22,`Transcription: ${s.level}`,s.level==="HIGH"?"good":s.level==="LOW"?"acc b":"bad","end");
+    b += `<line class="ln" x1="10" y1="120" x2="670" y2="120"/>`;
+    [["lacI",20,100,!s.lacI,"deleted"],["CRP site",120,184,!s.crpOK,"deleted"],["Promoter",184,262,!s.promOK,"mutated"],["Operator",262,326,!s.opOK,"mutated"],["lacZ",336,446],["lacY",446,546],["lacA",546,646]].forEach(([n,x0,x1,bad,why]) => {
+      b += `<rect class="${bad?"boxbad":"box"}" x="${x0}" y="108" width="${x1-x0}" height="24" rx="3"/>`+T((x0+x1)/2,124,n,"sm");
+      if (bad) b += X((x0+x1)/2,90,8)+T((x0+x1)/2,70,why,"sm bad");
+    });
+    if (s.act) b += `<rect class="enz" x="124" y="80" width="56" height="24" rx="12"/>`+T(152,96,"cAMP–CRP","sm");
+    if (s.promOK) b += `<ellipse class="enz" cx="223" cy="92" rx="30" ry="13"/>`+T(223,96,"RNA pol","sm");
+    if (s.bound) b += `<rect class="rep" x="265" y="80" width="60" height="24" rx="5"/>`+T(295,96,"Repressor","sm");
+    if (s.level==="HIGH") b += `<line class="dna" x1="340" y1="94" x2="636" y2="94" marker-end="${aa}"/>`+T(488,84,"lots of mRNA for the lactose enzymes","sm acc");
+    else if (s.level==="LOW") b += `<line class="dna lowtx" x1="340" y1="94" x2="636" y2="94"/>`+T(488,84,"a little mRNA","sm mut");
+    else b += T(488,96,"no mRNA","sm bad");
+    // repressor's story, below lacI
+    if (!s.lacI) b += T(20,160,"no repressor made","sm bad","start");
+    else {
+      b += `<line class="thin" x1="60" y1="134" x2="60" y2="158" marker-end="${ah}"/>`;
+      if (s.bound && s.sup && s.lac) b += T(20,178,"repressor made; it ignores","sm bad","start")+T(20,192,"allolactose and stays bound","sm bad","start");
+      else if (s.bound) b += T(20,178,"repressor made; it binds","sm mut","start")+T(20,192,"the operator","sm mut","start");
+      else if (s.repOff) b += `<rect class="rep" x="30" y="164" width="60" height="22" rx="5"/>`+T(60,179,"Repressor","sm")+`<circle class="f-eo" cx="98" cy="166" r="6"/>`+T(20,206,"inactive: allolactose bound","sm mut","start");
+      else b += `<rect class="rep" x="30" y="164" width="60" height="22" rx="5"/>`+T(60,179,"Repressor","sm")+T(20,206,"can't bind the mutant operator","sm bad","start");
+    }
+    // CRP's story, below the promoter
+    if (!s.crpOK) b += T(238,170,"CRP has nowhere to bind","sm bad");
+    else if (!s.act) b += `<rect class="enz faint" x="210" y="160" width="56" height="22" rx="11"/>`+T(238,175,"CRP","sm")+T(238,200,"inactive: cAMP low (glucose)","sm mut");
+    return b;
+  });
+}
+
+/* Codons */
+const BASES="UCAG", AA1="FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG";
+const AA3={F:"Phe",L:"Leu",S:"Ser",Y:"Tyr","*":"Stop",C:"Cys",W:"Trp",P:"Pro",H:"His",Q:"Gln",R:"Arg",I:"Ile",M:"Met",T:"Thr",N:"Asn",K:"Lys",V:"Val",A:"Ala",D:"Asp",E:"Glu",G:"Gly"};
+const aaOf = c => AA3[AA1[BASES.indexOf(c[0])*16+BASES.indexOf(c[1])*4+BASES.indexOf(c[2])]];
+const toMRNA = t => t.split("").map(x => ({T:"A",A:"U",G:"C",C:"G"})[x]).join("");
+function translate(mr){
+  const started = mr[0]==="AUG"; let done=false;
+  const out = mr.map((c,i) => { if (!started) return i===0 ? "no start" : "—"; if (done) return "—"; const a=aaOf(c); if (a==="Stop") done=true; return a; });
+  return {out, started, stopped:done};
+}
+function dCodons(tmpl, mi=-1, mc=""){
+  const blocks=[{name:"Original",t:tmpl}];
+  if (mi>=0){ const m=[...tmpl]; m[mi]=mc; blocks.push({name:"Mutated",t:m}); }
+  const W=150+(tmpl.length+1)*78, H=blocks.length*124+4;
+  return svgWrap(W,H,"Template DNA, mRNA codons and amino acids",()=>{
+    let b=""; const orig = translate(tmpl.map(toMRNA));
+    blocks.forEach((bl,k) => {
+      const y0=k*124+4, mr=bl.t.map(toMRNA), tr=translate(mr);
+      b += T(10,y0+12,bl.name,"b","start");
+      [["Template 3′→5′",bl.t],["mRNA 5′→3′",mr],["Amino acid",tr.out]].forEach(([lab,vals],r) => {
+        const y=y0+22+r*32; b += T(140,y+18,lab,"sm mut","end");
+        vals.forEach((v,i) => {
+          const x=150+i*78, hit=k===1&&i===mi, changed = r===2 && k===1 && v!==orig.out[i];
+          b += `<rect class="${hit?"boxbad":"box"}" x="${x}" y="${y}" width="70" height="26" rx="4"/>`+T(x+35,y+18,v,r<2?"mono":changed?"bad":v==="Stop"?"b":"");
+        });
+        if (r===2 && tr.started && !tr.stopped) b += T(150+vals.length*78+2,y+18,"keeps going…","sm bad","start");
+      });
+    });
+    return b;
+  });
+}
+
+/* Chromatin */
+const CHR_TXT = {
+  "":"Normal: acetylated histones loosen chromatin so RNA polymerase can reach genes. DNA methylation packs chromatin tight and silences genes.",
+  deacetyl:"Acetyl removal blocked: histones stay acetylated, chromatin stays open and more genes are transcribed.",
+  methyl:"Methylation blocked: methyl marks aren't copied onto new DNA, so silenced genes can turn back on as the cell divides."
+};
+function dChromatin(o={}){
+  return svgWrap(640,196,"Tight heterochromatin versus open euchromatin",(ah)=>{
+    let b="";
+    [35,65,95,125,155,185].forEach(x => b += `<circle class="nucl" cx="${x}" cy="80" r="15"/>`);
+    let p="M20,96"; for (let x=20; x<200; x+=30) p += ` Q${x+15},58 ${x+30},96`;
+    b += `<path class="ln" d="${p}"/>`;
+    [50,110,170].forEach(x => b += `<line class="thin" x1="${x}" y1="96" x2="${x}" y2="108"/><circle class="f-eo" cx="${x}" cy="112" r="4"/>`+T(x,130,"CH₃","sm eo"));
+    let q="M340,96"; [380,450,520,590].forEach(x => q += ` L${x-15},96 Q${x},58 ${x+15},96`); q += " L630,96";
+    [380,450,520,590].forEach(x => b += `<circle class="nucl" cx="${x}" cy="80" r="15"/>`);
+    b += `<path class="ln" d="${q}"/>`;
+    [380,450,520,590].forEach(x => b += `<line class="thin" x1="${x}" y1="65" x2="${x}" y2="54"/>`+T(x,48,"Ac","sm acc b"));
+    b += `<ellipse class="enz" cx="485" cy="100" rx="18" ry="10"/>`+T(485,126,"RNA pol","sm");
+    b += `<line class="ln" x1="236" y1="62" x2="324" y2="62" marker-end="${ah}"/>`+T(280,52,"add acetyl","sm");
+    b += `<line class="ln" x1="324" y1="104" x2="236" y2="104" marker-end="${ah}"/>`;
+    b += T(280,124,"remove acetyl,",o.broken==="deacetyl"?"sm bad":"sm")+T(280,138,"add methyl",o.broken==="methyl"?"sm bad":"sm");
+    if (o.broken) b += X(280,104,8);
+    b += T(110,166,"Heterochromatin: packed tight","b")+T(110,182,"methylated DNA → genes OFF","sm mut");
+    b += T(485,166,"Euchromatin: open","b")+T(485,182,"acetylated histones → genes ON","sm mut");
+    return b;
+  });
+}
+
+/* RNA interference */
+const RNAI_TXT = {
+  "":"Normal: Dicer cuts double-stranded RNA into siRNAs. An siRNA guides a protein complex to the matching mRNA, which is cut or blocked. The DNA and transcription are untouched.",
+  dicer:"Dicer missing: no siRNAs are made, so nothing targets the mRNA and the protein is still made."
+};
+function dRNAi(o={}){
+  const off = o.broken==="dicer";
+  return svgWrap(680,140,"RNA interference steps",(ah)=>{
+    const ar = (x1,x2) => `<line class="ln" x1="${x1}" y1="63" x2="${x2}" y2="63" marker-end="${ah}"/>`;
+    let b = `<line class="rna2" x1="20" y1="58" x2="110" y2="58"/><line class="rna2" x1="20" y1="68" x2="110" y2="68"/>`+T(65,98,"double-stranded","sm")+T(65,112,"RNA","sm");
+    b += ar(118,166)+T(142,46,"Dicer cuts",off?"sm bad":"sm");
+    if (off) b += X(142,63,8);
+    let g = "";
+    [44,60,76].forEach(y => g += `<line class="rna2" x1="176" y1="${y}" x2="206" y2="${y}"/><line class="rna2" x1="176" y1="${y+5}" x2="206" y2="${y+5}"/>`);
+    g += T(191,98,"siRNAs","sm")+T(191,112,"(21–22 nt)","sm mut");
+    g += ar(216,258)+`<ellipse class="enz" cx="300" cy="63" rx="34" ry="20"/><line class="rna2" x1="286" y1="63" x2="314" y2="63"/>`+T(300,98,"silencing","sm")+T(300,112,"complex","sm");
+    g += ar(342,384)+`<line class="rna2" x1="394" y1="63" x2="468" y2="63"/><line class="rna2" x1="480" y1="63" x2="554" y2="63"/>`+T(474,98,"matching mRNA","sm")+T(474,112,"cut or blocked","sm");
+    b += `<g${off?' opacity="0.3"':""}>${g}</g>`;
+    b += T(664,67,off?"protein still made":"no protein made",off?"bad":"good","end");
+    return b;
+  });
+}
+
+/* Meselson–Stahl */
+function dMeselson(){
+  return svgWrap(560,232,"Meselson–Stahl predicted bands for three replication models",()=>{
+    const Y={L:86,B:100,Y:114,H:142};
+    let b="";
+    [[86,"light"],[114,"hybrid"],[142,"heavy"]].forEach(([y,l]) => b += `<line class="guide" x1="52" y1="${y}" x2="548" y2="${y}"/>`+T(46,y+4,l,"sm mut","end"));
+    [["Conservative",130,[[["H",5],["L",5]],[["H",5],["L",9]]],"ruled out by generation 1"],["Semiconservative",300,[[["Y",6]],[["Y",5],["L",5]]],"matches the data"],["Dispersive",470,[[["Y",6]],[["B",6]]],"ruled out by generation 2"]].forEach(([name,x,gens,verdict]) => {
+      gens.forEach((bands,gi) => {
+        const tx = x+(gi?26:-26);
+        b += `<rect class="tube" x="${tx-13}" y="40" width="26" height="130" rx="13"/>`;
+        bands.forEach(([k,w]) => b += `<line class="band" x1="${tx-8}" y1="${Y[k]}" x2="${tx+8}" y2="${Y[k]}" style="stroke-width:${w}px"/>`);
+        b += T(tx,186,gi?"gen 2":"gen 1","sm mut");
+      });
+      const ok = name==="Semiconservative";
+      b += T(x,206,name,ok?"acc b":"b")+T(x,222,verdict,ok?"sm good":"sm mut");
+    });
+    return b;
+  });
+}
+
+/* G × E */
+function dGxE(){
+  return svgWrap(640,226,"Genotype by environment: crossing lines versus parallel lines",()=>{
+    let b="";
+    [[60,"G × E: lines not parallel",[3,5,7],[6,6,6],"acc b"],[380,"No G × E: parallel lines",[5,7,9],[4,6,8],"b"]].forEach(([ox,title,a,c,tc]) => {
+      const w=220,h=130,oy=34, px=i=>ox+i*w/2, py=v=>oy+h-v/10*h;
+      b += T(ox+w/2,18,title,tc)+`<line class="thin" x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy+h}"/><line class="thin" x1="${ox}" y1="${oy+h}" x2="${ox+w}" y2="${oy+h}"/>`;
+      ["Cool","Moderate","Hot"].forEach((l,i) => b += T(px(i),oy+h+16,l,"sm mut"));
+      b += T(ox-6,oy+4,"10","sm mut","end")+T(ox-6,oy+h+4,"0","sm mut","end");
+      b += `<polyline class="serA" points="${a.map((v,i)=>px(i)+","+py(v)).join(" ")}"/><polyline class="serB" points="${c.map((v,i)=>px(i)+","+py(v)).join(" ")}"/>`;
+      a.forEach((v,i) => b += `<circle class="f-acc" cx="${px(i)}" cy="${py(v)}" r="3.5"/>`);
+      c.forEach((v,i) => b += `<circle class="f-eo" cx="${px(i)}" cy="${py(v)}" r="3.5"/>`);
+    });
+    b += `<text transform="rotate(-90)" x="-99" y="20" text-anchor="middle" class="sm mut">yield (kg/plant)</text>`;
+    b += `<line class="serA" x1="236" y1="212" x2="258" y2="212"/>`+T(264,216,"Variety 1","sm","start")+`<line class="serB" x1="346" y1="212" x2="368" y2="212"/>`+T(374,216,"Variety 2","sm","start");
+    return b;
+  });
+}
+
+/* Punnett square */
+function dPunnett(top,left,cells,hl=[],topLab="",leftLab=""){
+  const cw=66, chh=38, ox=100, oy=44, W=ox+cw*top.length+16, H=oy+chh*left.length+12;
+  return svgWrap(W,H,"Punnett square",()=>{
+    let b = T(ox+cw*top.length/2,14,topLab,"sm mut")+`<text transform="rotate(-90)" x="${-(oy+chh*left.length/2)}" y="18" text-anchor="middle" class="sm mut">${leftLab}</text>`;
+    top.forEach((g,j) => b += T(ox+cw*j+cw/2,oy-10,g,"b"));
+    left.forEach((g,i) => b += T(ox-12,oy+chh*i+chh/2+5,g,"b","end"));
+    cells.forEach((row,i) => row.forEach((c,j) => {
+      const on = hl.some(([a,d]) => a===i && d===j);
+      b += `<rect class="${on?"boxhl":"box"}" x="${ox+cw*j}" y="${oy+chh*i}" width="${cw}" height="${chh}"/>`+T(ox+cw*j+cw/2,oy+chh*i+chh/2+5,c,on?"acc b":"");
+    }));
+    return b;
+  });
+}
+
+/* Which diagram goes with which question (shown after answering) */
+const lacFig = st => fig(dLac(st), lacText(st));
+const DIAG = {
+  "11a":()=>fig(dCycle({focus:"S"}),"DNA is copied in S phase, so by G2 every chromosome has two sister chromatids."),
+  "11b":()=>fig(dMitosis({focus:3}),"In anaphase the sister chromatids separate, and each one now counts as its own chromosome."),
+  "11c":()=>fig(dMitosis({focus:1}),"Prometaphase: the nuclear envelope is gone and kinetochores attach to spindle microtubules."),
+  "11d":()=>fig(dMitosis({broken:"separase"}),MIT_TXT.separase),
+  "11e":()=>fig(dCycle({focus:"g2"}),"The G2 checkpoint sits between S phase and mitosis and checks the copied DNA."),
+  "11f":()=>fig(dCycle({focus:"g0"}),"G0 is a non-dividing state outside the cycle."),
+  "11g":()=>fig(dMitosis({broken:"spindle"}),MIT_TXT.spindle),
+  "11i":()=>fig(dCycle({broken:"g1"}),CYCLE_TXT.g1),
+  "11j":()=>fig(dCycle({focus:"S"}),"The cell has to finish S phase (copying its DNA) before it can move on to division."),
+  "11k":()=>fig(dFork({broken:"ligase"}),FORK_TXT.ligase),
+  "11l":()=>fig(dFork({focus:"pol1"}),"DNA pol I sits on the next fragment's RNA primer and replaces it with DNA."),
+  "11m":()=>fig(dFork({focus:"ssb"}),"SSBs coat the exposed single strands right behind helicase."),
+  "11n":()=>fig(dFork(),"Both new strands grow 5′ → 3′. The leading strand grows toward the fork; the lagging strand grows away from it in pieces."),
+  "11p":()=>fig(dMeselson(),"Generation 1 shows one hybrid band, which conservative replication can't produce."),
+  "11q":()=>fig(dMeselson(),"Generation 2: semiconservative predicts a hybrid band and a light band. Dispersive predicts one band drifting toward light."),
+  "11r":()=>fig(dChromatin(),CHR_TXT[""]),
+  "13a":()=>fig(dCodons(["TAC","GGA","TTC","ACT"]),"Pair each template base (A→U, T→A, G→C, C→G), then read the mRNA codons in the codon table."),
+  "13b":()=>fig(dCodons(["TAC","GGA","TTC","ACT"],2,"ATC"),"TTC → ATC turns the mRNA codon AAG (Lys) into UAG, a stop codon."),
+  "14a":()=>fig(dMeiosis(),MEI_TXT.normal),
+  "14b":()=>fig(dMeiosis(),"After meiosis I each cell is haploid, but its chromosomes still have two sister chromatids."),
+  "14c":()=>fig(dMeiosis(),"G1 = 1x → after S = 2x → after meiosis I = 1x per cell → after meiosis II = ½x per gamete."),
+  "14d":()=>fig(dMeiosis(),"The two-colored chromatids show crossing over between nonsister chromatids in prophase I."),
+  "14e":()=>fig(dMeiosis(),"Meiosis II (right half) separates sister chromatids, just like mitosis."),
+  "14g":()=>fig(dMeiosis(),"Meiosis I sends the two homologs (and the two alleles they carry) to different cells."),
+  "14h":()=>fig(dPunnett(["P","p"],["p","p"],[["Pp","pp"],["Pp","pp"]],[[0,0],[1,0]],"purple parent","white parent"),"Pp × pp gives 1 Pp (purple) : 1 pp (white), the 1:1 ratio in the data."),
+  "14m":()=>fig(dPunnett(["R","r"],["r","r"],[["Rr","rr"],["Rr","rr"]],[[0,0],[1,0]],"pink parent","white parent"),"Rr × rr: half pink (Rr), half white (rr)."),
+  "14n":()=>fig(dPunnett(["B","B"],["W","W"],[["BW","BW"],["BW","BW"]],[[0,0],[0,1],[1,0],[1,1]],"black parent","white parent"),"BB × WW: every chick is BW (blue-gray)."),
+  "14o":()=>fig(dPunnett(["Iᴬ","Iᴮ"],["i","i"],[["Iᴬi","Iᴮi"],["Iᴬi","Iᴮi"]],[],"type AB father","type O mother"),"Every child gets i from mom: Iᴬi (type A) or Iᴮi (type B)."),
+  "14p":()=>fig(dPunnett(["A","a"],["A","a"],[["AA","Aa"],["Aa","aa"]],[[0,1],[1,0]],"carrier parent","carrier parent"),"Ignore the aa box (the child is unaffected). Two of the three remaining boxes are Aa: 2/3."),
+  "15e":()=>fig(dPunnett(["Xᴮ","Xᵇ"],["Xᵇ","Y"],[["XᴮXᵇ","XᵇXᵇ"],["XᴮY","XᵇY"]],[[0,1]],"carrier mother","color-blind father"),"Daughters are the top row. One of the two is XᵇXᵇ: 1/2."),
+  "15f":()=>fig(dPunnett(["Xᴴ","Xʰ"],["Xᴴ","Y"],[["XᴴXᴴ","XᴴXʰ"],["XᴴY","XʰY"]],[[1,1]],"carrier mother","unaffected father"),"Sons are the bottom row. One of the two is XʰY: 1/2."),
+  "15h":()=>fig(dPunnett(["Xʷ","Xʷ"],["X⁺","Y"],[["X⁺Xʷ","X⁺Xʷ"],["XʷY","XʷY"]],[[1,0],[1,1]],"white-eyed mother","red-eyed father"),"Daughters (top row) get dad's X⁺ and are red-eyed. Sons (bottom row) get mom's Xʷ and are white-eyed."),
+  "15i":()=>fig(dMeiosis({mode:"ndj1"}),MEI_TXT.ndj1),
+  "16f":()=>fig(dGxE(),"G × E shows up as lines that aren't parallel. Parallel lines mean both genotypes respond to the environment the same way."),
+  "17a":()=>lacFig({lac:1,glu:0}),
+  "17b":()=>lacFig({lac:1,glu:1}),
+  "17c":()=>lacFig({lac:0,glu:0,mut:"operator"}),
+  "17d":()=>lacFig({lac:1,glu:0,mut:"super"}),
+  "17e":()=>lacFig({lac:1,glu:0,mut:"promoter"}),
+  "17f":()=>lacFig({lac:0,glu:0}),
+  "17h":()=>fig(dChromatin(),CHR_TXT[""]),
+  "17k":()=>fig(dRNAi(),RNAI_TXT[""]),
+  "w11a":()=>fig(dFork({broken:"helicase"}),FORK_TXT.helicase),
+  "w11b":()=>fig(dFork({broken:"primase"}),FORK_TXT.primase),
+  "w11c":()=>fig(dFork({broken:"topo"}),FORK_TXT.topo),
+  "w11d":()=>fig(dFork({broken:"pol1"}),FORK_TXT.pol1),
+  "w11e":()=>fig(dMitosis({broken:"cyto"}),MIT_TXT.cyto),
+  "w11f":()=>fig(dMitosis({broken:"cohesin"}),MIT_TXT.cohesin),
+  "w11g":()=>fig(dCycle({broken:"g1"}),CYCLE_TXT.g1),
+  "w13a":()=>fig(dCodons(["TAC","GGA","TTC","ACT"],0,"TAT"),"TAC → TAT turns the start codon AUG into AUA. AUA codes Ile, but it isn't a start signal, so translation doesn't begin here."),
+  "w13b":()=>fig(dCodons(["TAC","GGA","TTC","ACT"],3,"ACC"),"ACT → ACC turns the stop codon UGA into UGG (Trp), so the ribosome reads on past the normal end."),
+  "w14a":()=>fig(dMeiosis({mode:"nocross"}),MEI_TXT.nocross),
+  "w15b":()=>fig(dMeiosis({mode:"ndj1"}),"Nondisjunction makes eggs with two X's (n+1) or none (n−1). An egg with no X plus an X sperm gives XO."),
+  "w15c":()=>fig(dMeiosis({mode:"ndj1"}),"An egg with two X's (n+1) plus a Y sperm gives XXY."),
+  "w17a":()=>lacFig({lac:1,glu:0,mut:"crp"}),
+  "w17b":()=>lacFig({lac:1,glu:1,mut:"camp"}),
+  "w17c":()=>fig(dChromatin({broken:"deacetyl"}),CHR_TXT.deacetyl),
+  "w17d":()=>fig(dChromatin({broken:"methyl"}),CHR_TXT.methyl),
+  "w17e":()=>fig(dRNAi({broken:"dicer"}),RNAI_TXT.dicer)
+};
+
+/* Reference section with "break a part" menus */
+const NORMAL = [["","Nothing (normal)"]];
+const REFS = [
+  {key:"fork",title:"DNA replication fork",opts:NORMAL.concat([["helicase","Helicase"],["topo","Topoisomerase"],["ssb","Single-strand binding proteins"],["primase","Primase"],["pol3","DNA polymerase III"],["pol1","DNA polymerase I"],["ligase","DNA ligase"]]),render:v=>fig(dFork({broken:v}),FORK_TXT[v])},
+  {key:"cycle",title:"Cell cycle and checkpoints",opts:NORMAL.concat([["g1","G1 checkpoint"],["g2","G2 checkpoint"],["m","M checkpoint"]]),render:v=>fig(dCycle({broken:v}),CYCLE_TXT[v])},
+  {key:"mitosis",title:"Mitosis",opts:NORMAL.concat([["spindle","Spindle can't form"],["separase","Separase blocked"],["cohesin","Cohesin lost early"],["cyto","Cytokinesis blocked"]]),render:v=>fig(dMitosis({broken:v}),MIT_TXT[v])},
+  {key:"meiosis",title:"Meiosis",opts:[["normal","Nothing (normal)"],["nocross","No crossing over"],["ndj1","Nondisjunction in meiosis I"],["ndj2","Nondisjunction in meiosis II"]],render:v=>fig(dMeiosis({mode:v}),MEI_TXT[v])},
+  {key:"lac",title:"lac operon"},
+  {key:"chromatin",title:"Chromatin: acetylation and methylation",opts:NORMAL.concat([["deacetyl","Acetyl removal blocked"],["methyl","DNA methylation blocked"]]),render:v=>fig(dChromatin({broken:v}),CHR_TXT[v])},
+  {key:"rnai",title:"RNA interference",opts:NORMAL.concat([["dicer","Dicer"]]),render:v=>fig(dRNAi({broken:v}),RNAI_TXT[v])},
+  {key:"meselson",title:"Meselson–Stahl experiment",render:()=>fig(dMeselson(),"DNA is spun by density: heavy ¹⁵N DNA sinks lowest. Generation 1's single hybrid band rules out conservative replication; generation 2's hybrid + light bands rule out dispersive.")}
+];
+function buildRefs(){
+  const el = document.getElementById("refs");
+  el.innerHTML = REFS.map(r => {
+    let ctl = "";
+    if (r.key==="lac") ctl = `<div class="ctls"><label class="ctl"><input type="checkbox" id="lac-lac" checked> Lactose</label><label class="ctl"><input type="checkbox" id="lac-glu"> Glucose</label><label class="ctl">Mutation <select id="lac-mut">${LAC_MUTS.map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select></label></div>`;
+    else if (r.opts) ctl = `<label class="ctl">Break a part <select id="sel-${r.key}">${r.opts.map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select></label>`;
+    return `<article class="ref"><div class="ref-head"><h3>${r.title}</h3>${ctl}</div><div id="rf-${r.key}"></div></article>`;
+  }).join("");
+  REFS.forEach(r => {
+    const draw = () => {
+      let html;
+      if (r.key==="lac") html = lacFig({lac:document.getElementById("lac-lac").checked, glu:document.getElementById("lac-glu").checked, mut:document.getElementById("lac-mut").value});
+      else html = r.render(r.opts ? document.getElementById("sel-"+r.key).value : "");
+      document.getElementById("rf-"+r.key).innerHTML = html;
+    };
+    if (r.key==="lac") ["lac-lac","lac-glu","lac-mut"].forEach(id => document.getElementById(id).addEventListener("change", draw));
+    else if (r.opts) document.getElementById("sel-"+r.key).addEventListener("change", draw);
+    draw();
+  });
+}
+
+/* ---------- State ---------- */
+const KEY = "biol1610-u3-quiz-v1";
+let answers = {};          // id -> original choice index
+let filter = "all";
+let list = [];
+let pos = 0;
+let view = "quiz";
+let reviewing = false;
+let shuffled = false;
+const perm = {};           // id -> display order of original choice indices
+const byId = Object.fromEntries(Q.map(q => [q.id, q]));
+
+function rndPerm(n){ const p=[...Array(n).keys()]; for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]];} return p; }
+Q.forEach(q => perm[q.id] = rndPerm(q.c.length));
+
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||"{}"); if(s.answers) answers=s.answers; if(s.filter) filter=s.filter; }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({answers, filter})); }catch(e){} }
+
+const isRight = id => answers[id] === byId[id].a;
+const inFilter = q => filter === "all" || (filter === "whatif" ? !!q.w : String(q.ch) === String(filter));
+
+function buildList(keepPos){
+  list = Q.filter(inFilter).map(q => q.id);
+  if (shuffled) list = rndPerm(list.length).map(i => list[i]);
+  if (!keepPos){ const first = list.findIndex(id => !(id in answers)); pos = first === -1 ? 0 : first; }
+}
+
+/* ---------- Filters ---------- */
+function renderFilters(){
+  const el = document.getElementById("filters");
+  const opts = [["all","All chapters",Q.length], ["whatif","What if…",Q.filter(q=>q.w).length], ...Object.keys(CH).map(k => [k,"Ch "+k, Q.filter(q=>String(q.ch)===k).length])];
+  el.innerHTML = opts.map(([k,label,n]) => `<button class="chip" data-f="${k}" aria-pressed="${String(filter)===k}" title="${k==="all"?"Every chapter":k==="whatif"?"What happens when part of a process is blocked":CH[k]}">${label} <small>${n}</small></button>`).join("");
+  el.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    filter = b.dataset.f; reviewing = false; view = "quiz"; save(); buildList(); renderAll();
+  });
+}
+
+/* ---------- Card ---------- */
+function renderCard(){
+  const card = document.getElementById("card");
+  if (view === "results") return renderResults(card);
+  if (!list.length){
+    card.innerHTML = `<p class="prompt">No missed questions here. Nice work.</p><div class="nav"><button class="btn primary" id="back">Back to all questions</button></div>`;
+    card.querySelector("#back").onclick = exitReview; return;
+  }
+  const id = list[pos], q = byId[id], answered = id in answers, chosen = answers[id];
+  const done = list.filter(i => i in answers).length;
+  const order = perm[id];
+  const letters = "ABCD";
+  const correctPos = order.indexOf(q.a);
+
+  card.innerHTML = `
+    ${reviewing ? `<div class="review-pill"><span>Retrying questions you missed</span><button id="exitRev">Back to all</button></div>` : ""}
+    <div class="meta">
+      <span class="tag"><span class="ch">Ch ${q.ch}</span>${q.w ? '<span class="wf">What if</span>' : ""}${q.t}</span>
+      <span class="count">Question ${pos+1} of ${list.length} · ${done} answered</span>
+    </div>
+    <div class="bar"><i style="width:${(done/list.length*100).toFixed(1)}%"></i></div>
+    <div class="prompt"><p>${q.q}</p></div>
+    <div class="choices" role="group" aria-label="Answer choices">
+      ${order.map((orig,i) => {
+        let cls = "choice";
+        if (answered){ if (orig === q.a) cls += " correct"; else if (orig === chosen) cls += " wrong"; else cls += " dim"; }
+        return `<button class="${cls}" data-o="${orig}" ${answered?"disabled":""}><span class="key">${letters[i]}</span><span class="txt">${q.c[orig]}</span></button>`;
+      }).join("")}
+    </div>
+    ${answered ? `<div class="feedback ${chosen===q.a?"ok":"no"}"><strong>${chosen===q.a?"Correct.":"Incorrect. The answer is "+letters[correctPos]+"."}</strong>${q.e}</div>` : ""}
+    ${answered && DIAG[id] ? DIAG[id]() : ""}
+    <div class="nav">
+      <button class="btn" id="prev" ${pos===0?"disabled":""}>Previous</button>
+      <span class="hint"><kbd>A</kbd>–<kbd>D</kbd> to answer · <kbd>←</kbd> <kbd>→</kbd> to move</span>
+      <button class="btn primary" id="next">${pos===list.length-1 ? "See results" : "Next"}</button>
+    </div>`;
+
+  card.querySelectorAll(".choice").forEach(b => b.onclick = () => choose(Number(b.dataset.o)));
+  card.querySelector("#prev").onclick = prev;
+  card.querySelector("#next").onclick = next;
+  const ex = card.querySelector("#exitRev"); if (ex) ex.onclick = exitReview;
+}
+
+function choose(orig){
+  const id = list[pos]; if (id in answers) return;
+  answers[id] = orig; save(); renderAll();
+}
+function next(){ if (view!=="quiz") return; if (pos < list.length-1){ pos++; renderAll(); } else { view="results"; renderAll(); } scrollCard(); }
+function prev(){ if (view!=="quiz" || pos===0) return; pos--; renderAll(); scrollCard(); }
+function scrollCard(){ const c=document.getElementById("card"); if (c.getBoundingClientRect().top < 0) c.scrollIntoView({block:"start"}); }
+
+/* ---------- Results ---------- */
+function renderResults(card){
+  const ids = list;
+  const ans = ids.filter(id => id in answers), right = ans.filter(isRight);
+  const pct = ans.length ? Math.round(right.length/ans.length*100) : 0;
+  const chs = Object.keys(CH).map(k => {
+    const qs = ids.filter(id => String(byId[id].ch)===k); if (!qs.length) return null;
+    const a = qs.filter(id => id in answers), r = a.filter(isRight);
+    return {k, n:qs.length, a:a.length, r:r.length, p: a.length ? r.length/a.length : null};
+  }).filter(Boolean);
+  const weak = chs.filter(c => c.p !== null && c.p < 0.75).sort((x,y)=>x.p-y.p);
+  const missed = ids.filter(id => id in answers && !isRight(id)).length;
+  const skipped = ids.length - ans.length;
+
+  card.innerHTML = `
+    <div class="meta"><span class="tag"><span class="ch">Results</span>${reviewing ? "Missed-question retry" : (filter==="all" ? "All chapters" : filter==="whatif" ? "What-if questions" : "Chapter "+filter+": "+CH[filter])}</span></div>
+    <div class="res-head"><span class="big">${pct}%</span><span>${right.length} of ${ans.length} correct${skipped?` · ${skipped} skipped`:""}</span></div>
+    <p style="margin:0;max-width:62ch">${
+      weak.length ? `Spend your review time on <b>${weak.map(c=>"Ch "+c.k+" ("+CH[c.k]+")").join(", ")}</b>. Retry what you missed, then re-read those sections of the study guide.`
+      : ans.length ? `Every chapter is at 75% or better. Retry anything you missed, then shuffle and run it again cold.` : `You haven't answered anything yet.`
+    }</p>
+    <ul class="res-list">
+      ${chs.map(c => `<li><span>Ch ${c.k} · ${CH[c.k]}</span><span class="pct">${c.p===null?"–":Math.round(c.p*100)+"%"} <span style="color:var(--muted);font-weight:400">(${c.r}/${c.a})</span></span>
+        <div class="stack"><i class="g" style="width:${c.r/c.n*100}%"></i><i class="b" style="width:${(c.a-c.r)/c.n*100}%"></i></div></li>`).join("")}
+    </ul>
+    <div class="res-actions">
+      <button class="btn primary" id="rRetry" ${missed?"":"disabled"}>Retry ${missed} missed</button>
+      <button class="btn" id="rBack">Back to questions</button>
+    </div>`;
+  card.querySelector("#rRetry").onclick = retryMissed;
+  card.querySelector("#rBack").onclick = () => { view="quiz"; pos=0; renderAll(); };
+}
+
+/* ---------- Sidebar ---------- */
+function renderSide(){
+  const ans = Q.filter(q => q.id in answers), right = ans.filter(q => isRight(q.id));
+  document.getElementById("scoreN").textContent = right.length;
+  document.getElementById("scoreOf").textContent = `correct of ${ans.length} answered (${Q.length} total)`;
+  document.getElementById("chrows").innerHTML = Object.keys(CH).map(k => {
+    const qs = Q.filter(q => String(q.ch)===k);
+    const a = qs.filter(q => q.id in answers), r = a.filter(q => isRight(q.id));
+    return `<div class="chrow"><div class="lab"><span>Ch ${k} · ${CH[k]}</span><span>${r.length}/${a.length} of ${qs.length}</span></div>
+      <div class="stack"><i class="g" style="width:${r.length/qs.length*100}%"></i><i class="b" style="width:${(a.length-r.length)/qs.length*100}%"></i></div></div>`;
+  }).join("");
+  const missedAll = Q.filter(q => inFilter(q) && q.id in answers && !isRight(q.id)).length;
+  const bm = document.getElementById("btnMissed");
+  bm.textContent = `Retry missed (${missedAll})`; bm.disabled = !missedAll;
+  document.getElementById("btnShuffle").textContent = shuffled ? "Book order" : "Shuffle order";
+}
+
+/* ---------- Actions ---------- */
+function retryMissed(){
+  const ids = Q.filter(q => inFilter(q) && q.id in answers && !isRight(q.id)).map(q => q.id);
+  if (!ids.length) return;
+  ids.forEach(id => { delete answers[id]; perm[id] = rndPerm(byId[id].c.length); });
+  save(); reviewing = true; view = "quiz"; list = ids; pos = 0; renderAll(); scrollCard();
+}
+function exitReview(){ reviewing = false; view = "quiz"; buildList(); renderAll(); }
+
+let resetArmed = null;
+document.getElementById("btnReset").onclick = (ev) => {
+  const b = ev.currentTarget;
+  if (!resetArmed){ b.textContent = "Click again to clear"; resetArmed = setTimeout(() => { resetArmed=null; b.textContent="Start over"; }, 3000); return; }
+  clearTimeout(resetArmed); resetArmed = null; b.textContent = "Start over";
+  answers = {}; Q.forEach(q => perm[q.id] = rndPerm(q.c.length));
+  save(); reviewing = false; view = "quiz"; buildList(); renderAll();
+};
+document.getElementById("btnMissed").onclick = retryMissed;
+document.getElementById("btnShuffle").onclick = () => { shuffled = !shuffled; reviewing = false; view = "quiz"; buildList(); pos = 0; renderAll(); };
+
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (view === "quiz" && "abcd1234".includes(k) && k.length===1){
+    const idx = "abcd".includes(k) ? "abcd".indexOf(k) : Number(k)-1;
+    const id = list[pos]; if (!id || id in answers) return;
+    const order = perm[id]; if (idx < order.length) choose(order[idx]);
+  } else if (k === "arrowright" || k === "enter"){ if (document.activeElement && document.activeElement.tagName==="BUTTON" && k==="enter") return; next(); }
+  else if (k === "arrowleft"){ prev(); }
+});
+
+function renderAll(){ renderFilters(); renderCard(); renderSide(); }
+
+load(); buildList(); renderAll(); buildRefs();
+</script>
+
+</body>
+</html>
+
