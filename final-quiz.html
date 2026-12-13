@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BIOL 1610 Final Exam Quiz</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: study-desk split. Question card on the left, running scoreboard + formula sheet on the right; stacks on phones.
+   Palette borrows from an H&E-stained slide: hematoxylin violet as the accent, eosin pink as the highlight. */
+:root{
+  --bg:#F5F4F9; --surface:#FFFFFF; --sunk:#ECEAF3; --line:#DAD6E6;
+  --fg:#1B1828; --muted:#625C78;
+  --accent:#4A3A93; --accent-ink:#FFFFFF; --accent-soft:#E6E1F7;
+  --eosin:#C23D73; --eosin-soft:#FBE4EE;
+  --good:#1D7F49; --good-soft:#DFF3E7; --bad:#B8402B; --bad-soft:#FBE5E0;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#14121C; --surface:#1D1A28; --sunk:#252134; --line:#363049;
+  --fg:#ECE9F6; --muted:#A39DBB;
+  --accent:#A698F2; --accent-ink:#15121F; --accent-soft:#2D2747;
+  --eosin:#F07FAA; --eosin-soft:#3A2030;
+  --good:#5BCB8A; --good-soft:#173527; --bad:#F2846E; --bad-soft:#3D1F1A;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#14121C; --surface:#1D1A28; --sunk:#252134; --line:#363049;
+  --fg:#ECE9F6; --muted:#A39DBB;
+  --accent:#A698F2; --accent-ink:#15121F; --accent-soft:#2D2747;
+  --eosin:#F07FAA; --eosin-soft:#3A2030;
+  --good:#5BCB8A; --good-soft:#173527; --bad:#F2846E; --bad-soft:#3D1F1A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:28px 48px}
+.wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+code,.mono{font-family:var(--f-mono);font-size:.92em;background:var(--sunk);padding:1px 5px;border-radius:4px;white-space:nowrap}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Header */
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px}
+.eyebrow{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(28px,4.4vw,40px);line-height:1.05;margin:4px 0 0;text-wrap:balance;letter-spacing:-.01em}
+.exam{display:flex;align-items:center;gap:10px;background:var(--eosin-soft);color:var(--fg);border-radius:999px;padding:7px 14px 7px 10px;font-size:14px}
+.exam b{color:var(--eosin);font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--eosin);flex:none}
+
+/* Filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:14px;display:inline-flex;gap:6px;align-items:baseline}
+.chip small{color:var(--muted);font-size:12px}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.chip[aria-pressed="true"] small{color:var(--accent-ink);opacity:.8}
+
+/* Grid */
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
+@media (max-width:880px){.grid{grid-template-columns:minmax(0,1fr)}}
+
+/* Card */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:18px;min-width:0}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.tag .ch{background:var(--accent-soft);color:var(--accent);font-weight:600;border-radius:6px;padding:2px 8px;font-variant-numeric:tabular-nums}
+.tag .wf{background:var(--eosin-soft);color:var(--eosin);font-weight:600;border-radius:6px;padding:2px 8px}
+.chip[data-f="whatif"][aria-pressed="false"]{border-color:var(--eosin);color:var(--eosin)}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:4px;background:var(--sunk);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+.review-pill{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--eosin-soft);border-radius:8px;padding:8px 12px;font-size:14px}
+.review-pill button{background:none;border:0;color:var(--eosin);font-weight:600;padding:2px 4px;text-decoration:underline}
+.prompt{font-size:clamp(17px,2.1vw,19px);line-height:1.55;margin:0;max-width:68ch}
+.prompt p{margin:0 0 .6em}
+.prompt p:last-child{margin:0}
+.choices{display:flex;flex-direction:column;gap:10px}
+.choice{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--surface);border:1.5px solid var(--line);border-radius:var(--r);padding:12px 14px;transition:border-color .15s, background .15s}
+.choice:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+.choice:disabled{cursor:default}
+.key{flex:none;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;background:var(--sunk);font-family:var(--f-mono);font-size:13px;font-weight:500}
+.txt{min-width:0;padding-top:1px}
+.choice.correct{border-color:var(--good);background:var(--good-soft)}
+.choice.correct .key{background:var(--good);color:var(--surface)}
+.choice.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.choice.wrong .key{background:var(--bad);color:var(--surface)}
+.choice.dim{opacity:.55}
+.feedback{border-radius:var(--r);padding:14px 16px;font-size:15px;border-left:4px solid}
+.feedback.ok{background:var(--good-soft);border-color:var(--good)}
+.feedback.no{background:var(--bad-soft);border-color:var(--bad)}
+.feedback strong{display:block;margin-bottom:3px}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 16px;font-weight:500}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.hint{font-size:12.5px;color:var(--muted)}
+.hint kbd{font-family:var(--f-mono);font-size:11.5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 4px;background:var(--surface)}
+
+/* Results */
+.res-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.big{font-family:var(--f-display);font-weight:700;font-size:56px;line-height:1;font-variant-numeric:tabular-nums}
+.res-list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.res-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.res-list .pct{font-variant-numeric:tabular-nums;font-weight:600}
+.res-list .bar{grid-column:1 / -1}
+.res-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* Sidebar */
+.side{display:flex;flex-direction:column;gap:16px;position:sticky;top:16px;min-width:0}
+@media (max-width:880px){.side{position:static}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.panel h2{font-family:var(--f-display);font-size:17px;font-weight:600;margin:0}
+.score-line{display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+.score-line .n{font-family:var(--f-display);font-size:30px;font-weight:700}
+.score-line .of{color:var(--muted);font-size:14px}
+.chrows{display:flex;flex-direction:column;gap:10px}
+.chrow{display:flex;flex-direction:column;gap:4px;font-size:13.5px}
+.chrow .lab{display:flex;justify-content:space-between;gap:8px}
+.chrow .lab span:last-child{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stack{display:flex;height:6px;border-radius:4px;overflow:hidden;background:var(--sunk)}
+.stack .g{background:var(--good)} .stack .b{background:var(--bad)}
+.side-actions{display:flex;gap:8px;flex-wrap:wrap}
+.side-actions .btn{flex:1 1 auto;font-size:14px;padding:8px 10px}
+.formulas{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px;font-size:13.5px}
+.formulas li b{display:block;font-weight:600}
+.formulas li span{color:var(--muted)}
+details summary{cursor:pointer;font-family:var(--f-display);font-weight:600;font-size:17px}
+details[open] summary{margin-bottom:10px}
+/* Header extras */
+.topr{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.jump{color:var(--accent);font-weight:600;font-size:14px;text-decoration:none}
+.jump:hover{text-decoration:underline}
+
+/* Figures */
+.fig{margin:0;display:flex;flex-direction:column;gap:8px;min-width:0}
+.figbox{overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+.fig figcaption{font-size:14px;color:var(--muted);max-width:75ch}
+.dg{display:block;width:100%;height:auto;margin:0 auto;color:var(--fg)}
+.dg text{font-family:var(--f-body);font-size:12px;fill:currentColor}
+.dg .sm{font-size:10.5px}
+.dg .b{font-weight:600}
+.dg .mono{font-family:var(--f-mono);font-size:12.5px}
+.dg .mut{fill:var(--muted)}
+.dg .acc{fill:var(--accent)}
+.dg .eo{fill:var(--eosin)}
+.dg .bad{fill:var(--bad);font-weight:600}
+.dg .good{fill:var(--good);font-weight:600}
+.dg .f-fg{fill:currentColor} .dg .f-acc{fill:var(--accent)} .dg .f-eo{fill:var(--eosin)}
+.dg .ln{stroke:currentColor;stroke-width:2;fill:none}
+.dg .thin{stroke:var(--muted);stroke-width:1;fill:none}
+.dg .rung{stroke:var(--muted);stroke-width:1}
+.dg .guide{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+.dg .dna{stroke:var(--accent);stroke-width:3.5;fill:none;stroke-linecap:round}
+.dg .lowtx{stroke-width:2;stroke-dasharray:5 4}
+.dg .rna{stroke:var(--eosin);stroke-width:5;fill:none;stroke-linecap:round}
+.dg .rna2{stroke:var(--eosin);stroke-width:3;fill:none;stroke-linecap:round}
+.dg .enz{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.dg .enz.on{fill:var(--accent)}
+.dg .enz.off{fill:var(--bad-soft);stroke:var(--bad);stroke-dasharray:3 2}
+.dg .rep{fill:var(--eosin-soft);stroke:var(--eosin);stroke-width:1.5}
+.dg .faint{opacity:.5}
+.dg .xmark{stroke:var(--bad);stroke-width:3;stroke-linecap:round;fill:none}
+.dg .cell{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+.dg .cellhl{stroke:var(--accent);stroke-width:3}
+.dg .nuc{fill:none;stroke:var(--muted);stroke-dasharray:4 3}
+.dg .plate{stroke:var(--muted);stroke-dasharray:3 3}
+.dg .spin{stroke:var(--muted);stroke-width:1}
+.dg .chr{stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.dg .chr.thin2{stroke-width:3.5}
+.dg .mats{stroke:var(--eosin)} .dg .pats{stroke:var(--accent)}
+.dg .mat{fill:var(--eosin)} .dg .pat{fill:var(--accent)}
+.dg .ring{fill:none;stroke-width:30}
+.dg .ph1{stroke:var(--line)} .dg .ph2{stroke:var(--accent-soft)} .dg .ph3{stroke:var(--eosin-soft)}
+.dg .phfocus{fill:none;stroke:var(--accent);stroke-width:4}
+.dg .cp{stroke:var(--fg);stroke-width:3} .dg .cphl{stroke:var(--accent);stroke-width:4} .dg .cpbad{stroke:var(--bad);stroke-width:4}
+.dg .box{fill:var(--sunk);stroke:var(--line)}
+.dg .boxhl{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5}
+.dg .boxbad{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.5}
+.dg .nucl{fill:var(--sunk);stroke:var(--muted);stroke-width:1.2}
+.dg .tube{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+.dg .band{stroke:var(--fg);stroke-linecap:round}
+.dg .serA{stroke:var(--accent);stroke-width:2.5;fill:none}
+.dg .serB{stroke:var(--eosin);stroke-width:2.5;stroke-dasharray:6 4;fill:none}
+
+/* Reference diagrams */
+.refs{display:flex;flex-direction:column;gap:14px;scroll-margin-top:16px}
+.refs > h2{font-family:var(--f-display);font-weight:700;font-size:clamp(22px,3vw,28px);margin:8px 0 0}
+.lede{margin:0;color:var(--muted);max-width:70ch}
+.ref-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.ref{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,2.4vw,22px);display:flex;flex-direction:column;gap:12px;min-width:0}
+.ref-head{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap}
+.ref h3{margin:0;font-family:var(--f-display);font-weight:600;font-size:18px}
+.ctls{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center}
+.ctl{display:inline-flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}
+.ctl select{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 8px;max-width:100%}
+.ctl input{accent-color:var(--accent);width:16px;height:16px}
+.dg .hlb{stroke:var(--eosin);stroke-width:3.5;fill:none}
+.genin{font:inherit;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%;min-width:0}
+#gen{display:flex;flex-direction:column;gap:10px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">BIOL 1610 · Biology: How Life Works · Cumulative + Ch 23</div>
+      <h1>Final Exam Practice Quiz</h1>
+    </div>
+    <div class="topr">
+      <a class="jump" href="#diagrams">Process diagrams ↓</a>
+      <div class="exam"><span class="dot"></span><span><b>Final</b> Dec 14–17 · Logan Testing Center</span></div>
+    </div>
+  </header>
+
+  <nav class="filters" id="filters" aria-label="Filter by chapter"></nav>
+
+  <main class="grid">
+    <section class="card" id="card" aria-live="polite"></section>
+
+    <aside class="side">
+      <div class="panel">
+        <h2>Your score</h2>
+        <div class="score-line"><span class="n" id="scoreN">0</span><span class="of" id="scoreOf">correct of 0 answered</span></div>
+        <div class="chrows" id="chrows"></div>
+        <div class="side-actions">
+          <button class="btn" id="btnMissed">Retry missed</button>
+          <button class="btn" id="btnShuffle">Shuffle order</button>
+          <button class="btn" id="btnReset">Start over</button>
+        </div>
+      </div>
+      <div class="panel">
+        <details open>
+          <summary>Formula sheet</summary>
+          <ul class="formulas">
+            <li><b>pH</b><span>Each pH unit = 10× [H⁺]. Lower pH = more H⁺</span></li>
+            <li><b>Chargaff (dsDNA)</b><span>A = T, G = C, so %G = (100 − 2·%A) ÷ 2</span></li>
+            <li><b>Free energy</b><span>ΔG &lt; 0 exergonic (spontaneous); enzymes lower Eₐ, not ΔG</span></li>
+            <li><b>Product rule</b><span>Independent events: multiply. Aa × Aa → ¾ A_, ¼ aa</span></li>
+            <li><b>Gamete combinations</b><span>2ⁿ (n = haploid number), ignoring crossing over</span></li>
+            <li><b>Recombination frequency</b><span>recombinants ÷ total × 100 = map units (cM)</span></li>
+            <li><b>Two alleles</b><span>p + q = 1; p² + 2pq + q² = 1; q = √(fraction aa)</span></li>
+            <li><b>Allele frequency from counts</b><span>p = (2·AA + Aa) ÷ 2N</span></li>
+            <li><b>Half-lives</b><span>Fraction left = (½)ⁿ; age = n × half-life (C-14: 5,730 yr)</span></li>
+</ul>
+        </details>
+      </div>
+      <div class="panel">
+        <h2>Fresh practice problems</h2>
+        <p class="hint" style="margin:0">New numbers every click. These aren't scored.</p>
+        <div class="side-actions"><button class="btn" id="genHWE">New Hardy-Weinberg</button><button class="btn" id="genC14">New carbon-14</button></div>
+        <div id="gen"></div>
+      </div>
+    </aside>
+  </main>
+
+  <section class="refs" id="diagrams" aria-labelledby="refsH">
+    <h2 id="refsH">Process diagrams</h2>
+    <p class="lede">Each diagram starts with the normal case. Use its menu to break a step, switch populations or highlight a part. That's the reasoning the "what if" and calculation questions test.</p>
+    <div class="ref-grid" id="refs"></div>
+  </section>
+</div>
+
+
+<script>
+/* Final exam bank: new questions written for the cumulative final + Ch 23.
+   Format: {c: part, id, t: topic, q, a: correct, w: [3 wrong], x: explanation, wi: 1 if "what if"} */
+const BANK = [
+// ===== Part 1: Chemistry, water & macromolecules =====
+{c:1,id:"f1_1",t:"Water's high specific heat",q:"Why does a lake warm up much more slowly than the sand around it on a sunny day?",
+ a:"Much of the heat goes into breaking hydrogen bonds between water molecules before the molecules can move faster",
+ w:["Sunlight breaks the covalent O–H bonds inside water molecules","Water is nonpolar, so it can't absorb heat well","Water molecules are held together by ionic bonds that store heat"],
+ x:"Temperature measures how fast molecules move. In water, heat is first spent breaking hydrogen bonds between molecules, so the temperature rises slowly. The covalent bonds inside each molecule are much stronger and don't break."},
+{c:1,id:"f1_2",t:"Polar vs nonpolar",q:"Which molecule dissolves most easily in water?",
+ a:"Glucose, which has many polar –OH groups", w:["A triglyceride (fat)","Cholesterol","Octane, a long hydrocarbon chain"],
+ x:"'Like dissolves like.' Polar –OH groups form hydrogen bonds with water. Fats, cholesterol and hydrocarbons are mostly C–H, which is nonpolar, so they're hydrophobic."},
+{c:1,id:"f1_3",t:"pH calculation",q:"Stomach acid is about pH 2, and black coffee is about pH 5. How many times more H⁺ does stomach acid have?",
+ a:"1,000 times", w:["3 times","2.5 times","300 times"],
+ x:"Each pH unit is a 10-fold change in [H⁺]. 5 − 2 = 3 units, and 10³ = 1,000. Lower pH means MORE H⁺."},
+{c:1,id:"f1_4",t:"Dehydration synthesis",q:"A short protein is built from 25 amino acids. How many water molecules are released while it's built?",
+ a:"24", w:["25","26","50"],
+ x:"Each peptide bond is made by dehydration synthesis and releases one water. A chain of 25 has 24 bonds between neighbors. Hydrolysis runs the other way: breaking it apart uses 24 waters."},
+{c:1,id:"f1_5",t:"Protein structure levels",q:"An α-helix and a β-pleated sheet are both held together mainly by:",
+ a:"Hydrogen bonds between atoms of the polypeptide backbone", w:["Peptide bonds between R groups","Disulfide bridges between separate polypeptides","Hydrophobic interactions between different proteins"],
+ x:"That's secondary structure. Primary = the amino-acid sequence (peptide bonds). Tertiary = R-group interactions that fold the whole chain. Quaternary = several polypeptides together."},
+{c:1,id:"f1_6",t:"Saturated vs unsaturated fats",q:"Why is olive oil (mostly unsaturated) liquid at room temperature while butter (mostly saturated) is solid?",
+ a:"Cis double bonds put kinks in the fatty-acid tails, so they can't pack tightly together", w:["Unsaturated fats have more hydrogen atoms","Unsaturated fats are polar and dissolve in water","Saturated fats have shorter tails"],
+ x:"'Saturated' = as many H as possible and no C=C double bonds, so the tails are straight and stack tightly into a solid. Double bonds bend the tails, which keeps them apart (fluid)."},
+{c:1,id:"f1_7",t:"DNA vs RNA",q:"Which pair of features distinguishes RNA from DNA?",
+ a:"RNA has ribose (with a 2′ –OH) and uracil; DNA has deoxyribose and thymine", w:["RNA has deoxyribose and thymine; DNA has ribose and uracil","RNA has no phosphate groups","RNA uses amino acids instead of nucleotides"],
+ x:"Both are nucleotide polymers with a sugar–phosphate backbone. The sugar (ribose vs deoxyribose) and one base (U vs T) differ. RNA is also usually single-stranded."},
+{c:1,id:"f1_8",t:"Starch vs cellulose",q:"Starch and cellulose are both polymers of glucose. Why can humans digest starch but not cellulose?",
+ a:"The glucose units are joined by different linkages (α vs β), and our enzymes only fit the α linkage", w:["Cellulose is made of a different sugar","Cellulose contains nitrogen","Starch is a protein"],
+ x:"Same monomer, different bond geometry. Enzymes are shape-specific, so amylase breaks α-1,4 bonds in starch but can't bind the β-1,4 bonds in cellulose."},
+{c:1,id:"f1_9",t:"Bond strength",q:"Rank these from strongest to weakest: a covalent bond, a single hydrogen bond, an ionic bond in water.",
+ a:"Covalent > ionic (in water) > hydrogen bond", w:["Hydrogen bond > covalent > ionic","Ionic > hydrogen bond > covalent","All three are equally strong"],
+ x:"Covalent bonds share electrons and are the strongest. Ionic bonds weaken in water because water surrounds the ions. A single hydrogen bond is weak, but many together (as in DNA or water) add up."},
+{c:1,id:"f1_10",t:"Ice floats",wi:1,q:"What if water were densest as a solid, like most substances, so ice sank?",
+ a:"Lakes would freeze from the bottom up, and many would freeze solid in winter, killing aquatic life", w:["Nothing would change for aquatic life","Lakes would never freeze","Ice would float even higher"],
+ x:"Normally, hydrogen bonds lock ice into an open lattice that's less dense than liquid water. Floating ice insulates the water below. If ice sank, there would be no insulating layer, and freezing would build up from the bottom."},
+{c:1,id:"f1_11",t:"A buried amino acid changes",wi:1,q:"What if a mutation swaps a nonpolar amino acid buried in a protein's core for a charged one?",
+ a:"The protein will likely misfold and lose function, because the charged R group disrupts the tertiary structure", w:["Nothing changes, because only one amino acid changed","Only the primary structure changes, so the shape stays the same","The protein becomes a lipid"],
+ x:"Nonpolar R groups cluster in the core, away from water, and that drives folding. A charged R group there can't fit. Sickle cell is a famous case: one amino acid change alters hemoglobin's shape."},
+{c:1,id:"f1_12",t:"Denaturation",wi:1,q:"What if an enzyme is heated until it denatures? Which level of its structure is still intact?",
+ a:"The primary structure (its amino-acid sequence)", w:["The tertiary structure","The secondary structure","The active site"],
+ x:"Heat breaks the weak hydrogen bonds and other interactions that hold the folds, but not the covalent peptide bonds. The sequence is still there, but the shape (and so the active site and function) is lost."},
+
+// ===== Part 2: Membranes & transport =====
+{c:2,id:"f2_1",t:"Crossing the bilayer",q:"Which molecule crosses a pure phospholipid bilayer most easily, with no protein help?",
+ a:"O₂", w:["Na⁺","Glucose","A protein hormone"],
+ x:"Small, nonpolar molecules (O₂, CO₂) slip through the hydrophobic core. Ions are charged and glucose is large and polar, so they need channels or carriers. Proteins need vesicles."},
+{c:2,id:"f2_2",t:"Amphipathic phospholipids",q:"Why do phospholipids form a bilayer in water on their own?",
+ a:"Their hydrophobic tails cluster away from water while their hydrophilic heads face the water on both sides", w:["Covalent bonds link the phospholipids together","The tails are attracted to water","Membrane proteins force them into a bilayer"],
+ x:"Phospholipids are amphipathic. A bilayer hides every tail from water and keeps every head in contact with water, so it forms spontaneously."},
+{c:2,id:"f2_3",t:"Tonicity",q:"A cell with 0.3 M internal solute is placed in 0.5 M sucrose, which can't cross the membrane. What happens?",
+ a:"The solution is hypertonic, so water leaves and the cell shrinks", w:["The solution is hypotonic, so the cell swells","Sucrose moves into the cell until it's balanced","Nothing, because sucrose can't cross"],
+ x:"Water moves by osmosis toward the higher solute concentration. Outside (0.5 M) is higher than inside (0.3 M), so water leaves. The solute can't move, so water does all the moving."},
+{c:2,id:"f2_4",t:"Osmosis",q:"Red blood cells are put in distilled water. What happens to them?",
+ a:"Water rushes in and they swell and may burst (lyse)", w:["They shrink","Nothing happens","Their solutes leave until both sides match, with no water movement"],
+ x:"Pure water is hypotonic to the cell, so water moves in. Animal cells have no cell wall to resist the pressure. Plant cells in the same water just become turgid."},
+{c:2,id:"f2_5",t:"Facilitated diffusion",q:"Glucose enters a muscle cell through a GLUT transporter, moving from high to low concentration. This is:",
+ a:"Facilitated diffusion: it needs a protein but no ATP", w:["Primary active transport","Simple diffusion through the bilayer","Endocytosis"],
+ x:"Down the gradient = passive, so no energy. Glucose is too big and polar for the bilayer, so it needs a carrier. Active transport would move it UP its gradient."},
+{c:2,id:"f2_6",t:"Transport saturation",q:"As glucose concentration outside a cell rises, its rate of entry through GLUT carriers levels off. Why?",
+ a:"All the carrier proteins are busy (saturated), so adding more glucose can't speed things up", w:["The membrane runs out of ATP","Glucose starts moving out instead","High glucose makes the membrane impermeable"],
+ x:"Carrier-mediated transport has a limited number of proteins. Simple diffusion doesn't saturate; its rate keeps rising with the gradient."},
+{c:2,id:"f2_7",t:"Exocytosis",q:"How does a pancreatic cell release insulin, a protein too large to cross the membrane?",
+ a:"Vesicles carrying insulin fuse with the plasma membrane (exocytosis)", w:["Insulin diffuses through the bilayer","Insulin passes through an aquaporin","Endocytosis"],
+ x:"Large molecules leave by exocytosis and enter by endocytosis. Both use vesicles and membrane fusion, which takes energy."},
+{c:2,id:"f2_8",t:"Na⁺/K⁺ pump blocked",wi:1,q:"What if a drug blocks the Na⁺/K⁺ pump? What else stops working over time?",
+ a:"Secondary active transport, like Na⁺–glucose cotransport, because it relies on the Na⁺ gradient the pump builds", w:["Nothing, because the pump only moves ions","Simple diffusion of O₂","Osmosis stops completely"],
+ x:"The pump uses ATP to push 3 Na⁺ out and 2 K⁺ in. Cotransporters use Na⁺ flowing back in to drag glucose up its gradient. Without the pump the Na⁺ gradient runs down, so the cotransporter stalls too."},
+{c:2,id:"f2_9",t:"Aquaporins blocked",wi:1,q:"What if a kidney cell's aquaporins are blocked?",
+ a:"Water still crosses the membrane by osmosis, but much more slowly", w:["Water can't cross at all","Water moves faster","Ions start moving through the aquaporins instead"],
+ x:"Water is small enough to cross the bilayer slowly on its own. Aquaporins speed it up a lot. Blocking them slows water reabsorption, which is why some aquaporin defects cause very dilute urine."},
+{c:2,id:"f2_10",t:"Membrane fluidity",wi:1,q:"What if a cold-water fish could only make saturated fatty acids for its membranes?",
+ a:"Its membranes would become too rigid in the cold, and membrane proteins would work poorly", w:["Its membranes would become too fluid","Nothing, because fatty acids don't affect fluidity","Its membranes would dissolve"],
+ x:"Cold makes membranes stiffer. Organisms counter this with more unsaturated (kinked) tails, which keep the lipids apart. Saturated tails pack tightly, so the membrane would gel."},
+
+// ===== Part 3: Energy, enzymes, respiration & photosynthesis =====
+{c:3,id:"f3_1",t:"ΔG",q:"A reaction has ΔG = −30 kJ/mol. What can you conclude?",
+ a:"It is exergonic and spontaneous, but ΔG says nothing about how fast it goes", w:["It requires an input of energy","It will happen instantly","It is at equilibrium"],
+ x:"Negative ΔG = energy released, spontaneous. Speed depends on the activation energy, which is why spontaneous reactions can still need enzymes."},
+{c:3,id:"f3_2",t:"What enzymes do",q:"How does an enzyme speed up a reaction?",
+ a:"It lowers the activation energy without changing ΔG", w:["It makes ΔG more negative","It adds energy to the reactants","It shifts the equilibrium toward products"],
+ x:"Enzymes stabilize the transition state, so less energy is needed to reach it. Starting and ending free energy (and so ΔG and the equilibrium) stay the same."},
+{c:3,id:"f3_3",t:"Energy coupling",q:"How does a cell use ATP to drive an endergonic reaction?",
+ a:"ATP hydrolysis is coupled to the reaction, often by transferring a phosphate to a reactant", w:["ATP heats up the cell so the reaction can go","ATP lowers the activation energy like an enzyme","ATP turns endergonic reactions into exergonic ones by itself without being used"],
+ x:"The coupled reactions together have a negative ΔG. Phosphorylating a reactant makes it less stable (more reactive)."},
+{c:3,id:"f3_4",t:"Where respiration happens",q:"Match each stage of cellular respiration to its location in a eukaryotic cell.",
+ a:"Glycolysis: cytoplasm. Pyruvate oxidation and the citric acid cycle: mitochondrial matrix. Electron transport chain: inner mitochondrial membrane", w:["All of it: mitochondrial matrix","Glycolysis: matrix. Citric acid cycle: cytoplasm. ETC: outer membrane","Glycolysis: inner membrane. Citric acid cycle: cytoplasm. ETC: matrix"],
+ x:"Glycolysis doesn't need mitochondria at all, which is why it still runs during fermentation."},
+{c:3,id:"f3_5",t:"Counting CO₂",q:"One glucose is fully oxidized by aerobic respiration. How many CO₂ molecules are released, and in which stages?",
+ a:"6: two in pyruvate oxidation and four in the citric acid cycle", w:["6, all in glycolysis","2, all in pyruvate oxidation","12, three per turn of the cycle"],
+ x:"Glucose has 6 carbons. Glycolysis splits it into 2 pyruvate (3 C each) without releasing CO₂. Each pyruvate loses 1 C as CO₂ (2 total). Each acetyl group loses 2 C in the cycle, and the cycle turns twice (4 total)."},
+{c:3,id:"f3_6",t:"Chemiosmosis",q:"What directly powers ATP synthase in the mitochondrion?",
+ a:"H⁺ flowing down its gradient from the intermembrane space back into the matrix", w:["Electrons passing through ATP synthase","Direct hydrolysis of glucose","O₂ binding to ATP synthase"],
+ x:"The ETC uses electron energy to pump H⁺ into the intermembrane space. H⁺ can only flow back through ATP synthase, which turns like a turbine and makes ATP."},
+{c:3,id:"f3_7",t:"Why fermentation",q:"What is the main purpose of fermentation?",
+ a:"To regenerate NAD⁺ so glycolysis can keep making ATP", w:["To make more ATP than aerobic respiration","To produce O₂","To make glucose"],
+ x:"Glycolysis needs NAD⁺. Without O₂, NADH can't drop its electrons at the ETC, so fermentation hands them to pyruvate (making lactate, or ethanol + CO₂ in yeast)."},
+{c:3,id:"f3_8",t:"Source of O₂",q:"In photosynthesis, the O₂ that plants release comes from:",
+ a:"Water split at photosystem II", w:["CO₂ split in the Calvin cycle","Glucose broken down in the stroma","Chlorophyll"],
+ x:"Splitting water replaces the electrons that photosystem II loses to light. Labeled-oxygen experiments showed the O₂ comes from H₂O, not CO₂."},
+{c:3,id:"f3_9",t:"Calvin cycle",q:"What does the Calvin cycle use, and what does it make?",
+ a:"It uses ATP, NADPH and CO₂ to make 3-carbon sugars (G3P), in the stroma", w:["It uses light and water to make ATP and O₂","It uses glucose and O₂ to make CO₂","It uses O₂ to make NADPH, in the thylakoid"],
+ x:"The light reactions (thylakoid membranes) make ATP and NADPH. The Calvin cycle (stroma) spends them to fix CO₂ with rubisco."},
+{c:3,id:"f3_10",t:"Competitive inhibitor",wi:1,q:"What if a competitive inhibitor is added to an enzyme reaction, and then you add a lot more substrate?",
+ a:"The rate recovers, because the substrate outcompetes the inhibitor for the active site", w:["The rate stays low no matter how much substrate you add","The enzyme denatures","The reaction becomes endergonic"],
+ x:"A competitive inhibitor looks like the substrate and binds the active site. More substrate wins more of the binding. A noncompetitive inhibitor binds elsewhere, so extra substrate can't fix it."},
+{c:3,id:"f3_11",t:"Allosteric inhibitor",wi:1,q:"What if an inhibitor binds an enzyme away from its active site and changes the enzyme's shape?",
+ a:"Adding more substrate won't restore the rate, because the active site itself is now the wrong shape", w:["Adding more substrate fully restores the rate","The inhibitor is used up as a substrate","The enzyme works faster"],
+ x:"This is noncompetitive (allosteric) inhibition. Feedback inhibition often works this way: the end product of a pathway shuts off an early enzyme."},
+{c:3,id:"f3_12",t:"No oxygen",wi:1,q:"What if a muscle cell runs out of O₂?",
+ a:"The ETC stops, NADH builds up, and the cell switches to fermentation to keep glycolysis going", w:["The citric acid cycle speeds up","Glycolysis stops immediately","The cell makes more ATP per glucose"],
+ x:"O₂ is the final electron acceptor. Without it, electrons back up and NAD⁺ runs out. Fermentation regenerates NAD⁺, but the cell only gets 2 ATP per glucose from glycolysis."},
+{c:3,id:"f3_13",t:"Cyanide",wi:1,q:"What if cyanide blocks the last protein complex of the ETC (the one that passes electrons to O₂)?",
+ a:"Electron flow stops, so H⁺ pumping stops and ATP synthase makes almost no ATP", w:["Only glycolysis stops","ATP production increases","O₂ use increases"],
+ x:"Electrons can't reach O₂, so the whole chain backs up. No flow means no pumping, no gradient and no chemiosmosis. That's why cyanide is so deadly."},
+{c:3,id:"f3_14",t:"Leaky membrane (uncoupler)",wi:1,q:"What if a drug makes the inner mitochondrial membrane leaky to H⁺?",
+ a:"Electrons keep flowing and O₂ is still used, but little ATP is made; the energy is released as heat", w:["The ETC stops completely","More ATP is made","Glycolysis stops"],
+ x:"The chain still pumps H⁺, but H⁺ leaks back without passing through ATP synthase. Burning fuel without making ATP gives off heat; brown fat does this on purpose."},
+{c:3,id:"f3_15",t:"Plant in the dark",wi:1,q:"What if a plant is moved into total darkness? What happens to the Calvin cycle?",
+ a:"It soon stops, because the light reactions stop making the ATP and NADPH it needs", w:["It keeps running, because it's 'light-independent'","It speeds up","It starts producing O₂"],
+ x:"'Light-independent' just means it doesn't use light directly. It depends completely on ATP and NADPH from the light reactions."},
+{c:3,id:"f3_16",t:"Photosystem II blocked",wi:1,q:"What if an herbicide blocks electron flow out of photosystem II?",
+ a:"O₂ release, NADPH production and most ATP production all drop, and then the Calvin cycle stalls", w:["Only the Calvin cycle stops; O₂ release continues","The plant makes extra NADPH","Nothing, because photosystem I takes over"],
+ x:"Electrons from water go PSII → chain → PSI → NADP⁺. If they're stuck at PSII, water-splitting stops (no O₂), the chain stops pumping H⁺ (less ATP), and no NADPH is made."},
+
+// ===== Part 4: Cell signaling & tissues =====
+{c:4,id:"f4_1",t:"Three stages",q:"What are the three stages of cell signaling, in order?",
+ a:"Reception, transduction, response", w:["Transduction, reception, response","Response, reception, transduction","Transcription, translation, response"],
+ x:"The signal binds a receptor (reception), a relay chain carries and often amplifies it (transduction), and the cell changes its behavior (response)."},
+{c:4,id:"f4_2",t:"Where receptors are",q:"Testosterone is a steroid hormone. Where is its receptor?",
+ a:"Inside the cell, because steroids are hydrophobic and cross the membrane", w:["On the cell surface, because hormones can't cross membranes","In the extracellular fluid","In the cell wall"],
+ x:"Hydrophobic signals (steroids) diffuse through the bilayer and bind intracellular receptors, which often act as transcription factors. Large or polar signals (peptides like insulin) need cell-surface receptors."},
+{c:4,id:"f4_3",t:"Second messengers",q:"What does adenylyl cyclase do in a G protein pathway?",
+ a:"It converts ATP to cAMP, a second messenger", w:["It breaks down cAMP","It phosphorylates the receptor","It binds the hormone outside the cell"],
+ x:"Active G protein switches on adenylyl cyclase. cAMP then activates protein kinase A, which phosphorylates targets. Phosphodiesterase turns cAMP back into AMP to end the signal."},
+{c:4,id:"f4_4",t:"Amplification",q:"Why can a tiny amount of epinephrine trigger the release of a huge amount of glucose?",
+ a:"Each step of the pathway activates many molecules of the next, so the signal is amplified", w:["Each epinephrine molecule enters the cell and makes glucose","Epinephrine is converted directly to glucose","The receptor stores glucose"],
+ x:"One receptor can activate many G proteins, each enzyme makes many cAMP, each kinase phosphorylates many targets, and so on."},
+{c:4,id:"f4_5",t:"Same signal, different response",q:"Epinephrine makes liver cells release glucose but makes some blood vessels relax. How?",
+ a:"The cells have different receptors and different relay and response proteins", w:["Epinephrine changes its shape in different tissues","Only one cell type actually responds","The cells have different DNA"],
+ x:"All body cells have the same DNA, but they express different proteins. The response depends on what's inside the cell receiving the signal."},
+{c:4,id:"f4_6",t:"Signaling distance",q:"A hormone travels from the adrenal gland through the blood to cells in the heart. This is:",
+ a:"Endocrine signaling", w:["Paracrine signaling","Autocrine signaling","Juxtacrine (contact) signaling"],
+ x:"Endocrine = long distance, through the blood. Paracrine = nearby cells. Autocrine = the cell signals itself. Juxtacrine = direct contact."},
+{c:4,id:"f4_7",t:"Animal tissues",q:"Blood, bone and adipose (fat) tissue all belong to which tissue type?",
+ a:"Connective tissue", w:["Epithelial tissue","Muscle tissue","Nervous tissue"],
+ x:"Connective tissues have cells scattered in an extracellular matrix (plasma for blood, mineral for bone). The four types are epithelial, connective, muscle and nervous."},
+{c:4,id:"f4_8",t:"G protein stuck on",wi:1,q:"What if a toxin stops a G protein from hydrolyzing its GTP?",
+ a:"The G protein stays active, so cAMP keeps being made even after the signal is gone", w:["The pathway can never turn on","The receptor stops binding the hormone","cAMP is destroyed faster"],
+ x:"GTP hydrolysis is the G protein's off switch. Cholera toxin does this in gut cells, causing constant cAMP signaling and massive water loss."},
+{c:4,id:"f4_9",t:"Phosphodiesterase blocked",wi:1,q:"What if phosphodiesterase (which breaks down cAMP) is inhibited, as caffeine partly does?",
+ a:"cAMP stays high longer, so the cell's response is stronger and lasts longer", w:["The response can't start","cAMP is never made","The G protein stops working"],
+ x:"Turning a signal OFF matters as much as turning it on. No breakdown means the second messenger lingers."},
+{c:4,id:"f4_10",t:"Receptor can't phosphorylate",wi:1,q:"What if a receptor tyrosine kinase is mutated so it can't phosphorylate itself, but it still binds its ligand?",
+ a:"No downstream signal is sent, because relay proteins dock on the phosphorylated tyrosines", w:["The signal is sent normally, because the ligand still binds","The receptor sends a stronger signal","The cell divides out of control"],
+ x:"Binding alone isn't enough. The phosphorylated tyrosines are the docking sites that start transduction. The opposite mutation (always phosphorylated) is the kind that can cause cancer."},
+{c:4,id:"f4_11",t:"Gap junctions blocked",wi:1,q:"What if the gap junctions between heart muscle cells are blocked?",
+ a:"Ions can't pass directly from cell to cell, so the cells don't contract in sync", w:["The cells leak into each other","Nothing, because each cell contracts on its own schedule anyway","The heart muscle turns into connective tissue"],
+ x:"Gap junctions are channels linking neighboring cells' cytoplasm. Tight junctions instead seal cells together so fluid can't leak between them (gut lining)."},
+
+// ===== Part 5: DNA, gene expression & regulation =====
+{c:5,id:"f5_1",t:"Chargaff's rule",q:"A double-stranded DNA sample is 30% adenine. What percentage is guanine?",
+ a:"20%", w:["30%","40%","70%"],
+ x:"A pairs with T, so T = 30% and A + T = 60%. That leaves 40% for G + C, and G = C, so G = 20%. This only works for double-stranded DNA; single-stranded RNA doesn't follow the rule."},
+{c:5,id:"f5_2",t:"Semiconservative replication",q:"After one round of replication, what is each new DNA molecule made of?",
+ a:"One old (parent) strand and one newly made strand", w:["Two old strands","Two new strands","Random patches of old and new DNA on both strands"],
+ x:"Meselson and Stahl showed this: after one round in light nitrogen, all DNA was hybrid density (half heavy, half light)."},
+{c:5,id:"f5_3",t:"Leading vs lagging",q:"Why is one strand made in short Okazaki fragments?",
+ a:"DNA polymerase can only add nucleotides to a 3′ end, so one strand must be made away from the fork in pieces", w:["That strand has more mutations","The lagging strand is RNA","Helicase only opens one strand"],
+ x:"Both template strands are copied 5′→3′. The leading strand runs toward the fork and is continuous. The lagging strand runs away from it, so it's restarted in fragments, each with its own primer."},
+{c:5,id:"f5_4",t:"Transcription and translation",q:"A DNA template strand reads 3′-TAC GGC ATT-5′. What mRNA and amino acids does it give?",
+ a:"5′-AUG CCG UAA-3′: Met–Pro, then stop", w:["5′-TAC GGC ATT-3′: Tyr–Gly–Ile","5′-ATG CCG TAA-3′: Met–Pro–stop, with T in the mRNA","5′-UAC GGC AUU-3′: Tyr–Gly–Ile"],
+ x:"mRNA is complementary to the template (A→U, T→A, G→C, C→G) and antiparallel. AUG = Met (start), CCG = Pro, UAA = stop. mRNA never contains T."},
+{c:5,id:"f5_5",t:"mRNA processing",q:"Which three changes turn a eukaryotic pre-mRNA into a mature mRNA?",
+ a:"A 5′ cap is added, a poly-A tail is added, and introns are spliced out", w:["Exons are removed, and a 3′ cap and a 5′ tail are added","Thymine is replaced with uracil, and introns are added","The mRNA is translated, then the tail is removed"],
+ x:"Introns are removed and exons are joined. The cap and tail protect the mRNA and help it get exported and translated. Bacteria don't do this processing."},
+{c:5,id:"f5_6",t:"Alternative splicing",q:"Humans have about 20,000 genes but make many more different proteins. Which process explains this best?",
+ a:"Alternative splicing joins different combinations of exons from the same gene", w:["Each gene is translated in all three reading frames","Ribosomes randomly skip codons","Introns are translated"],
+ x:"One pre-mRNA can be spliced several ways, each giving a different protein."},
+{c:5,id:"f5_7",t:"lac operon: normal states",q:"E. coli is growing with BOTH glucose and lactose available. How much is the lac operon transcribed?",
+ a:"Only a low level: the repressor is off, but cAMP is low so CAP doesn't boost transcription", w:["High: lactose is present","None: the repressor is bound","High: glucose activates CAP"],
+ x:"Two switches: lactose (as allolactose) removes the repressor, and LOW glucose raises cAMP so CAP–cAMP helps RNA polymerase bind. High transcription needs lactose present AND glucose absent. (This is the review question whose key said 'D'; there are only three choices there, and the right one is C.)"},
+{c:5,id:"f5_8",t:"Chromatin and HDACs",q:"What do histone deacetylases (HDACs) do to gene expression?",
+ a:"They remove acetyl groups from histones, which tightens the chromatin and lowers transcription", w:["They add acetyl groups, which opens chromatin","They cut DNA at promoters","They add a poly-A tail to mRNA"],
+ x:"Acetylation neutralizes histones' positive charge, which loosens their grip on negatively charged DNA (open = transcribed). HDACs reverse this."},
+{c:5,id:"f5_9",t:"Silent mutation",q:"A mutation changes the codon CCG to CCA. Both code for proline. What kind of mutation is this?",
+ a:"Silent: the amino acid doesn't change", w:["Missense","Nonsense","Frameshift"],
+ x:"The genetic code is redundant: most amino acids have several codons, often differing only in the third base."},
+{c:5,id:"f5_10",t:"Ligase missing",wi:1,q:"What if DNA ligase is missing during replication?",
+ a:"Okazaki fragments aren't joined, so the lagging strand is left in pieces", w:["Replication can't start","The leading strand can't be made","The double helix can't be unwound"],
+ x:"Ligase seals the gaps in the sugar–phosphate backbone. The leading strand is mostly continuous, so the lagging strand suffers most."},
+{c:5,id:"f5_11",t:"Primase missing",wi:1,q:"What if primase is missing?",
+ a:"DNA synthesis can't start on either strand, because polymerase needs a primer's 3′ end", w:["Only the leading strand is made","Okazaki fragments are made but not joined","Replication runs normally"],
+ x:"DNA polymerase can't start a strand from nothing. Primase lays down short RNA primers. Both strands need at least one."},
+{c:5,id:"f5_12",t:"Nonsense mutation",wi:1,q:"What if a point mutation changes UAC (tyrosine) to UAG partway through a gene?",
+ a:"Translation stops early, giving a shortened, likely nonfunctional protein", w:["One tyrosine is replaced by another amino acid","The protein is longer","Nothing changes"],
+ x:"UAG is a stop codon, so this is a nonsense mutation. A missense mutation would swap one amino acid for another instead."},
+{c:5,id:"f5_13",t:"Insertion",wi:1,q:"What if one nucleotide is inserted right after the start codon? Compare that with inserting three.",
+ a:"One insertion shifts the reading frame, changing every codon after it; three insertions add one amino acid but keep the frame", w:["Both have the same effect","One insertion changes a single amino acid; three shift the frame","Neither has any effect"],
+ x:"Codons are read in groups of three with no spacers. An insertion that isn't a multiple of 3 is a frameshift, usually garbling the protein and hitting an early stop codon."},
+{c:5,id:"f5_14",t:"Operator mutated",wi:1,q:"What if the lac operator is mutated so the repressor can't bind? There's no glucose and no lactose.",
+ a:"The genes are transcribed anyway, because nothing blocks RNA polymerase", w:["The genes stay off, because there's no lactose","The repressor binds more tightly","The cell can't transcribe any genes"],
+ x:"Lactose matters only because it removes the repressor. If the repressor can't bind the operator, the operon is always on (constitutive). With no glucose, CAP is active too, so transcription is high."},
+{c:5,id:"f5_15",t:"Repressor can't sense lactose",wi:1,q:"What if the lac repressor is mutated so it can't bind allolactose, but still binds the operator?",
+ a:"The operon stays off even when lactose is present", w:["The operon is always on","The operon turns on only with glucose","Nothing changes"],
+ x:"Allolactose normally changes the repressor's shape so it lets go of the operator. A repressor that can't sense it never lets go, so it's a 'super-repressor'."},
+{c:5,id:"f5_16",t:"HDAC inhibitor",wi:1,q:"What if a cancer drug inhibits HDACs?",
+ a:"Histones stay acetylated, so chromatin stays open and some silenced genes (like tumor suppressors) are transcribed again", w:["All transcription stops","DNA replication stops","Histones are destroyed"],
+ x:"Less deacetylation means more acetylation, looser chromatin and more transcription. Some real cancer drugs work this way."},
+
+// ===== Part 6: Cell division & genetics =====
+{c:6,id:"f6_1",t:"Mitosis result",q:"A diploid skin cell divides by mitosis. What are the daughter cells like?",
+ a:"Two diploid cells genetically identical to the parent", w:["Four haploid cells","Two haploid cells","Four genetically different diploid cells"],
+ x:"Mitosis copies and splits evenly. Meiosis makes four haploid, genetically different cells."},
+{c:6,id:"f6_2",t:"Counting chromosomes",q:"A species has 2n = 12. Right after meiosis I, how many chromosomes does each cell have, and what are they like?",
+ a:"6 chromosomes, each still made of 2 sister chromatids", w:["12 chromosomes, each with 1 chromatid","6 chromosomes, each with 1 chromatid","3 chromosomes, each with 2 chromatids"],
+ x:"Meiosis I separates homologs, which halves the chromosome number (n = 6). Sister chromatids stay together until meiosis II."},
+{c:6,id:"f6_3",t:"DNA content",q:"A cell in G1 has 10 pg of DNA. How much does it have after S phase, and how much is in each gamete it eventually makes?",
+ a:"20 pg after S phase; 5 pg in each gamete", w:["10 pg after S phase; 5 pg in each gamete","20 pg after S phase; 10 pg in each gamete","5 pg after S phase; 2.5 pg in each gamete"],
+ x:"S phase doubles DNA (20 pg). Meiosis I halves it (10 pg), and meiosis II halves it again (5 pg), which is half the G1 amount."},
+{c:6,id:"f6_4",t:"Sources of variation",q:"Which events in sexual reproduction create genetic variation?",
+ a:"Crossing over (prophase I), independent assortment (metaphase I) and random fertilization", w:["DNA replication, mitosis and cytokinesis","Only mutations during mitosis","Sister chromatids separating in meiosis II"],
+ x:"Crossing over mixes alleles within a chromosome. Independent assortment shuffles whole chromosomes. Fertilization combines two random gametes."},
+{c:6,id:"f6_5",t:"Independent assortment",q:"An organism has 2n = 8. Ignoring crossing over, how many different chromosome combinations can its gametes have?",
+ a:"16", w:["8","4","64"],
+ x:"n = 4 pairs, and each pair can line up two ways: 2⁴ = 16. For humans (n = 23) that's about 8 million."},
+{c:6,id:"f6_6",t:"Dihybrid cross",q:"In a cross of AaBb × AaBb (genes on different chromosomes), what fraction of offspring show dominant A and recessive b?",
+ a:"3/16", w:["1/16","9/16","1/4"],
+ x:"P(A_) = 3/4 and P(bb) = 1/4. Multiply them (product rule): 3/16. That's one of the 9:3:3:1 classes."},
+{c:6,id:"f6_7",t:"Product rule",q:"AaBbCc × AaBbCc, all on different chromosomes. What's the probability of an aabbcc offspring?",
+ a:"1/64", w:["1/8","1/16","1/27"],
+ x:"Each gene gives aa (or bb, cc) with probability 1/4. (1/4)³ = 1/64."},
+{c:6,id:"f6_8",t:"Testcross",q:"A tall pea plant (T_) is crossed with a short plant (tt). Half of the offspring are short. What was the tall parent's genotype?",
+ a:"Tt", w:["TT","tt","Can't tell"],
+ x:"Short offspring need a t from each parent. A TT parent would give all tall offspring. 1:1 tall:short is the signature of Tt × tt."},
+{c:6,id:"f6_9",t:"X-linked cross",q:"A woman who's a carrier for red-green colorblindness (XᴮXᵇ) has children with a man with normal vision (XᴮY). What's the chance a SON is colorblind?",
+ a:"1/2", w:["1/4","0","1"],
+ x:"Sons get Y from Dad and one X from Mom, which is Xᵇ half the time. Daughters get Dad's Xᴮ, so none are colorblind (half are carriers). Of ALL children, 1/4 are colorblind sons."},
+{c:6,id:"f6_10",t:"Pedigree reasoning",q:"A man has hemophilia (X-linked recessive). His parents both have normal clotting. What's the chance his SISTER is a carrier?",
+ a:"1/2", w:["1/4","0","1"],
+ x:"He got his Xʰ from Mom, so she's a carrier (XᴴXʰ). Dad is XᴴY. A daughter gets Dad's Xᴴ plus either of Mom's X's, so she's a carrier half the time. (The review key's version of this question mixes up 'brother' and 'sister'; read which sibling is asked about. A brother would have a 1/2 chance of being AFFECTED.)"},
+{c:6,id:"f6_11",t:"Recombination frequency",q:"A testcross gives 1,000 offspring: 410 AB, 420 ab, 85 Ab, 85 aB. How far apart are genes A and B?",
+ a:"17 map units", w:["8.5 map units","83 map units","50 map units"],
+ x:"The rare classes are recombinants: 85 + 85 = 170. 170/1,000 = 17% = 17 map units (centimorgans). The parental types are the two common classes."},
+{c:6,id:"f6_12",t:"Blood types",q:"A man with type A blood (Iᴬi) and a woman with type B blood (Iᴮi) have a child. What's the chance the child has type O?",
+ a:"1/4", w:["0","1/2","1/16"],
+ x:"Type O is ii. Each parent passes i with probability 1/2, so 1/2 × 1/2 = 1/4. Their children can be AB, A, B or O, each 1/4. Iᴬ and Iᴮ are codominant."},
+{c:6,id:"f6_13",t:"Incomplete dominance",q:"Red snapdragons (RR) are crossed with white ones (WW), giving all pink F1. What ratio do you expect in the F2 (pink × pink)?",
+ a:"1 red : 2 pink : 1 white", w:["3 red : 1 white","All pink","9:3:3:1"],
+ x:"Heterozygotes look intermediate, so every genotype has its own phenotype and the 1:2:1 genotype ratio shows up directly."},
+{c:6,id:"f6_14",t:"Heritability",q:"The heritability of height in a population is 0.8. What does that mean?",
+ a:"80% of the VARIATION in height among people in that population is due to genetic differences", w:["80% of each person's height comes from their genes","Height can't be changed by the environment","80% of people inherit their height from their father"],
+ x:"Heritability describes variation in a population, not individuals. A highly heritable trait can still change with environment: average heights rose with better nutrition."},
+{c:6,id:"f6_15",t:"Nondisjunction in meiosis I",wi:1,q:"What if one pair of homologs fails to separate in meiosis I (meiosis II is normal)?",
+ a:"All four gametes are abnormal: two have an extra chromosome (n+1) and two are missing one (n−1)", w:["Two gametes are normal and two are abnormal","All four gametes are normal","Only one gamete is abnormal"],
+ x:"Both homologs go to one cell, and that error is carried into both of its meiosis II products. Nondisjunction in meiosis II instead gives two normal gametes, one n+1 and one n−1."},
+{c:6,id:"f6_16",t:"Sister chromatids stuck",wi:1,q:"What if cohesin can't be cut at anaphase of mitosis?",
+ a:"Sister chromatids can't separate, so the cell stalls or its daughters get the wrong number of chromosomes", w:["Homologs fail to pair","DNA can't be replicated","The cell skips S phase"],
+ x:"Cohesin glues sister chromatids together from S phase until anaphase, when separase cuts it. The spindle can't pull glued chromatids apart."},
+{c:6,id:"f6_17",t:"No cytokinesis",wi:1,q:"What if a cell finishes mitosis but cytokinesis is blocked?",
+ a:"It ends up as one cell with two nuclei", w:["It makes two cells with no nuclei","It makes four haploid cells","Mitosis reverses"],
+ x:"Mitosis divides the nucleus; cytokinesis divides the cytoplasm. They're separate steps, so one can happen without the other."},
+{c:6,id:"f6_18",t:"No crossing over",wi:1,q:"What if two genes are so close together that crossing over never happens between them? An AB/ab individual is testcrossed with ab/ab.",
+ a:"Only parental types (AB and ab offspring), about 1:1, with 0% recombinants", w:["A 1:1:1:1 ratio of all four types","Only recombinant types","A 9:3:3:1 ratio"],
+ x:"Recombinants come from crossing over. With none, the alleles travel together. Genes on different chromosomes would give 1:1:1:1 (50% recombinants)."},
+
+// ===== Part 7: Evolution, speciation & phylogeny =====
+{c:7,id:"f7_1",t:"HWE from phenotype",q:"In a population at Hardy-Weinberg equilibrium, 16% of individuals show a recessive trait. What fraction are carriers (heterozygotes)?",
+ a:"0.48", w:["0.16","0.40","0.24"],
+ x:"q² = 0.16, so q = 0.4 and p = 0.6. Carriers = 2pq = 2(0.6)(0.4) = 0.48. Trap: 0.40 is q, not the carrier rate."},
+{c:7,id:"f7_2",t:"HWE check",q:"A population of 200 has 90 AA, 60 Aa and 50 aa. Is it in Hardy-Weinberg equilibrium?",
+ a:"No: p = 0.6, so about 96 Aa are expected, but only 60 are seen", w:["Yes: the counts match p², 2pq and q²","No: there are too many heterozygotes","Can't tell without knowing which allele is dominant"],
+ x:"p = (2×90 + 60) / 400 = 0.6, q = 0.4. Expected: 0.36×200 = 72 AA, 0.48×200 = 96 Aa, 0.16×200 = 32 aa. A big heterozygote deficit, so something (selection, non-random mating...) is acting."},
+{c:7,id:"f7_3",t:"HWE conditions",q:"Which of these is one of the conditions for Hardy-Weinberg equilibrium?",
+ a:"Random mating", w:["A small population","Frequent migration between populations","Natural selection favoring one allele"],
+ x:"The five conditions: no mutation, random mating, no natural selection, a very large population (no drift) and no gene flow. (The review key left this question unanswered; random mating is the one that fits.)"},
+{c:7,id:"f7_4",t:"Genetic drift",q:"Genetic drift changes allele frequencies fastest in:",
+ a:"Small populations", w:["Large populations","Populations under strong natural selection only","Populations with high gene flow"],
+ x:"Drift is chance. In a small sample, chance events (who happens to reproduce) make big swings. In a huge population they average out."},
+{c:7,id:"f7_5",t:"Modes of selection",q:"Very small and very large human babies have higher death rates than average-sized ones. Which type of selection acts on birth weight?",
+ a:"Stabilizing selection", w:["Directional selection","Disruptive selection","Sexual selection"],
+ x:"Stabilizing selection favors the middle and narrows the variation. Directional favors one extreme; disruptive favors both extremes over the middle."},
+{c:7,id:"f7_6",t:"Heterozygote advantage",q:"Why does the sickle-cell allele stay common in regions with malaria, even though ss individuals are sick?",
+ a:"Heterozygotes (Ss) resist malaria and don't have sickle-cell disease, so they have the highest fitness", w:["Malaria causes the sickle-cell mutation","The allele is dominant","ss individuals are resistant to malaria and healthy"],
+ x:"Selection favors Ss, which keeps both alleles in the population (balancing selection)."},
+{c:7,id:"f7_7",t:"Postzygotic barriers",q:"A horse and a donkey produce a healthy but sterile mule. Which reproductive barrier is this?",
+ a:"Reduced hybrid fertility, a postzygotic barrier", w:["Gametic isolation, a prezygotic barrier","Behavioral isolation","Reduced hybrid viability"],
+ x:"A zygote formed and the hybrid survived (so not viability), but it can't reproduce. No fertile offspring means no gene flow, so horses and donkeys stay separate species."},
+{c:7,id:"f7_8",t:"Speciation modes",q:"Two populations of insects on the same tree become separate species because they feed and mate on different parts of the tree. This is:",
+ a:"Sympatric speciation", w:["Allopatric speciation","Gene flow","Genetic drift"],
+ x:"Sympatric = same area, no physical barrier. Allopatric = separated by a geographic barrier."},
+{c:7,id:"f7_9",t:"Homology",q:"A human arm, a bat wing and a whale flipper have the same bones in the same arrangement. These are:",
+ a:"Homologous structures, inherited from a common ancestor", w:["Analogous structures, from convergent evolution","Vestigial structures","Unrelated structures with similar functions"],
+ x:"Same underlying structure, different functions = homology (divergent evolution). A bat wing and an insect wing are analogous: similar function, separate origins."},
+{c:7,id:"f7_10",t:"Defining a clade",q:"On a phylogenetic tree, what defines a clade?",
+ a:"A shared derived trait, inherited from the common ancestor of all its members", w:["Any trait the members share, including ancestral ones","Traits that evolved separately in each member","Living in the same place"],
+ x:"Shared derived traits (synapomorphies) mark a clade. A shared ancestral trait (like a backbone in mammals) doesn't separate groups within a larger clade."},
+{c:7,id:"f7_11",t:"Carbon-14 dating",q:"A fossil has 12.5% of its original carbon-14. The half-life is 5,730 years. How old is it?",
+ a:"17,190 years", w:["11,460 years","22,920 years","71,625 years"],
+ x:"100 → 50 → 25 → 12.5% is 3 half-lives. 3 × 5,730 = 17,190 years."},
+{c:7,id:"f7_12",t:"Mutation stops",wi:1,q:"What if mutation stopped forever in a population?",
+ a:"Evolution could continue for a while on existing variation, but no new alleles would appear, and variation would slowly be lost", w:["Evolution would stop immediately","Selection would create new alleles","Nothing would change, ever"],
+ x:"Mutation is the only source of new alleles. Selection and drift act on what already exists, and both tend to remove variation over time."},
+{c:7,id:"f7_13",t:"Gene flow between populations",wi:1,q:"What if two diverging populations of fish start exchanging many migrants every generation?",
+ a:"Their allele frequencies become more similar, which works against speciation", w:["They speciate faster","Their allele frequencies diverge","Nothing, because migration doesn't affect alleles"],
+ x:"Gene flow homogenizes gene pools. Speciation usually needs gene flow to be cut off or strongly reduced."},
+{c:7,id:"f7_14",t:"Bottleneck",wi:1,q:"What if a wildfire kills 95% of a beetle population at random, regardless of their traits?",
+ a:"Allele frequencies change by chance (a bottleneck, a type of genetic drift), and some alleles may be lost", w:["The survivors are the fittest, so this is natural selection","Allele frequencies stay exactly the same","New alleles are created"],
+ x:"Random survival means drift, not selection. Selection would require survival to depend on heritable traits."},
+
+// ===== Part 8: Ch 23 Human origins & evolution =====
+{c:8,id:"f8_1",t:"Out of Africa",q:"What does the out-of-Africa hypothesis say?",
+ a:"Homo sapiens arose once in Africa, then a group migrated out and largely replaced archaic humans elsewhere", w:["Modern humans evolved separately in several regions from local Homo erectus","Humans first evolved in Asia and later moved to Africa","Neanderthals evolved into modern Europeans"],
+ x:"H. sapiens arose in Africa about 200,000–300,000 years ago and spread out about 60,000–100,000 years ago. The second choice is the multiregional hypothesis."},
+{c:8,id:"f8_2",t:"Tree predictions",q:"What pattern in a human mtDNA tree would SUPPORT out of Africa?",
+ a:"The deepest (earliest-branching) lineages are African, and all non-Africans form a group nested inside African diversity", w:["Each region has its own deep, very old lineage","Non-Africans form the deepest branches","Africans form one small branch nested inside non-African diversity"],
+ x:"One recent origin in Africa means the oldest splits are among Africans, and the people who left are one twig of the African tree. The multiregional hypothesis predicts deep, separate lineages in each region."},
+{c:8,id:"f8_3",t:"Outgroup",q:"In a human mtDNA tree, chimpanzee is included as the outgroup. What is it for?",
+ a:"It roots the tree, showing which branches split first and the direction of change", w:["It shows which humans are most like chimps","It's the ancestor of all humans","It makes the tree look more complete"],
+ x:"An outgroup is outside the group of interest but related. It anchors the root, so you can tell which human lineages are oldest. Chimps are our cousins, not our ancestors."},
+{c:8,id:"f8_4",t:"Geography isn't relatedness",q:"On a human mtDNA tree, a Ghanaian sample joins a Peruvian sample before either joins a San sample. To whom is the Ghanaian sample more closely related?",
+ a:"The Peruvian sample", w:["The San sample, because both are from Africa","Equally related to both","Can't tell from a tree"],
+ x:"Relatedness = how recently two branches share a common ancestor (node). Their joining first means Ghana and Peru share a more recent ancestor. Living on the same continent doesn't make you closer kin."},
+{c:8,id:"f8_5",t:"Genetic diversity in Africa",q:"Why do African populations have more genetic variation than all other human populations combined?",
+ a:"Humans have lived in Africa longest, and the groups that left carried only a subset of that variation (founder effect)", w:["UV light causes more mutations in Africa","People migrated back into Africa from everywhere","Africans have a higher mutation rate"],
+ x:"Time lets variation build up. Each migrating group was a small sample (founder effect, a type of genetic drift), and each later migration took a subset of a subset (serial founder effect), so diversity drops with distance from Africa."},
+{c:8,id:"f8_6",t:"Low human variation",q:"Two chimpanzees from different parts of Africa can differ genetically more than two humans from opposite sides of the world. Why?",
+ a:"Homo sapiens is a young species that went through small populations, so few differences have built up", w:["Humans have a lower mutation rate","Today's human population is very small","Humans don't mutate anymore"],
+ x:"Differences accumulate with time since lineages split. Our species is only about 200,000–300,000 years old, with past bottlenecks. Today's huge population size doesn't change that history."},
+{c:8,id:"f8_7",t:"Lucy",q:"Lucy, found in Ethiopia in 1974, is about 3.2 million years old. What does her skeleton show?",
+ a:"She was an Australopithecus afarensis who walked upright but had a small, chimp-sized brain", w:["She was an early Homo with a large brain","She was a Neanderthal who left Africa","She was a knuckle-walking ape"],
+ x:"Her pelvis, leg bones and knee show bipedalism, but her braincase is small. So bipedalism evolved long before big brains."},
+{c:8,id:"f8_8",t:"Which came first",q:"Which came first in hominin evolution?",
+ a:"Upright walking, millions of years before brains began to enlarge with Homo (about 2 million years ago)", w:["Large brains, which then made upright walking possible","Both evolved at the same time","Tool use, which came before both"],
+ x:"Bipedalism set off a cascade: free hands for carrying and tools, tools for a richer diet (meat, later cooked food), and that energy supported a bigger brain."},
+{c:8,id:"f8_9",t:"Expensive brains",q:"The human brain is about 2% of body mass but uses about 20% of resting energy. What does this cost let us conclude?",
+ a:"Such a costly trait would be selected against unless its benefits outweighed its cost, so selection must have favored large brains", w:["Large brains are a neutral trait that spread by drift","Brains don't affect fitness","Large brains evolved because humans needed to dominate the planet"],
+ x:"A trait that drains energy lowers fitness unless it pays for itself in survival and reproduction. 'Dominating the planet' is an outcome, not a mechanism."},
+{c:8,id:"f8_10",t:"Hominin groups",q:"Australopithecus and Paranthropus differ from Homo. Which description fits Homo?",
+ a:"Obligately bipedal, with a large brain and small teeth", w:["Facultatively bipedal, with a small brain and very large teeth","Fully four-legged, with a large brain","Facultatively bipedal, with a large brain and large teeth"],
+ x:"Australopithecus and Paranthropus were facultatively bipedal (also climbed) with small brains, and Paranthropus had huge teeth. Homo species are obligate bipeds with large brains and small teeth."},
+{c:8,id:"f8_11",t:"A bush, not a ladder",q:"What does the hominin family tree show about human evolution?",
+ a:"It's a branching bush: several hominin species often lived at the same time, and most lineages went extinct", w:["It's a straight line, with each species turning into the next","Only one hominin species has ever lived at a time","Modern humans evolved from chimpanzees"],
+ x:"Today is unusual: it's the first time in millions of years that only one hominin species is alive."},
+{c:8,id:"f8_12",t:"Uniquely human?",q:"Which trait is ALSO found in some non-human animals, so it isn't unique to humans?",
+ a:"Making and using simple tools", w:["Obligate bipedalism","Spoken language with grammar","A very large brain relative to body size"],
+ x:"Chimpanzees strip twigs to fish for termites, and crows shape sticks. Human tool use is far more complex, but simple tools aren't uniquely human."},
+{c:8,id:"f8_13",t:"Neanderthals",q:"How are Neanderthals related to Homo sapiens?",
+ a:"They're a sister group, our extinct cousins, not our ancestors", w:["They're our direct ancestors","They're the ancestors of modern Europeans only","They're a population of modern humans"],
+ x:"The two lineages split several hundred thousand years ago from a common ancestor. Neanderthal mtDNA falls outside all modern human mtDNA."},
+{c:8,id:"f8_14",t:"Neanderthal mtDNA",q:"Neanderthal mtDNA falls outside all modern human mtDNA on the tree. Which living population are Neanderthals most closely related to, by descent?",
+ a:"None in particular: they're equally related to all living human populations", w:["Europeans","Asians","Africans"],
+ x:"All living humans share a more recent common ancestor with each other than with Neanderthals, so by descent no group is 'closer'. Interbreeding is a separate question."},
+{c:8,id:"f8_15",t:"Interbreeding",q:"Why do all non-African populations carry a similar small amount (about 1–4%) of Neanderthal DNA, while most Africans carry little?",
+ a:"Modern humans interbred with Neanderthals after leaving Africa but before spreading across Eurasia", w:["Neanderthals evolved into non-Africans","Neanderthals lived in Africa","Non-Africans have a higher mutation rate"],
+ x:"The interbreeding probably happened in the Middle East about 60,000 years ago. Because it happened early, the migrants who later spread everywhere outside Africa all inherited a similar share."},
+{c:8,id:"f8_16",t:"Lactase persistence",q:"Adult lactose tolerance arose from different mutations in European and East African herders. What is this an example of?",
+ a:"Convergent evolution, driven by gene–culture coevolution", w:["Homology from a single ancestral mutation","Genetic drift alone","Lamarckian inheritance of acquired traits"],
+ x:"Separate mutations, same trait = convergent evolution. The trait became common only after people started dairying (about 7,000–10,000 years ago): a cultural practice created a new selective pressure."},
+{c:8,id:"f8_17",t:"Culture vs genes",q:"Which spreads faster through a population, a beneficial cultural trait (like a recipe) or a beneficial gene? Why?",
+ a:"The cultural trait: it can spread horizontally to unrelated people within one lifetime, while a gene passes only from parent to offspring", w:["The gene, because genes are stronger","They spread at the same rate","The gene, because it can be passed to friends"],
+ x:"Genes move vertically, one generation at a time. Ideas move vertically AND horizontally, to many people at once."},
+{c:8,id:"f8_18",t:"Bootstrap value",q:"A node on a human mtDNA tree has a bootstrap value of 100. What does that mean?",
+ a:"That branch point appeared in 100% of the resampled trees, so confidence in it is very high", w:["The node is 100,000 years old","100 people share that ancestor","The branch has 100 mutations"],
+ x:"Bootstrapping rebuilds the tree many times from resampled data. A high value means the grouping is strongly supported."},
+{c:8,id:"f8_19",t:"Common ancestor with chimps",q:"Did humans evolve from chimpanzees?",
+ a:"No: humans and chimps share a common ancestor that lived about 6–7 million years ago", w:["Yes, about 200,000 years ago","Yes, through Neanderthals","No: humans and chimps are not related"],
+ x:"Both lineages have been evolving since the split. Chimps are our closest living relatives, not our ancestors."},
+{c:8,id:"f8_20",t:"More global travel",wi:1,q:"What if people keep moving and marrying across the globe much more than in the past? What happens to genetic differences BETWEEN human populations?",
+ a:"They decrease, because gene flow makes populations more similar", w:["They increase, because of more mutation","They stay the same, because evolution has stopped in humans","They increase, because of genetic drift"],
+ x:"Gene flow moves alleles between populations and homogenizes them. Variation WITHIN each population may actually increase."},
+{c:8,id:"f8_21",t:"No dairying",wi:1,q:"What if a population had never domesticated cattle or used milk? What would you expect for the lactase-persistence allele there?",
+ a:"It would stay rare, because there'd be no selective advantage to digesting milk as an adult", w:["It would become common anyway","It would be lost instantly","Every adult would make lactase"],
+ x:"Selection depends on the environment, and here culture is the environment. Without milk in the adult diet, the allele gives no benefit. That's the pattern in populations without a dairying history."},
+{c:8,id:"f8_22",t:"Multiregional test",wi:1,q:"What if the multiregional hypothesis were correct and Neanderthals had evolved into modern Europeans? Where would Neanderthal mtDNA fall on the tree?",
+ a:"Nested among European lineages, closer to Europeans than to other humans", w:["Outside all modern human mtDNA, as it actually does","Nested among African lineages","It couldn't be placed on the tree"],
+ x:"Ancestors group with their descendants. The real result (outside all modern humans, equally related to all) is evidence against Neanderthals being European ancestors and supports out of Africa."},
+{c:8,id:"f8_23",t:"Interbreeding in Africa",wi:1,q:"What if Neanderthals had interbred with Homo sapiens inside Africa, before any group migrated out?",
+ a:"Africans and non-Africans would carry similar amounts of Neanderthal DNA", w:["Only non-Africans would carry Neanderthal DNA","Only Africans would carry Neanderthal DNA","No living human would carry Neanderthal DNA"],
+ x:"DNA mixed in before the split would be inherited by everyone. The real pattern (non-Africans have it, most Africans have little) is how we know it happened after leaving Africa."},
+{c:8,id:"f8_24",t:"Serial founders",wi:1,q:"What if a group of 30 people from a large mainland population settles a remote island and stays isolated for many generations?",
+ a:"The island population will have less genetic diversity, and some rare alleles may be much more common there", w:["The island population will have more diversity than the mainland","Its allele frequencies will match the mainland exactly","Natural selection will add new alleles to replace the missing ones"],
+ x:"This is the founder effect: 30 people carry only a sample of the mainland's alleles, and drift continues in a small population. The same process, repeated along migration routes, explains why diversity falls with distance from Africa."},
+{c:8,id:"f8_25",t:"Origin of all living humans",q:"Fill in the blanks: all living humans have ancestors that originated as ______ in ______.",
+ a:"Homo sapiens; Africa", w:["Homo erectus; Asia","Neanderthals; Europe","Australopithecus; Asia"],
+ x:"One species, one origin. The four major branches on the 53-person mtDNA tree share one root, so they don't mean humans originated four times."}
+];
+
+const CH = {1:"Chemistry, water & macromolecules",2:"Membranes & transport",3:"Energy, enzymes, respiration & photosynthesis",4:"Cell signaling & tissues",5:"DNA, gene expression & regulation",6:"Cell division & genetics",7:"Evolution, speciation & phylogeny",8:"Ch 23: Human origins & evolution"};
+
+const Q = BANK.map(b => ({id:b.id, ch:b.c, t:b.t, q:b.q, c:[b.a, ...b.w], a:0, e:b.x, w:b.wi?1:0}));
+
+
+/* ---------- Diagrams (inline SVG, colored by the page's theme tokens) ---------- */
+let dgN = 0;
+const T = (x,y,t,c="",a="middle") => `<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${t}</text>`;
+const X = (x,y,s=9) => `<path class="xmark" d="M${x-s},${y-s}L${x+s},${y+s}M${x+s},${y-s}L${x-s},${y+s}"/>`;
+const fig = (svg, cap) => `<figure class="fig"><div class="figbox">${svg}</div><figcaption>${cap}</figcaption></figure>`;
+function svgWrap(w,h,label,body){
+  const u = ++dgN;
+  return `<svg class="dg" viewBox="0 0 ${w} ${h}" style="max-width:${w}px;min-width:${Math.min(w,520)}px" role="img" aria-label="${label}"><defs>`+
+    `<marker id="ah${u}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="f-fg"/></marker>`+
+    `<marker id="aa${u}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="f-acc"/></marker>`+
+    `</defs>${body(`url(#ah${u})`,`url(#aa${u})`)}</svg>`;
+}
+
+/* Natural selection: Darwin's chain of conditions */
+const NS_PARTS = [
+  ["var","Variation","individuals differ"],
+  ["her","Heritable","offspring resemble parents"],
+  ["comp","Overproduction","more born than survive"],
+  ["diff","Unequal success","some traits → more offspring"],
+  ["change","Evolution","allele frequencies shift"]
+];
+const NS_TXT = {
+  "":"Normal: heritable variation + overproduction → individuals with favorable traits survive and reproduce more → favorable alleles become more common over generations (adaptation).",
+  var:"No variation: everyone is identical, so there's nothing to select. Nothing changes until a mutation adds a new allele.",
+  her:"Variation isn't heritable: survivors are different, but their offspring don't inherit the difference, so the next generation looks like the last one.",
+  comp:"No overproduction: if nearly everyone survives, survival doesn't depend much on traits, so selection on survival is weak.",
+  diff:"Everyone reproduces equally: traits don't affect success, so selection is switched off. Only drift, mutation and gene flow can change allele frequencies."
+};
+function dNS(o={}){
+  const w=150, gap=14, x0=14, y=40, h=74, bi = NS_PARTS.findIndex(p=>p[0]===o.broken);
+  return svgWrap(x0*2+NS_PARTS.length*w+(NS_PARTS.length-1)*gap,150,"Steps of natural selection"+(o.broken?", with one step broken":""),(ah)=>{
+    let b="";
+    NS_PARTS.forEach(([k,t1,t2],i)=>{
+      const x=x0+i*(w+gap), down = bi>=0 && i>bi, br = i===bi, fo = o.focus===k;
+      b += `<g class="${down?"faint":""}"><rect class="${br?"boxbad":fo?"boxhl":"box"}" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>`+
+           T(x+w/2,y+30,t1,br?"bad":fo?"acc b":"b")+T(x+w/2,y+50,t2,"sm mut")+`</g>`;
+      if(br) b += X(x+w/2,y-12,8);
+      if(i<NS_PARTS.length-1) b += `<line class="ln ${down||br?"faint":""}" x1="${x+w+2}" y1="${y+h/2}" x2="${x+w+gap-2}" y2="${y+h/2}" marker-end="${ah}"/>`;
+    });
+    b += T(x0,y+h+30,bi>=0?"Red = the condition that fails; faded = what can no longer happen":"All four conditions → evolution by natural selection","sm mut","start");
+    return b;
+  });
+}
+
+/* Three modes of selection */
+const SEL_TXT = {
+  "":"Black = original population; colored = after selection. Arrows mark the phenotypes being selected against.",
+  dir:"Directional: one extreme is favored, so the whole curve shifts (soapberry bug beaks, antibiotic resistance).",
+  stab:"Stabilizing: both extremes are removed, so the curve narrows around the middle (human birth weight; heterozygote advantage per the course).",
+  disr:"Disruptive: the middle is removed, so two peaks form. This can lead to new species (the snails, where faint Bb shells get eaten)."
+};
+function dSel(o={}){
+  const pw=200, ph=120, gx=22, top=34;
+  const G=(x,m,s)=>Math.exp(-((x-m)**2)/(2*s*s));
+  const path=(ox,f)=>{ let d=""; for(let i=0;i<=60;i++){const x=i/60, y=Math.min(1.25,f(x)); d+=(i?"L":"M")+(ox+x*pw).toFixed(1)+","+(top+ph-y*ph*0.78).toFixed(1);} return d; };
+  const P=[["dir","Directional",x=>G(x,.68,.13),[.25]],["stab","Stabilizing",x=>1.35*G(x,.5,.085),[.18,.82]],["disr","Disruptive",x=>.85*(G(x,.22,.09)+G(x,.78,.09)),[.5]]];
+  return svgWrap(gx+3*(pw+gx),top+ph+44,"Directional, stabilizing and disruptive selection",(ah)=>{
+    let b="";
+    P.forEach(([k,name,f,arr],i)=>{
+      const ox=gx+i*(pw+gx), fo=o.focus===k;
+      b+=`<rect class="${fo?"boxhl":"box"}" x="${ox-8}" y="${top-26}" width="${pw+16}" height="${ph+44}" rx="8"/>`;
+      b+=T(ox+pw/2,top-8,name,fo?"acc b":"b");
+      b+=`<path class="thin" d="${path(ox,x=>G(x,.5,.15))}"/><path class="serA" d="${path(ox,f)}"/>`;
+      arr.forEach(a=>{ b+=`<line class="ln" x1="${ox+a*pw}" y1="${top+6}" x2="${ox+a*pw}" y2="${top+ph*0.62}" marker-end="${ah}"/>`; });
+      b+=`<line class="thin" x1="${ox}" y1="${top+ph}" x2="${ox+pw}" y2="${top+ph}"/>`+T(ox+pw/2,top+ph+12,"phenotype →","sm mut");
+    });
+    return b;
+  });
+}
+
+/* Hardy-Weinberg: observed vs expected genotype counts */
+const HWE_SETS = {
+  cats:{n:["TT","Tt","tt"],c:[180,240,80],lab:"500 cats (tail length)"},
+  mice:{n:["DD","Dd","dd"],c:[40,20,40],lab:"100 mice (fur color)"},
+  sickle:{n:["SS","Ss","ss"],c:[75,115,10],lab:"200 boys (sickle cell)"},
+  snails:{n:["BB","Bb","bb"],c:[500,100,200],lab:"800 snails (shell bands)"},
+  snap:{n:["RR","Rr","rr"],c:[490,420,90],lab:"1,000 snapdragons"},
+  lizards:{n:["AA","Aa","aa"],c:[160,80,160],lab:"400 lizards"}
+};
+function hweCalc(c){ const N=c[0]+c[1]+c[2], p=(2*c[0]+c[1])/(2*N), q=1-p; return {N,p,q,e:[p*p*N,2*p*q*N,q*q*N]}; }
+function hweText(s){
+  const {N,p,q,e}=hweCalc(s.c), r=v=>Math.round(v);
+  const off = s.c.some((v,i)=>Math.abs(v-e[i]) > Math.max(3, 0.08*N));
+  let verdict = !off ? "Observed ≈ expected, so the population fits HWE (no sign of evolution at this gene)."
+    : s.c[1] < e[1] ? "Fewer heterozygotes than expected, so it's NOT in HWE (e.g., selection against heterozygotes or non-random mating)."
+    : "More heterozygotes than expected, so it's NOT in HWE (e.g., heterozygote advantage).";
+  return `N = ${N}, so ${2*N} alleles. p = (2×${s.c[0]} + ${s.c[1]}) / ${2*N} = ${p.toFixed(3)}, q = ${q.toFixed(3)}. Expected ${s.n[0]}, ${s.n[1]}, ${s.n[2]} = p²N, 2pqN, q²N ≈ ${r(e[0])}, ${r(e[1])}, ${r(e[2])}. Observed: ${s.c.join(", ")}. ${verdict}`;
+}
+function dHWE(s){
+  const {e}=hweCalc(s.c), max=Math.max(...s.c,...e), W=520, H=266, ox=60, oy=48, ch=170, gw=140;
+  return svgWrap(W,H,"Observed vs expected genotype counts",()=>{
+    let b=`<line class="ln" x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy+ch}"/><line class="ln" x1="${ox}" y1="${oy+ch}" x2="${W-20}" y2="${oy+ch}"/>`;
+    b+=`<text transform="rotate(-90)" x="${-(oy+ch/2)}" y="18" text-anchor="middle" class="sm mut">number of individuals</text>`;
+    s.c.forEach((v,i)=>{
+      const gx=ox+30+i*gw, h1=v/max*ch, h2=e[i]/max*ch;
+      b+=`<rect class="boxhl" x="${gx}" y="${oy+ch-h1}" width="44" height="${h1}"/>`+T(gx+22,oy+ch-h1-5,v,"sm b");
+      b+=`<rect x="${gx+50}" y="${oy+ch-h2}" width="44" height="${h2}" fill="none" class="serB"/>`+T(gx+72,oy+ch-h2-5,Math.round(e[i]),"sm eo");
+      b+=T(gx+47,oy+ch+16,s.n[i],"b mono");
+    });
+    b+=`<rect class="boxhl" x="${W-210}" y="6" width="12" height="12"/>`+T(W-192,16,"observed","sm","start");
+    b+=`<rect class="serB" fill="none" x="${W-120}" y="6" width="12" height="12"/>`+T(W-102,16,"expected (HWE)","sm","start");
+    b+=T(ox,16,s.lab,"sm mut","start");
+    return b;
+  });
+}
+const hweFig = k => fig(dHWE(HWE_SETS[k]), hweText(HWE_SETS[k]));
+
+/* Reproductive barriers */
+const BAR_PRE = [["habitat","Habitat"],["temporal","Temporal"],["behav","Behavioral"],["mech","Mechanical"],["gametic","Gametic"]];
+const BAR_POST = [["viab","Reduced hybrid viability"],["fert","Reduced hybrid fertility"],["brk","Hybrid breakdown"]];
+const BAR_TXT = {
+  "":"Prezygotic barriers stop mating or fertilization; postzygotic barriers act after a hybrid zygote forms. Any one working barrier is enough to stop gene flow.",
+  habitat:"Habitat isolation fails (e.g., apple trees cut down): the two groups now meet, so mating can happen unless a later barrier (timing, courtship...) stops it.",
+  temporal:"Temporal isolation fails (both breed at the same time): mating opportunities appear, and the next barriers have to do the work.",
+  behav:"Behavioral isolation fails (e.g., murky water hides cichlid colors): individuals court and mate with the other species, so hybrids appear.",
+  mech:"Mechanical isolation fails: mating succeeds physically, so only gametic and postzygotic barriers remain.",
+  gametic:"Gametic isolation fails (sperm can bind the other species' eggs): hybrid zygotes form. Only postzygotic barriers are left.",
+  viab:"Hybrids survive normally: now only hybrid sterility or breakdown can stop gene flow.",
+  fert:"Hybrids are fertile: genes can pass between species unless later generations break down. If nothing stops them, the species may fuse.",
+  brk:"No hybrid breakdown: later hybrid generations stay healthy, so nothing stops gene flow. The populations can merge (fusion)."
+};
+function dBar(o={}){
+  const W=706, H=230, bw=118, gap=14, x0=14;
+  return svgWrap(W,H,"Prezygotic and postzygotic reproductive barriers",(ah)=>{
+    const box=(x,y,w,[k,t])=>{ const br=o.broken===k, fo=o.focus===k;
+      return `<rect class="${br?"boxbad":fo?"boxhl":"box"}" x="${x}" y="${y}" width="${w}" height="44" rx="8"/>`+T(x+w/2,y+27,t,br?"bad":fo?"acc b":"")+(br?X(x+w-10,y+10,6):""); };
+    let b=T(x0,22,"PREZYGOTIC: block mating or fertilization","sm b acc","start");
+    BAR_PRE.forEach((p,i)=>{ const x=x0+i*(bw+gap); b+=box(x,32,bw,p); if(i<4) b+=`<line class="ln" x1="${x+bw+1}" y1="54" x2="${x+bw+gap-1}" y2="54" marker-end="${ah}"/>`; });
+    b+=`<path class="ln" d="M${x0+4*(bw+gap)+bw/2},76 V100 H40 V122" marker-end="${ah}"/>`;
+    b+=`<circle class="enz" cx="40" cy="150" r="22"/>`+T(40,148,"hybrid","sm")+T(40,160,"zygote","sm");
+    b+=T(x0,214,"POSTZYGOTIC: hybrid forms but fails","sm b eo","start");
+    BAR_POST.forEach((p,i)=>{ const x=80+i*(162+12); b+=box(x,128,162,p); b+=`<line class="ln" x1="${x-12}" y1="150" x2="${x-2}" y2="150" marker-end="${ah}"/>`; });
+    const gx=80+3*174; b+=`<rect class="box" x="${gx}" y="128" width="${W-gx-8}" height="44" rx="8"/>`+T(gx+(W-gx-8)/2,146,"gene flow","sm b")+T(gx+(W-gx-8)/2,160,"between species","sm");
+    return b;
+  });
+}
+
+/* Ladder phylogeny */
+function dTree(o={}){
+  const tx=o.taxa||["A","B","C","D"], n=tx.length, sp=o.sp||90, x0=Math.max(40, 4*tx[0].length+12), ty=40, xl=x0+(n-1)*sp, r=Math.round(0.52*(xl-x0));
+  const R=[x0+r,ty+r], W=xl+60, H=ty+r+30, hl=o.hl||[];
+  const spine=u=>[R[0]+u*(xl-R[0]), R[1]+u*(ty-R[1])];
+  return svgWrap(W,H,"Phylogenetic tree",()=>{
+    let b=`<line class="ln" x1="${R[0]}" y1="${R[1]}" x2="${R[0]-12}" y2="${R[1]+12}"/>`;
+    // branches
+    tx.forEach((t,i)=>{
+      const xi=x0+i*sp, u=i===n-1?1:(xi-x0)/(xl-x0), [nx,ny]=spine(u), h=hl.includes(i);
+      if(i<n-1) b+=`<line class="${h?"hlb":"ln"}" x1="${xi}" y1="${ty}" x2="${nx}" y2="${ny}"/>`;
+      b+=T(xi,ty-12,t,h?"eo b":"b");
+    });
+    b+=`<line class="ln" x1="${R[0]}" y1="${R[1]}" x2="${xl}" y2="${ty}"/>`;
+    if(hl.includes(n-1)) b+=`<line class="hlb" x1="${spine((x0+(n-2)*sp-x0)/(xl-x0))[0]}" y1="${spine((x0+(n-2)*sp-x0)/(xl-x0))[1]}" x2="${xl}" y2="${ty}"/>`;
+    // nodes
+    for(let i=0;i<n-1;i++){
+      const [nx,ny]=spine((x0+i*sp-x0)/(xl-x0)), k=i+1, f=o.focus===k;
+      b+=`<circle cx="${nx}" cy="${ny}" r="${f?8:5}" class="${f?"f-acc":"f-fg"}"/>`;
+      if(o.nums!==false) b+=T(nx+14,ny+14,k,f?"acc b":"sm mut","start");
+    }
+    (o.marks||[]).forEach(m=>{ const [mx,my]=spine(m.u); b+=`<line x1="${mx-7}" y1="${my-7}" x2="${mx+7}" y2="${my+7}" class="cphl"/>`+T(mx+12,my+14,m.label,"sm acc b","start"); });
+    if(o.note) b+=T(14,H-8,o.note,"sm mut","start");
+    return b;
+  });
+}
+const TREE6 = ["A","B","C","D","E","F"];
+const GROUPS = {
+  "":{hl:[],txt:"Read relationships from the nodes (common ancestors), not from how close the tips sit. Rotating branches around a node changes nothing."},
+  mono:{hl:[3,4,5],focus:4,txt:"Monophyletic (clade): D, E and F = their common ancestor (node 4) and ALL its descendants."},
+  para:{hl:[1,2,3],focus:2,txt:"Paraphyletic: B, C and D share ancestor node 2 but leave out descendants E and F (like 'reptiles' without birds)."},
+  poly:{hl:[1,4],focus:2,txt:"Polyphyletic: B and E grouped by a look-alike (analogous) trait; their common ancestor (node 2) isn't in the group's definition."}
+};
+const treeGroupFig = k => fig(dTree({taxa:TREE6,sp:78,hl:GROUPS[k].hl,focus:GROUPS[k].focus}), GROUPS[k].txt);
+
+/* Radioactive decay */
+function dDecay(o={}){
+  const W=560, H=270, ox=70, oy=24, cw=440, ch=190, X5=n=>ox+n/5*cw, Y=p=>oy+ch-p/100*ch;
+  return svgWrap(W,H,"Carbon-14 decay curve",()=>{
+    let b=`<line class="ln" x1="${ox}" y1="${oy}" x2="${ox}" y2="${oy+ch}"/><line class="ln" x1="${ox}" y1="${oy+ch}" x2="${ox+cw+10}" y2="${oy+ch}"/>`;
+    [100,50,25,12.5].forEach(p=>{ b+=`<line class="guide" x1="${ox}" y1="${Y(p)}" x2="${ox+cw}" y2="${Y(p)}"/>`+T(ox-6,Y(p)+4,p+"%","sm","end"); });
+    for(let n=0;n<=5;n++){ b+=T(X5(n),oy+ch+15,n,"sm b")+T(X5(n),oy+ch+28,(n*5730).toLocaleString(),"sm mut"); }
+    b+=T(ox+cw/2,H-4,"half-lives passed (and years for carbon-14, half-life 5,730)","sm mut");
+    b+=`<text transform="rotate(-90)" x="${-(oy+ch/2)}" y="16" text-anchor="middle" class="sm mut">% of original C-14 left</text>`;
+    let d=""; for(let i=0;i<=100;i++){const n=i/20; d+=(i?"L":"M")+X5(n).toFixed(1)+","+Y(100*Math.pow(.5,n)).toFixed(1);} b+=`<path class="serA" d="${d}"/>`;
+    for(let n=0;n<=5;n++){ const f=o.n===n; b+=`<circle cx="${X5(n)}" cy="${Y(100*Math.pow(.5,n))}" r="${f?7:4}" class="${f?"f-eo":"f-acc"}"/>`; }
+    if(o.n!==undefined){ const p=100*Math.pow(.5,o.n); b+=`<line class="thin" x1="${X5(o.n)}" y1="${Y(p)}" x2="${X5(o.n)}" y2="${oy+ch}"/>`+T(X5(o.n)+10,Y(p)-8,`${o.n} half-lives → ${p}% left`,"sm eo b","start"); }
+    if(o.pct!==undefined){ const n=Math.log(o.pct/100)/Math.log(.5); b+=`<line class="thin" x1="${ox}" y1="${Y(o.pct)}" x2="${X5(n)}" y2="${Y(o.pct)}"/><circle cx="${X5(n)}" cy="${Y(o.pct)}" r="6" class="f-eo"/>`+T(X5(n)+10,Y(o.pct)-8,`${o.pct}% → ${n.toFixed(2)} half-lives`,"sm eo b","start"); }
+    return b;
+  });
+}
+const DECAY_TXT = n => n===undefined ? "After each half-life, half of the remaining carbon-14 decays to nitrogen-14, while carbon-12 stays put. Count the halvings: age = number of half-lives × 5,730 years." : `${100*Math.pow(.5,n)}% left = ${n} half-li${n===1?"fe":"ves"} = ${n} × 5,730 = ${(n*5730).toLocaleString()} years.`;
+
+/* Punnett square (reused from Unit 3) */
+function dPunnett(top,left,cells,hl=[],topLab="",leftLab=""){
+  const cw=66, chh=38, ox=100, oy=44, W=ox+cw*top.length+16, H=oy+chh*left.length+12;
+  return svgWrap(W,H,"Punnett square",()=>{
+    let b = T(ox+cw*top.length/2,14,topLab,"sm mut")+`<text transform="rotate(-90)" x="${-(oy+chh*left.length/2)}" y="18" text-anchor="middle" class="sm mut">${leftLab}</text>`;
+    top.forEach((g,j) => b += T(ox+cw*j+cw/2,oy-10,g,"b"));
+    left.forEach((g,i) => b += T(ox-12,oy+chh*i+chh/2+5,g,"b","end"));
+    cells.forEach((row,i) => row.forEach((c,j) => {
+      const on = hl.some(([a,d]) => a===i && d===j);
+      b += `<rect class="${on?"boxhl":"box"}" x="${ox+cw*j}" y="${oy+chh*i}" width="${cw}" height="${chh}"/>`+T(ox+cw*j+cw/2,oy+chh*i+chh/2+5,c,on?"acc b":"");
+    }));
+    return b;
+  });
+}
+const sicklePS = () => fig(dPunnett(["S","s"],["S","s"],[["SS","Ss"],["Ss","ss"]],[[0,1],[1,0]],"carrier parent","carrier parent"),"With malaria: Ss (highlighted) has the highest fitness. SS risks malaria, ss has sickle cell disease, so both alleles stay in the population.");
+
+/* Extra Hardy-Weinberg populations used by the final quiz */
+Object.assign(HWE_SETS,{f71:{n:["AA","Aa","aa"],c:[360,480,160],lab:"1,000 at HWE, q = 0.4"},f72:{n:["AA","Aa","aa"],c:[90,60,50],lab:"200 plants (final Q)"}});
+const oaFig = (v="") => fig(dTree({taxa:["Chimp","San","Sudan","Ghana","Peru","Japan"],sp:84,nums:false,hl:v==="non"?[4,5]:v==="hum"?[1,2,3,4,5]:[]}), v==="non"
+  ? "Non-Africans (Peru, Japan) are one twig nested inside African diversity: the pattern out of Africa predicts."
+  : v==="hum" ? "All humans share one root (one origin). Chimp is the outgroup that roots the tree."
+  : "Read relatedness from the nodes, not from geography: Ghana joins Peru and Japan before it joins Sudan or San.");
+
+/* Which diagram goes with which question (shown after answering) */
+const DIAG = {
+  "f6_9":()=>fig(dPunnett(["Xᴮ","Y"],["Xᴮ","Xᵇ"],[["XᴮXᴮ","XᴮY"],["XᴮXᵇ","XᵇY"]],[[1,1]],"father","carrier mother"),"Sons are the right column. One of the two (XᵇY, highlighted) is colorblind."),
+  "f6_10":()=>fig(dPunnett(["Xᴴ","Y"],["Xᴴ","Xʰ"],[["XᴴXᴴ","XᴴY"],["XᴴXʰ","XʰY"]],[[1,0]],"father","carrier mother"),"Daughters are the left column. One of the two (XᴴXʰ, highlighted) is a carrier."),
+  "f6_12":()=>fig(dPunnett(["Iᴮ","i"],["Iᴬ","i"],[["IᴬIᴮ","Iᴬi"],["Iᴮi","ii"]],[[1,1]],"type B father","type A mother"),"Each box is 1/4. Only ii (highlighted) is type O."),
+  "f6_8":()=>fig(dPunnett(["t","t"],["T","t"],[["Tt","Tt"],["tt","tt"]],[[1,0],[1,1]],"short parent","tall parent"),"A Tt parent gives half short (tt) offspring. A TT parent would give none."),
+  "f6_13":()=>fig(dPunnett(["R","W"],["R","W"],[["RR","RW"],["RW","WW"]],[[0,1],[1,0]],"pink parent","pink parent"),"Highlighted RW are pink: 1 red : 2 pink : 1 white."),
+  "f7_1":()=>hweFig("f71"),
+  "f7_2":()=>hweFig("f72"),
+  "f7_5":()=>fig(dSel({focus:"stab"}),SEL_TXT.stab),
+  "f7_6":()=>sicklePS(),
+  "f7_7":()=>fig(dBar({focus:"fert"}),"Reduced hybrid fertility: the hybrid lives but is sterile (mule)."),
+  "f7_11":()=>fig(dDecay({n:3}),DECAY_TXT(3)),
+  "f7_13":()=>fig(dBar(),BAR_TXT[""]),
+  "f8_2":()=>oaFig("non"),
+  "f8_3":()=>oaFig("hum"),
+  "f8_4":()=>oaFig(""),
+  "f8_14":()=>fig(dTree({taxa:["Chimp","Neanderthal","San","Yoruba","French","Chinese"],sp:84,nums:false,hl:[2,3,4,5]}),"All living humans (highlighted) share an ancestor that Neanderthals branch off before, so Neanderthals are equally related to all of them."),
+  "f8_22":()=>fig(dTree({taxa:["Chimp","Neanderthal","San","Yoruba","French","Chinese"],sp:84,nums:false,hl:[1]}),"The actual tree: Neanderthal mtDNA branches off before ALL modern humans, not inside the European branch.")
+};
+
+/* Reference section with "break a part" menus */
+const NORMAL = [["","Nothing (normal)"]];
+const REFS = [
+  {key:"ns",title:"Natural selection: what has to be true",opts:NORMAL.concat([["var","No variation"],["her","Variation not heritable"],["comp","No overproduction"],["diff","Everyone reproduces equally"]]),render:v=>fig(dNS({broken:v}),NS_TXT[v])},
+  {key:"sel",title:"Modes of selection",opts:[["","Show all"],["dir","Directional"],["stab","Stabilizing"],["disr","Disruptive"]],label:"Highlight",render:v=>fig(dSel({focus:v}),SEL_TXT[v])},
+  {key:"hwe",title:"Hardy-Weinberg: observed vs expected",opts:Object.entries(HWE_SETS).map(([k,s])=>[k,s.lab]),label:"Population",render:v=>hweFig(v)},
+  {key:"bar",title:"Reproductive barriers",opts:NORMAL.concat(BAR_PRE.concat(BAR_POST).map(([k,t])=>[k,t+(BAR_PRE.some(p=>p[0]===k)?" isolation":"")])),render:v=>fig(dBar({broken:v}),BAR_TXT[v])},
+  {key:"tree",title:"Tree groups: mono-, para- and polyphyletic",opts:[["","Plain tree"],["mono","Monophyletic"],["para","Paraphyletic"],["poly","Polyphyletic"]],label:"Show",render:v=>treeGroupFig(v)},
+  {key:"decay",title:"Radiometric (carbon-14) dating",opts:[["","Whole curve"],["1","1 half-life"],["2","2 half-lives"],["3","3 half-lives"],["4","4 half-lives"],["5","5 half-lives"]],label:"Half-lives",render:v=>v===""?fig(dDecay(),DECAY_TXT()):fig(dDecay({n:+v}),DECAY_TXT(+v))},
+  {key:"ooa",title:"Ch 23: Reading a human mtDNA tree",opts:[["","Plain tree"],["non","Highlight non-Africans"],["hum","Highlight all humans"]],label:"Show",render:v=>oaFig(v)}
+];
+function buildRefs(){
+  const el = document.getElementById("refs");
+  el.innerHTML = REFS.map(r => {
+    const ctl = r.opts ? `<label class="ctl">${r.label||"Break a part"} <select id="sel-${r.key}">${r.opts.map(([v,l])=>`<option value="${v}">${l}</option>`).join("")}</select></label>` : "";
+    return `<article class="ref"><div class="ref-head"><h3>${r.title}</h3>${ctl}</div><div id="rf-${r.key}"></div></article>`;
+  }).join("");
+  REFS.forEach(r => {
+    const draw = () => { document.getElementById("rf-"+r.key).innerHTML = r.render(r.opts ? document.getElementById("sel-"+r.key).value : ""); };
+    if (r.opts) document.getElementById("sel-"+r.key).addEventListener("change", draw);
+    draw();
+  });
+}
+
+/* ---------- Fresh practice generator (sidebar) ---------- */
+const rnd = (a,b) => Math.floor(Math.random()*(b-a+1))+a;
+const f2 = n => (Math.round(n*100)/100).toFixed(2);
+function genHWE(){
+  const N=[100,200,400,500,800,1000][rnd(0,5)], p0=rnd(3,8)/10, q0=1-p0, inHWE=Math.random()<.5;
+  let AA=Math.round(p0*p0*N), Aa=Math.round(2*p0*q0*N), aa=N-AA-Aa, story="";
+  if(!inHWE){ const k=Math.round(Aa*.35/2);
+    if(Math.random()<.5){ AA+=k; aa+=k; Aa-=2*k; story="deficit"; } else { const k2=Math.min(k,AA,aa); AA-=k2; aa-=k2; Aa+=2*k2; story=k2?"excess":""; } }
+  const P=(2*AA+Aa)/(2*N), Q2=1-P, eAa=2*P*Q2*N;
+  const sp=["beetles","wildflowers","field mice","frogs","snails"][rnd(0,4)];
+  const head=`${N} ${sp}: ${AA} AA, ${Aa} Aa, ${aa} aa.`;
+  const kind=rnd(0,2);
+  if(kind===0) return {q:head+" What is p, the frequency of A? (2 decimals)",num:P,tol:.011,x:`p = (2×${AA} + ${Aa}) / ${2*N} = ${f2(P)}`};
+  if(kind===1) return {q:head+" How many Aa would you EXPECT at HWE?",num:eAa,tol:Math.max(2,eAa*.02),x:`p = ${f2(P)}, q = ${f2(Q2)}; 2pq × N = ${Math.round(eAa)}`};
+  const verdict = !story ? "yes" : story==="deficit" ? "too few" : "too many";
+  return {q:head+" In HWE? Type yes, too few or too many (heterozygotes).",text:verdict,x:`p = ${f2(P)}, q = ${f2(Q2)}. Expected AA, Aa, aa ≈ ${Math.round(P*P*N)}, ${Math.round(eAa)}, ${Math.round(Q2*Q2*N)}. Observed ${AA}, ${Aa}, ${aa} → ${verdict==="yes"?"in HWE":verdict+" heterozygotes, not in HWE"}.`};
+}
+function genC14(){
+  const n=rnd(1,5), pct=[50,25,12.5,6.25,3.125][n-1], fr=["1/2","1/4","1/8","1/16","1/32"][n-1], s=Math.random()<.5?pct+"%":fr;
+  return {q:`A sample has ${s} of its original C-14 (half-life 5,730 yr). Age in years?`,num:n*5730,tol:30,x:`${s} = ${n} half-li${n>1?"ves":"fe"} → ${n} × 5,730 = ${(n*5730).toLocaleString()} years`};
+}
+let gen=null;
+function newGen(kind){
+  gen = kind==="c14" ? genC14() : genHWE();
+  const el=document.getElementById("gen");
+  el.innerHTML=`<p style="margin:0;font-size:14px">${gen.q}</p><div style="display:flex;gap:8px"><input id="genIn" class="genin" ${gen.text?'type="text"':'type="number" step="any"'} aria-label="Your answer"><button class="btn" id="genChk">Check</button></div><div id="genFb"></div>`;
+  const inp=document.getElementById("genIn"), go=()=>{
+    if(!inp.value.trim()) return;
+    const ok = gen.text ? inp.value.trim().toLowerCase().startsWith(gen.text.split(" ")[0]) && (gen.text!=="too few"&&gen.text!=="too many" || inp.value.toLowerCase().includes(gen.text.split(" ")[1]))
+                        : Math.abs(parseFloat(inp.value)-gen.num)<=gen.tol;
+    const ans = gen.text || (gen.tol<1?f2(gen.num):Math.round(gen.num).toLocaleString());
+    document.getElementById("genFb").innerHTML=`<div class="feedback ${ok?"ok":"no"}" style="font-size:13.5px"><strong>${ok?"Correct.":"Answer: "+ans}</strong>${gen.x}</div>`;
+  };
+  document.getElementById("genChk").onclick=go;
+  inp.addEventListener("keydown",e=>{ if(e.key==="Enter") go(); });
+}
+document.getElementById("genHWE").onclick=()=>newGen("hwe");
+document.getElementById("genC14").onclick=()=>newGen("c14");
+
+
+/* ---------- State ---------- */
+const KEY = "biol1610-final-quiz-v1";
+let answers = {};          // id -> original choice index
+let filter = "all";
+let list = [];
+let pos = 0;
+let view = "quiz";
+let reviewing = false;
+let shuffled = false;
+const perm = {};           // id -> display order of original choice indices
+const byId = Object.fromEntries(Q.map(q => [q.id, q]));
+
+function rndPerm(n){ const p=[...Array(n).keys()]; for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]];} return p; }
+Q.forEach(q => perm[q.id] = rndPerm(q.c.length));
+
+function load(){ try{ const s=JSON.parse(localStorage.getItem(KEY)||"{}"); if(s.answers) answers=s.answers; if(s.filter) filter=s.filter; }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({answers, filter})); }catch(e){} }
+
+const isRight = id => answers[id] === byId[id].a;
+const inFilter = q => filter === "all" || (filter === "whatif" ? !!q.w : String(q.ch) === String(filter));
+
+function buildList(keepPos){
+  list = Q.filter(inFilter).map(q => q.id);
+  if (shuffled) list = rndPerm(list.length).map(i => list[i]);
+  if (!keepPos){ const first = list.findIndex(id => !(id in answers)); pos = first === -1 ? 0 : first; }
+}
+
+/* ---------- Filters ---------- */
+function renderFilters(){
+  const el = document.getElementById("filters");
+  const opts = [["all","All chapters",Q.length], ["whatif","What if…",Q.filter(q=>q.w).length], ...Object.keys(CH).map(k => [k,"Part "+k, Q.filter(q=>String(q.ch)===k).length])];
+  el.innerHTML = opts.map(([k,label,n]) => `<button class="chip" data-f="${k}" aria-pressed="${String(filter)===k}" title="${k==="all"?"Every chapter":k==="whatif"?"What happens when part of a process is blocked":CH[k]}">${label} <small>${n}</small></button>`).join("");
+  el.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    filter = b.dataset.f; reviewing = false; view = "quiz"; save(); buildList(); renderAll();
+  });
+}
+
+/* ---------- Card ---------- */
+function renderCard(){
+  const card = document.getElementById("card");
+  if (view === "results") return renderResults(card);
+  if (!list.length){
+    card.innerHTML = `<p class="prompt">No missed questions here. Nice work.</p><div class="nav"><button class="btn primary" id="back">Back to all questions</button></div>`;
+    card.querySelector("#back").onclick = exitReview; return;
+  }
+  const id = list[pos], q = byId[id], answered = id in answers, chosen = answers[id];
+  const done = list.filter(i => i in answers).length;
+  const order = perm[id];
+  const letters = "ABCD";
+  const correctPos = order.indexOf(q.a);
+
+  card.innerHTML = `
+    ${reviewing ? `<div class="review-pill"><span>Retrying questions you missed</span><button id="exitRev">Back to all</button></div>` : ""}
+    <div class="meta">
+      <span class="tag"><span class="ch">Part ${q.ch}</span>${q.w ? '<span class="wf">What if</span>' : ""}${q.t}</span>
+      <span class="count">Question ${pos+1} of ${list.length} · ${done} answered</span>
+    </div>
+    <div class="bar"><i style="width:${(done/list.length*100).toFixed(1)}%"></i></div>
+    <div class="prompt"><p>${q.q}</p></div>
+    <div class="choices" role="group" aria-label="Answer choices">
+      ${order.map((orig,i) => {
+        let cls = "choice";
+        if (answered){ if (orig === q.a) cls += " correct"; else if (orig === chosen) cls += " wrong"; else cls += " dim"; }
+        return `<button class="${cls}" data-o="${orig}" ${answered?"disabled":""}><span class="key">${letters[i]}</span><span class="txt">${q.c[orig]}</span></button>`;
+      }).join("")}
+    </div>
+    ${answered ? `<div class="feedback ${chosen===q.a?"ok":"no"}"><strong>${chosen===q.a?"Correct.":"Incorrect. The answer is "+letters[correctPos]+"."}</strong>${q.e}</div>` : ""}
+    ${answered && DIAG[id] ? DIAG[id]() : ""}
+    <div class="nav">
+      <button class="btn" id="prev" ${pos===0?"disabled":""}>Previous</button>
+      <span class="hint"><kbd>A</kbd>–<kbd>D</kbd> to answer · <kbd>←</kbd> <kbd>→</kbd> to move</span>
+      <button class="btn primary" id="next">${pos===list.length-1 ? "See results" : "Next"}</button>
+    </div>`;
+
+  card.querySelectorAll(".choice").forEach(b => b.onclick = () => choose(Number(b.dataset.o)));
+  card.querySelector("#prev").onclick = prev;
+  card.querySelector("#next").onclick = next;
+  const ex = card.querySelector("#exitRev"); if (ex) ex.onclick = exitReview;
+}
+
+function choose(orig){
+  const id = list[pos]; if (id in answers) return;
+  answers[id] = orig; save(); renderAll();
+}
+function next(){ if (view!=="quiz") return; if (pos < list.length-1){ pos++; renderAll(); } else { view="results"; renderAll(); } scrollCard(); }
+function prev(){ if (view!=="quiz" || pos===0) return; pos--; renderAll(); scrollCard(); }
+function scrollCard(){ const c=document.getElementById("card"); if (c.getBoundingClientRect().top < 0) c.scrollIntoView({block:"start"}); }
+
+/* ---------- Results ---------- */
+function renderResults(card){
+  const ids = list;
+  const ans = ids.filter(id => id in answers), right = ans.filter(isRight);
+  const pct = ans.length ? Math.round(right.length/ans.length*100) : 0;
+  const chs = Object.keys(CH).map(k => {
+    const qs = ids.filter(id => String(byId[id].ch)===k); if (!qs.length) return null;
+    const a = qs.filter(id => id in answers), r = a.filter(isRight);
+    return {k, n:qs.length, a:a.length, r:r.length, p: a.length ? r.length/a.length : null};
+  }).filter(Boolean);
+  const weak = chs.filter(c => c.p !== null && c.p < 0.75).sort((x,y)=>x.p-y.p);
+  const missed = ids.filter(id => id in answers && !isRight(id)).length;
+  const skipped = ids.length - ans.length;
+
+  card.innerHTML = `
+    <div class="meta"><span class="tag"><span class="ch">Results</span>${reviewing ? "Missed-question retry" : (filter==="all" ? "All chapters" : filter==="whatif" ? "What-if questions" : "Part "+filter+": "+CH[filter])}</span></div>
+    <div class="res-head"><span class="big">${pct}%</span><span>${right.length} of ${ans.length} correct${skipped?` · ${skipped} skipped`:""}</span></div>
+    <p style="margin:0;max-width:62ch">${
+      weak.length ? `Spend your review time on <b>${weak.map(c=>"Part "+c.k+" ("+CH[c.k]+")").join(", ")}</b>. Retry what you missed, then re-read those sections of the final review.`
+      : ans.length ? `Every chapter is at 75% or better. Retry anything you missed, then shuffle and run it again cold.` : `You haven't answered anything yet.`
+    }</p>
+    <ul class="res-list">
+      ${chs.map(c => `<li><span>Part ${c.k} · ${CH[c.k]}</span><span class="pct">${c.p===null?"–":Math.round(c.p*100)+"%"} <span style="color:var(--muted);font-weight:400">(${c.r}/${c.a})</span></span>
+        <div class="stack"><i class="g" style="width:${c.r/c.n*100}%"></i><i class="b" style="width:${(c.a-c.r)/c.n*100}%"></i></div></li>`).join("")}
+    </ul>
+    <div class="res-actions">
+      <button class="btn primary" id="rRetry" ${missed?"":"disabled"}>Retry ${missed} missed</button>
+      <button class="btn" id="rBack">Back to questions</button>
+    </div>`;
+  card.querySelector("#rRetry").onclick = retryMissed;
+  card.querySelector("#rBack").onclick = () => { view="quiz"; pos=0; renderAll(); };
+}
+
+/* ---------- Sidebar ---------- */
+function renderSide(){
+  const ans = Q.filter(q => q.id in answers), right = ans.filter(q => isRight(q.id));
+  document.getElementById("scoreN").textContent = right.length;
+  document.getElementById("scoreOf").textContent = `correct of ${ans.length} answered (${Q.length} total)`;
+  document.getElementById("chrows").innerHTML = Object.keys(CH).map(k => {
+    const qs = Q.filter(q => String(q.ch)===k);
+    const a = qs.filter(q => q.id in answers), r = a.filter(q => isRight(q.id));
+    return `<div class="chrow"><div class="lab"><span>Part ${k} · ${CH[k]}</span><span>${r.length}/${a.length} of ${qs.length}</span></div>
+      <div class="stack"><i class="g" style="width:${r.length/qs.length*100}%"></i><i class="b" style="width:${(a.length-r.length)/qs.length*100}%"></i></div></div>`;
+  }).join("");
+  const missedAll = Q.filter(q => inFilter(q) && q.id in answers && !isRight(q.id)).length;
+  const bm = document.getElementById("btnMissed");
+  bm.textContent = `Retry missed (${missedAll})`; bm.disabled = !missedAll;
+  document.getElementById("btnShuffle").textContent = shuffled ? "Book order" : "Shuffle order";
+}
+
+/* ---------- Actions ---------- */
+function retryMissed(){
+  const ids = Q.filter(q => inFilter(q) && q.id in answers && !isRight(q.id)).map(q => q.id);
+  if (!ids.length) return;
+  ids.forEach(id => { delete answers[id]; perm[id] = rndPerm(byId[id].c.length); });
+  save(); reviewing = true; view = "quiz"; list = ids; pos = 0; renderAll(); scrollCard();
+}
+function exitReview(){ reviewing = false; view = "quiz"; buildList(); renderAll(); }
+
+let resetArmed = null;
+document.getElementById("btnReset").onclick = (ev) => {
+  const b = ev.currentTarget;
+  if (!resetArmed){ b.textContent = "Click again to clear"; resetArmed = setTimeout(() => { resetArmed=null; b.textContent="Start over"; }, 3000); return; }
+  clearTimeout(resetArmed); resetArmed = null; b.textContent = "Start over";
+  answers = {}; Q.forEach(q => perm[q.id] = rndPerm(q.c.length));
+  save(); reviewing = false; view = "quiz"; buildList(); renderAll();
+};
+document.getElementById("btnMissed").onclick = retryMissed;
+document.getElementById("btnShuffle").onclick = () => { shuffled = !shuffled; reviewing = false; view = "quiz"; buildList(); pos = 0; renderAll(); };
+
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (view === "quiz" && "abcd1234".includes(k) && k.length===1){
+    const idx = "abcd".includes(k) ? "abcd".indexOf(k) : Number(k)-1;
+    const id = list[pos]; if (!id || id in answers) return;
+    const order = perm[id]; if (idx < order.length) choose(order[idx]);
+  } else if (k === "arrowright" || k === "enter"){ if (document.activeElement && document.activeElement.tagName==="BUTTON" && k==="enter") return; next(); }
+  else if (k === "arrowleft"){ prev(); }
+});
+
+function renderAll(){ renderFilters(); renderCard(); renderSide(); }
+
+load(); buildList(); renderAll(); buildRefs();
+</script>
+
+</body>
+</html>

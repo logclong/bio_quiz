@@ -199,6 +199,10 @@ FILES
   C:\Users\lclon\Documents\BIOL1610\unit4-quiz.html        the Unit 4 quiz (Ch 20-22), built on this template
   C:\Users\lclon\Documents\BIOL1610\unit4-quiz-basic.html  first, simpler Unit 4 quiz (kept on request)
   Unit 4 study guide key: C:\Users\lclon\Downloads\BIOL1610-Unit_4_Exam-CH_20-22-Study_Guide_KEY.pdf
+  C:\Users\lclon\Documents\BIOL1610\final-quiz.html        the final exam quiz (cumulative + Ch 23). Filters are
+                                                           numbered "Part 1-8" (topics), not textbook chapters.
+  Final review key: C:\Users\lclon\Downloads\Final Exam Review-Fall2026-KEY-2.pdf
+  Ch 23 study guide key: C:\Users\lclon\Downloads\CH 23 - Study Guide - Human Origins and Evolution-KEY.pdf
   Git: https://github.com/logclong/bio_quiz.git
 
   Unit 4 additions you can reuse: diagram functions dNS (natural selection
